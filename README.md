@@ -24,7 +24,7 @@ solusi-cctv/
     │   └── responsive.css  # Media queries desktop, tablet, dan smartphone
     ├── js/
     │   ├── config.js       # Konfigurasi terpusat WhatsApp, email, alamat, template WA
-    │   ├── main.js         # Navigasi mobile, scroll reveal, hydrator config, artikel
+    │   ├── main.js         # Header/footer, navigasi, hydrator config, artikel
     │   ├── products.js     # Data katalog, filter/search, dan halaman detail produk
     │   └── contact.js      # Validasi form konsultasi & redirect WhatsApp
     ├── images/
@@ -32,6 +32,7 @@ solusi-cctv/
     │   ├── hero/
     │   ├── products/
     │   ├── services/
+    │   ├── solutions/      # Foto per jenis lokasi (sumber: images/CREDITS.md)
     │   └── articles/
     └── icons/
 ```
@@ -73,9 +74,14 @@ operatingHours: "Senin - Sabtu, 08.30 - 17.30 WIB"
 
 ## 5. Cara Menambahkan Produk
 
-1. Simpan gambar produk di `assets/images/products/`.
-2. Buka `assets/js/products.js` dan tambahkan objek baru ke dalam array `PRODUCTS_DATA` mengikuti struktur yang sudah ada (`id`, `name`, `brand`, `category`, `image`, `gallery`, `shortDesc`, `fullDesc`, `specs`, `features`, `recommendations`).
-3. Pastikan `category` sesuai dengan salah satu opsi filter di `produk.html` dan tidak mencantumkan harga tetap.
+1. Simpan foto persegi (900 x 900) di `assets/images/products/`.
+2. Tambahkan objek ke `PRODUCTS_DATA` di `assets/js/products.js`: `id`, `name`, `brand`, `model`, `category`, `type`, `resolution`, `connectivity`, `tags`, `uses`, `images`, `shortDesc`, `fullDesc`, `specs`, `features`, `recommendations`.
+3. `category` harus salah satu dari daftar `CATEGORIES`. `uses` memakai kunci `SOLUTIONS` (rumah, perkantoran, retail, gudang, gedung, industri).
+4. `model` boleh dikosongkan; situs menampilkan "dikonfirmasi saat konsultasi". Isi hanya spesifikasi yang benar-benar diketahui, tanpa harga.
+
+Filter, daftar merek, dan produk terkait terbentuk otomatis dari data ini.
+
+Header dan footer semua halaman didefinisikan sekali di `renderLayout()` pada `assets/js/main.js`.
 
 ## 6. Cara Menambahkan Artikel
 

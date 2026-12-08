@@ -13,185 +13,77 @@
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container navbar">
-      <a href="index.html" class="brand-logo">
-        <img src="assets/images/logo/logo.svg" alt="Logo Solusi CCTV">
-        <span>Solusi CCTV</span>
-      </a>
-      <nav aria-label="Navigasi Utama">
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="index.html" class="nav-link">Beranda</a></li>
-          <li><a href="produk.html" class="nav-link">Produk</a></li>
-          <li><a href="layanan.html" class="nav-link">Layanan</a></li>
-          <li><a href="tentang-kami.html" class="nav-link is-active">Tentang Kami</a></li>
-          <li><a href="artikel.html" class="nav-link">Artikel</a></li>
-          <li><a href="kontak.html" class="nav-link">Kontak</a></li>
-        </ul>
-      </nav>
-      <div class="nav-actions">
-        <a href="kontak.html" data-wa-link="general" class="btn btn--primary btn--sm">Konsultasi Sekarang</a>
-        <button type="button" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+<body data-page="tentang">
+  <header class="site-header"></header>
 
   <main>
-    <section class="page-hero">
-      <img src="assets/images/hero/about-team.jpg" alt="Tim teknis Solusi CCTV memeriksa perangkat pengawasan" class="page-hero-bg">
+    <div class="page-head">
       <div class="container">
-        <span class="eyebrow">Profil Perusahaan</span>
-        <h1 class="page-hero-title">Tentang Solusi CCTV</h1>
-        <p class="page-hero-desc">Solusi Keamanan Terintegrasi untuk Setiap Kebutuhan.</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Tentang Kami</span>
+        </nav>
+        <h1>Tentang Solusi CCTV</h1>
+        <p class="muted">Solusi Keamanan Terintegrasi untuk Setiap Kebutuhan.</p>
       </div>
-    </section>
+    </div>
 
     <section class="section">
-      <div class="container" data-reveal>
-        <div class="hero-grid" style="gap: 3rem;">
-          <div>
-            <span class="eyebrow">Siapa Kami</span>
-            <h2 class="section-title">Penyedia Perangkat CCTV dan Instalasi Sistem Keamanan</h2>
-            <p class="card-text" style="margin-bottom: 1rem;">
-              Solusi CCTV merupakan penyedia perangkat CCTV dan layanan instalasi sistem keamanan yang membantu pelanggan individu, perkantoran, toko, instansi, gudang, serta sektor industri menentukan solusi pengawasan yang sesuai dengan kondisi lokasi, jumlah kamera, spesifikasi perangkat, dan anggaran.
-            </p>
-            <p class="card-text">
-              Melalui pendekatan berbasis konsultasi, kami memastikan setiap sistem yang dipasang berjalan optimal, mudah dipantau, serta didukung layanan pemeliharaan teknis yang jelas.
-            </p>
-          </div>
-          <div class="hero-media">
-            <img src="assets/images/hero/about-team.jpg" alt="Tim teknis Solusi CCTV memeriksa perangkat pengawasan di lingkungan kerja">
-          </div>
+      <div class="container split">
+        <div class="stack">
+          <h2 class="title">Penyedia Perangkat CCTV dan Instalasi Sistem Keamanan</h2>
+          <p>Solusi CCTV membantu pelanggan individu, perkantoran, toko, instansi, gudang, dan industri menentukan solusi pengawasan yang sesuai dengan kondisi lokasi, jumlah kamera, spesifikasi perangkat, dan anggaran.</p>
+          <p>Lewat pendekatan konsultasi, setiap sistem direncanakan agar mudah dipantau dan didukung layanan pemeliharaan yang jelas.</p>
+          <a href="produk.html" class="btn btn--outline">Buka katalog produk</a>
         </div>
+        <img src="assets/images/hero/about-team.jpg" alt="Dua teknisi memeriksa kamera dome dan rak jaringan di kantor" width="1200" height="896" fetchpriority="high">
       </div>
     </section>
 
-    <section class="section section--alt">
-      <div class="container" data-reveal>
-        <div class="grid grid--2" style="gap: 3rem;">
-          <div>
-            <span class="eyebrow">Visi &amp; Misi</span>
-            <h2 class="section-title" style="font-size: 1.5rem;">Visi Perusahaan</h2>
-            <p class="card-text" style="font-size: 1.0625rem; color: var(--color-primary); margin-bottom: 2rem;">
-              Menjadi penyedia solusi sistem keamanan yang dapat diandalkan untuk berbagai kebutuhan pelanggan.
-            </p>
-            <hr class="divider" style="margin-bottom: 2rem;">
-            <h2 class="section-title" style="font-size: 1.5rem;">Misi Perusahaan</h2>
-            <ul class="bullet-list">
-              <li>Menyediakan perangkat CCTV sesuai kebutuhan.</li>
-              <li>Memberikan rekomendasi sistem keamanan yang tepat guna.</li>
-              <li>Mengutamakan kualitas pelayanan di setiap tahap pengerjaan.</li>
-              <li>Memberikan dukungan teknis yang berkelanjutan kepada pelanggan.</li>
-            </ul>
-          </div>
-          <div>
-            <span class="eyebrow">Prinsip Kerja</span>
-            <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1.25rem;">Nilai Perusahaan</h2>
-            <div class="why-list">
-              <div class="why-item">
-                <span class="why-marker" aria-hidden="true">01</span>
-                <div>
-                  <h3 class="card-title">Profesionalisme</h3>
-                  <p class="card-text">Bekerja terstruktur sesuai standar teknis instalasi.</p>
-                </div>
-              </div>
-              <div class="why-item">
-                <span class="why-marker" aria-hidden="true">02</span>
-                <div>
-                  <h3 class="card-title">Kepercayaan</h3>
-                  <p class="card-text">Transparan dalam rekomendasi perangkat dan estimasi.</p>
-                </div>
-              </div>
-              <div class="why-item">
-                <span class="why-marker" aria-hidden="true">03</span>
-                <div>
-                  <h3 class="card-title">Kualitas</h3>
-                  <p class="card-text">Mengutamakan keandalan perangkat dan kerapian hasil.</p>
-                </div>
-              </div>
-              <div class="why-item">
-                <span class="why-marker" aria-hidden="true">04</span>
-                <div>
-                  <h3 class="card-title">Responsivitas</h3>
-                  <p class="card-text">Sigap membantu konsultasi hingga dukungan teknis.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--compact section--navy">
-      <div class="container cta-band" data-reveal>
+    <section class="section section--tint">
+      <div class="container split" style="align-items: start">
         <div>
-          <h2>Konsultasikan Kebutuhan Keamanan Anda.</h2>
-          <p>Diskusikan rencana pemasangan atau pembaruan sistem CCTV Anda bersama tim Solusi CCTV.</p>
+          <h2 class="title">Visi</h2>
+          <p class="lead">Menjadi penyedia solusi sistem keamanan yang dapat diandalkan untuk berbagai kebutuhan pelanggan.</p>
+          <h2 class="title" style="margin-top: 2rem">Misi</h2>
+          <ul class="bullet-list" style="margin-top: 0.75rem">
+            <li>Menyediakan perangkat CCTV sesuai kebutuhan.</li>
+            <li>Memberikan rekomendasi sistem keamanan yang tepat guna.</li>
+            <li>Mengutamakan kualitas pelayanan di setiap tahap pengerjaan.</li>
+            <li>Memberikan dukungan teknis berkelanjutan kepada pelanggan.</li>
+          </ul>
         </div>
-        <a href="kontak.html" data-wa-link="general" class="btn btn--accent">Konsultasi Sekarang</a>
+        <div>
+          <h2 class="title">Nilai Perusahaan</h2>
+          <ul class="rows" style="margin-top: 1rem">
+            <li><strong>Profesionalisme</strong>Bekerja terstruktur sesuai standar teknis instalasi.</li>
+            <li><strong>Kepercayaan</strong>Transparan dalam rekomendasi perangkat dan estimasi.</li>
+            <li><strong>Kualitas</strong>Mengutamakan keandalan perangkat dan kerapian hasil.</li>
+            <li><strong>Responsivitas</strong>Sigap membantu dari konsultasi hingga dukungan teknis.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div>
+          <h2>Konsultasikan kebutuhan keamanan Anda</h2>
+          <p>Diskusikan rencana pemasangan atau pembaruan sistem CCTV bersama tim kami.</p>
+        </div>
+        <div class="actions">
+          <a href="kontak.html" data-wa-link="general" class="btn btn--primary">Konsultasi via WhatsApp</a>
+          <a href="kontak.html" class="btn btn--light">Isi form konsultasi</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="footer-brand">
-            <img src="assets/images/logo/logo.svg" alt="Logo Solusi CCTV" width="32" height="32">
-            <span>Solusi CCTV</span>
-          </a>
-          <p class="footer-desc">Penyedia perangkat CCTV dan layanan instalasi sistem keamanan terintegrasi.</p>
-        </div>
-        <div>
-          <h3 class="footer-heading">Navigasi</h3>
-          <ul class="footer-links">
-            <li><a href="index.html">Beranda</a></li>
-            <li><a href="produk.html">Produk</a></li>
-            <li><a href="layanan.html">Layanan</a></li>
-            <li><a href="tentang-kami.html">Tentang Kami</a></li>
-            <li><a href="artikel.html">Artikel</a></li>
-            <li><a href="kontak.html">Kontak</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-heading">Kategori Produk</h3>
-          <ul class="footer-links">
-            <li><a href="produk.html?kategori=CCTV%20Indoor">CCTV Indoor</a></li>
-            <li><a href="produk.html?kategori=CCTV%20Outdoor">CCTV Outdoor</a></li>
-            <li><a href="produk.html?kategori=IP%20Camera">IP Camera</a></li>
-            <li><a href="produk.html?kategori=DVR">DVR &amp; NVR</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-heading">Hubungi Kami</h3>
-          <ul class="footer-contact-list">
-            <li>WhatsApp: <a href="kontak.html" data-wa-link="general" data-company-wa-display style="color: var(--color-accent);">+62 812-0000-0000</a></li>
-            <li>Email: <a href="mailto:info@solusi-cctv.com" data-company-email>info@solusi-cctv.com</a></li>
-            <li>Alamat: <span data-company-address>Jl. Contoh Perkantoran No. 12, Jakarta</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; <span data-year>2026</span> Solusi CCTV (solusi-cctv.com). Seluruh hak cipta dilindungi.</p>
-        <div class="footer-social">
-          <a href="#instagram">Instagram</a>
-          <a href="#linkedin">LinkedIn</a>
-          <a href="#facebook">Facebook</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer"></footer>
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/main.js"></script>

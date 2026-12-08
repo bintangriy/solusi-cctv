@@ -3,17 +3,17 @@
 ## 1. Overview
 - **Brand:** Solusi CCTV (`https://solusi-cctv.com`)
 - **Tagline:** "Solusi Keamanan Terintegrasi untuk Setiap Kebutuhan."
-- **Tujuan:** Membangun website corporate profile, katalog produk CCTV, informasi layanan instalasi, edukasi artikel, dan kanal konsultasi berbasis WhatsApp untuk pelanggan individu, bisnis, instansi, hingga sektor industri.
+- **Tujuan:** Membangun website katalog produk CCTV bergaya B2B, informasi layanan instalasi, edukasi artikel, dan kanal konsultasi berbasis WhatsApp untuk pelanggan individu, bisnis, instansi, hingga sektor industri.
 - **Model Bisnis:** Consultative sales (tanpa harga tetap, tanpa keranjang belanja, tanpa checkout/pembayaran online). Seluruh penawaran harga dan ketersediaan diarahkan ke konsultasi tim melalui WhatsApp.
 
 ## 2. Tech Stack & Batasan Teknis
 - **Core:** HTML5 semantik, CSS3 (terpisah: `style.css`, `components.css`, `responsive.css` dengan CSS Variables, Flexbox, CSS Grid), dan JavaScript Vanilla (terpisah: `config.js`, `main.js`, `products.js`, `contact.js`).
 - **Larangan:** Tanpa React, Vue, Angular, Next.js, Nuxt, Tailwind CSS, Bootstrap, atau framework frontend lainnya.
-- **Visual & Motion:** Palette Navy (`#102A43`), Dark Blue (`#163A5F`), Gold (`#D6A84F`), White (`#FFFFFF`), Light Gray (`#F4F6F8`), Text (`#243447`, `#64748B`), Border (`#E2E8F0`). Tipografi `Plus Jakarta Sans` / `Inter`. Animasi halus berbasis `transform`/`opacity` dengan dukungan `prefers-reduced-motion`.
+- **Visual & Motion:** Graphite (`#202A35`), Deep Navy (`#142B45`), Electric Blue (`#00A6C7`, teks tombol navy), Safety Amber (`#F0A43A`, aksen terbatas), latar `#F5F7F9`, teks `#243447` / `#5A6A7E`, border `#DCE3E9`. Tipografi IBM Plex Sans / Plex Sans Condensed. Gerak hanya pada state hover.
 
 ## 3. Ruang Lingkup Halaman (P0 — Must-Have)
-1. `index.html` — Navbar sticky, Hero 2 kolom, 4 Company Highlights, 6 Featured Products (tanpa harga), 6 Services Overview, Why Choose Us, 5 langkah How It Works, CTA Section, Footer.
-2. `produk.html` — Katalog produk dengan search, filter kategori (9 kategori), filter brand, grid responsif, empty state, dan catatan konsultasi harga.
+1. `index.html`: header, hero pencarian produk, 9 kategori, produk pilihan, kebutuhan per lokasi, merek, jasa instalasi, profil ringkas, CTA, footer.
+2. `produk.html`: pencarian, navigasi kategori, filter (kategori, brand, jenis, resolusi, fitur, koneksi), urutkan, muat lebih banyak, bandingkan, empty state.
 3. `detail-produk.html` — Breadcrumb, galeri foto, nama, brand, kategori, deskripsi lengkap, spesifikasi teknis, fitur unggulan, rekomendasi penggunaan, produk terkait, dan CTA WhatsApp otomatis dengan nama produk.
 4. `layanan.html` — 6 layanan lengkap (Instalasi, Survey & Konsultasi, Konfigurasi DVR/NVR, Integrasi Smartphone, Maintenance & Troubleshooting, Upgrade Sistem) beserta ilustrasi, deskripsi, manfaat, proses, dan CTA.
 5. `tentang-kami.html` — Profil perusahaan, Visi, Misi, Nilai Perusahaan, CTA (tanpa klaim sejarah/sertifikasi/angka fiktif).

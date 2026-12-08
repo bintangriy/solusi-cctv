@@ -1,5 +1,5 @@
 /**
- * Solusi CCTV — Core UI, Navigation, Config Hydration & Articles
+ * Solusi CCTV: header/footer, navigasi, config, dan artikel
  */
 (function () {
   "use strict";
@@ -82,39 +82,98 @@
     }
   ];
 
-  function initNavigation() {
+  // Header dan footer didefinisikan sekali di sini untuk semua halaman
+  const NAV_LINKS = [
+    ["beranda", "index.html", "Beranda"],
+    ["produk", "produk.html", "Produk"],
+    ["layanan", "layanan.html", "Layanan"],
+    ["tentang", "tentang-kami.html", "Tentang Kami"],
+    ["artikel", "artikel.html", "Artikel"]
+  ];
+
+  const brandHTML = `<a href="index.html" class="brand"><img src="assets/images/logo/logo.svg" alt="" width="36" height="36"><span>Solusi CCTV<small>Keamanan Terintegrasi</small></span></a>`;
+
+  function renderLayout() {
+    const page = document.body.dataset.page;
     const header = document.querySelector(".site-header");
+    const footer = document.querySelector(".site-footer");
+
+    header.innerHTML = `
+      <div class="container navbar">
+        ${brandHTML}
+        <nav class="nav" aria-label="Navigasi utama">
+          <button type="button" class="nav-toggle" aria-label="Menu navigasi" aria-expanded="false" aria-controls="nav-menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <ul class="nav-menu" id="nav-menu">
+            ${NAV_LINKS.map(([key, href, label]) => `<li><a href="${href}" class="nav-link"${key === page ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}
+            <li class="nav-menu-contact"><a href="kontak.html" class="nav-link">Kontak</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a href="produk.html#product-search" class="nav-search" aria-label="Cari produk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </a>
+          <a href="kontak.html" class="nav-contact"${page === "kontak" ? ' aria-current="page"' : ""}>Kontak</a>
+          <a href="kontak.html" data-wa-link="general" class="btn btn--navy btn--sm">Konsultasi</a>
+        </div>
+      </div>`;
+
+    footer.innerHTML = `
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            ${brandHTML}
+            <p>Solusi Keamanan Terintegrasi untuk Setiap Kebutuhan.</p>
+          </div>
+          <div>
+            <h2>Kategori produk</h2>
+            <ul class="footer-links footer-links--2col">
+              ${["Indoor Camera", "Outdoor Camera", "IP Camera", "Analog Camera", "Wireless Camera", "PTZ Camera", "DVR", "NVR", "Accessories"]
+                .map((c) => `<li><a href="produk.html?kategori=${encodeURIComponent(c)}">${c}</a></li>`)
+                .join("")}
+            </ul>
+          </div>
+          <div>
+            <h2>Perusahaan</h2>
+            <ul class="footer-links">
+              <li><a href="layanan.html">Layanan instalasi</a></li>
+              <li><a href="tentang-kami.html">Tentang Kami</a></li>
+              <li><a href="artikel.html">Artikel</a></li>
+              <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Hubungi kami</h2>
+            <ul class="footer-contact">
+              <li>WhatsApp: <a href="kontak.html" data-wa-link="general" data-company-wa-display></a></li>
+              <li>Email: <a data-company-email></a></li>
+              <li data-company-address></li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-bottom">&copy; <span data-year></span> Solusi CCTV (solusi-cctv.com)</p>
+      </div>`;
+  }
+
+  function initNavigation() {
     const toggle = document.querySelector(".nav-toggle");
     const menu = document.querySelector(".nav-menu");
+    const setOpen = (open) => {
+      menu.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
 
-    if (header) {
-      const onScroll = () => {
-        header.classList.toggle("is-scrolled", window.scrollY > 12);
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-    }
-
-    if (toggle && menu) {
-      toggle.addEventListener("click", () => {
-        const isOpen = menu.classList.toggle("is-open");
-        toggle.setAttribute("aria-expanded", String(isOpen));
-      });
-
-      menu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          menu.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
-        });
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && menu.classList.contains("is-open")) {
-          menu.classList.remove("is-open");
-          toggle.setAttribute("aria-expanded", "false");
-        }
-      });
-    }
+    toggle.addEventListener("click", () => setOpen(!menu.classList.contains("is-open")));
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.classList.contains("is-open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
   }
 
   function hydrateCompanyConfig() {
@@ -172,31 +231,6 @@
     document.body.appendChild(btn);
   }
 
-  function initScrollReveal() {
-    const items = document.querySelectorAll("[data-reveal]");
-    if (!items.length) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced || !("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
-    );
-
-    items.forEach((el) => observer.observe(el));
-  }
-
   function initArticlesPage() {
     const grid = document.getElementById("articles-grid");
     if (!grid) return;
@@ -228,22 +262,11 @@
       grid.innerHTML = filtered
         .map(
           (item) => `
-        <article class="card product-card">
-          <div class="product-thumb">
-            <img src="${item.image}" alt="${item.title}" loading="lazy">
-          </div>
-          <div class="product-body">
-            <div class="product-meta">
-              <span class="meta-tag">${item.category}</span>
-              ${item.isDraft ? '<span class="meta-tag meta-tag--muted">&bull; Contoh Artikel</span>' : ""}
-            </div>
-            <h2 class="card-title">${item.title}</h2>
-            <p class="card-text" style="margin-bottom: 0.75rem;">${item.summary}</p>
-            <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: 1rem;">Dipublikasikan: ${item.date}</p>
-            <div style="margin-top: auto;">
-              <a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="btn btn--outline btn--sm btn--block">Baca Selengkapnya</a>
-            </div>
-          </div>
+        <article>
+          <img src="${item.image}" alt="" width="1200" height="750" loading="lazy">
+          <p class="article-meta">${item.category}, ${item.date}${item.isDraft ? " (contoh artikel)" : ""}</p>
+          <h2><a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="link">${item.title}</a></h2>
+          <p class="muted">${item.summary}</p>
         </article>`
         )
         .join("");
@@ -274,37 +297,28 @@
         <span aria-hidden="true">/</span>
         <span>${article.title}</span>
       </nav>
-      <article style="max-width: 820px;">
-        <div class="product-meta" style="margin-bottom: 1rem;">
-          <span class="meta-tag">${article.category}</span>
-          ${article.isDraft ? '<span class="meta-tag meta-tag--muted">&bull; Contoh Artikel / Draft Edukasi</span>' : ""}
-          <span style="font-size: 0.875rem; color: var(--color-text-muted);">&bull; ${article.date}</span>
-        </div>
-        <h1 class="section-title" style="margin-bottom: 1.5rem;">${article.title}</h1>
-        <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); margin-bottom: 2rem;">
-          <img src="${article.image}" alt="${article.title}" style="width: 100%; aspect-ratio: 16/9; object-fit: cover;">
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 1.125rem; font-size: 1.0625rem;">
-          ${article.content.map((p) => `<p>${p}</p>`).join("")}
-        </div>
-        <div class="info-notice" style="margin-top: 2.5rem;">
-          <strong>Butuh rekomendasi sistem CCTV?</strong> Konsultasikan kebutuhan lokasi Anda bersama tim Solusi CCTV untuk mendapatkan saran perangkat dan estimasi instalasi yang tepat.
-          <div style="margin-top: 0.875rem;">
-            <a href="${buildWhatsAppUrl(WA_TEMPLATES.general)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Konsultasi Sekarang</a>
+      <article class="article-body stack">
+        <p class="article-meta">${article.category}, ${article.date}${article.isDraft ? " (contoh artikel / draft)" : ""}</p>
+        <h1>${article.title}</h1>
+        <img src="${article.image}" alt="" width="1200" height="750">
+        ${article.content.map((p) => `<p>${p}</p>`).join("")}
+        <div class="notice">
+          <strong>Butuh rekomendasi sistem CCTV?</strong> Konsultasikan kebutuhan lokasi Anda bersama tim Solusi CCTV.
+          <div class="actions" style="margin-top: 0.75rem">
+            <a href="${buildWhatsAppUrl(WA_TEMPLATES.general)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Konsultasi via WhatsApp</a>
           </div>
         </div>
       </article>
-      <section style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--color-border);">
-        <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: 1.5rem;">Artikel Lainnya</h2>
-        <div class="grid grid--3">
+      <section class="detail-section">
+        <h2 class="title--sub">Artikel Lainnya</h2>
+        <div class="article-grid">
           ${related
             .map(
               (item) => `
-            <article class="product-card" style="padding: 1.25rem;">
-              <div class="product-meta"><span class="meta-tag">${item.category}</span></div>
-              <h3 class="card-title">${item.title}</h3>
-              <p class="card-text" style="margin-bottom: 1rem;">${item.summary}</p>
-              <a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="btn btn--outline btn--sm" style="margin-top: auto;">Baca Selengkapnya</a>
+            <article>
+              <p class="article-meta">${item.category}</p>
+              <h3><a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="link">${item.title}</a></h3>
+              <p class="muted">${item.summary}</p>
             </article>`
             )
             .join("")}
@@ -314,10 +328,10 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    renderLayout();
     initNavigation();
     hydrateCompanyConfig();
     initFloatingWhatsApp();
-    initScrollReveal();
     initArticlesPage();
     initArticleDetailPage();
   });

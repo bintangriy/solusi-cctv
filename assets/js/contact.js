@@ -1,5 +1,5 @@
 /**
- * Solusi CCTV — Validasi Formulir Konsultasi & Integrasi WhatsApp (contact.js)
+ * Solusi CCTV: Validasi Formulir Konsultasi & Integrasi WhatsApp (contact.js)
  */
 (function () {
   "use strict";

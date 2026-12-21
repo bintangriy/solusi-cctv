@@ -31,16 +31,19 @@ function buildWhatsAppUrl(message) {
 }
 
 /**
- * Template pesan WhatsApp berdasarkan konteks interaksi pengguna.
+ * Template pesan WhatsApp berdasarkan konteks interaksi pengguna (SCT-FR-004).
  */
 const WA_TEMPLATES = {
   general:
-    "Halo Solusi CCTV, saya ingin berkonsultasi mengenai kebutuhan sistem keamanan CCTV. Mohon informasi lebih lanjut.",
-  product: (productName) =>
-    `Halo Solusi CCTV, saya ingin mengetahui informasi lebih lanjut mengenai produk ${productName}. Mohon informasi mengenai spesifikasi, ketersediaan, dan penawaran harganya.`,
+    "Halo tim Solusi CCTV, saya ingin konsultasi kebutuhan sistem CCTV. Mohon informasi rekomendasi perangkat, perkiraan titik kamera, dan jasa instalasinya.",
+  product: (productName, locationType) => {
+    const loc = locationType ? ` untuk lokasi ${locationType}` : "";
+    return `Halo tim Solusi CCTV, saya ingin konsultasi mengenai solusi ${productName}${loc}. Mohon informasi rekomendasi penempatan, perkiraan titik kamera, ketersediaan, dan penawaran instalasinya.`;
+  },
+  scenario: (scenarioName) =>
+    `Halo tim Solusi CCTV, saya ingin konsultasi solusi CCTV untuk lokasi ${scenarioName}. Mohon rekomendasi titik pantau, jenis kamera yang sesuai, dan estimasi jasa instalasinya.`,
   service: (serviceName) =>
-    `Halo Solusi CCTV, saya tertarik dengan layanan ${serviceName}. Mohon informasi mengenai proses, survey lokasi, dan estimasi biayanya.`,
+    `Halo tim Solusi CCTV, saya tertarik dengan layanan ${serviceName}. Mohon informasi mengenai proses kerja, survei lokasi, dan estimasi biayanya.`,
   quote:
-    "Halo Solusi CCTV, saya ingin meminta penawaran harga untuk pengadaan dan instalasi sistem CCTV."
+    "Halo tim Solusi CCTV, saya ingin meminta rekomendasi perangkat dan penawaran jasa instalasi CCTV sesuai kondisi lokasi saya."
 };
-

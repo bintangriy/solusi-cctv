@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katalog Produk CCTV | Solusi CCTV</title>
-  <meta name="description" content="Katalog perangkat CCTV: Indoor, Outdoor, IP, Analog, Wireless, PTZ Camera, DVR, NVR, dan aksesori. Penawaran harga melalui konsultasi.">
+  <title>Solusi Perangkat &amp; Jasa Instalasi CCTV | Solusi CCTV</title>
+  <meta name="description" content="Rekomendasi perangkat CCTV, DVR, NVR, dan pendampingan instalasi sesuai lokasi rumah, kantor, toko, gudang, hingga industri.">
   <link rel="canonical" href="https://solusi-cctv.com/produk.html">
-  <meta property="og:title" content="Katalog Produk CCTV | Solusi CCTV">
-  <meta property="og:description" content="Cari dan saring perangkat CCTV untuk rumah, kantor, toko, gudang, dan industri.">
+  <meta property="og:title" content="Solusi Perangkat &amp; Jasa Instalasi CCTV | Solusi CCTV">
+  <meta property="og:description" content="Konsultasikan kebutuhan lokasi Anda untuk mendapatkan rekomendasi perangkat CCTV dan jasa instalasi dari Solusi CCTV.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://solusi-cctv.com/produk.html">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
@@ -22,80 +22,182 @@
   <header class="site-header"></header>
 
   <main>
-    <div class="page-head">
-      <div class="container catalog-container">
+    <!-- 1. Header Split Ringkas (catchy, tidak menutupi konten utama) -->
+    <header class="produk-header" aria-labelledby="h-produk-hero">
+      <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Produk</span>
+          <a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Solusi &amp; Perangkat</span>
         </nav>
-        <h1>Katalog Produk CCTV</h1>
-        <p class="muted">Harga dan ketersediaan diberikan melalui konsultasi dengan tim kami.</p>
-        <form class="search catalog-search" id="search-form" role="search">
-          <label for="product-search" class="sr-only">Cari produk</label>
-          <input type="search" id="product-search" name="q" class="field-control" placeholder="Cari kamera, merek, atau tipe produk..." autocomplete="off">
-        </form>
-      </div>
-    </div>
-
-    <div class="container catalog-container">
-      <div class="category-strip" id="category-strip" role="group" aria-label="Kategori produk"></div>
-
-      <div class="catalog">
-        <aside aria-label="Filter produk">
-          <details class="filters" id="filter-panel">
-            <summary>Filter</summary>
-            <form id="filter-form"></form>
-          </details>
-        </aside>
-
-        <div>
-          <div class="toolbar">
-            <p id="result-count" aria-live="polite">Memuat produk...</p>
-            <label>
-              <span class="muted">Urutkan </span>
-              <select id="product-sort" class="field-control">
-                <option value="">Urutan katalog</option>
-                <option value="az">Nama A ke Z</option>
-                <option value="za">Nama Z ke A</option>
-                <option value="res">Resolusi tertinggi</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="active-filters" id="active-filters" aria-label="Filter aktif" hidden></div>
-
-          <div class="compare-bar notice" id="compare-bar" hidden>
-            <p id="compare-status" role="status"></p>
+        <div class="produk-header-grid">
+          <div>
+            <h1 class="title" id="h-produk-hero">Solusi Perangkat &amp; Pendampingan Instalasi CCTV</h1>
+            <p>Kami membantu menentukan kombinasi kamera, titik pantau, dan pemasangan sesuai kondisi lokasi Anda—bukan sekadar menjual unit.</p>
             <div class="actions">
-              <button type="button" id="compare-toggle" class="btn btn--primary btn--sm" disabled>Bandingkan spesifikasi</button>
-              <button type="button" id="compare-clear" class="btn btn--outline btn--sm">Hapus pilihan</button>
+              <a href="kontak.html" data-wa-link="general" class="btn btn--navy">Konsultasi via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="layanan.html" class="btn btn--outline">Detail layanan instalasi</a>
             </div>
           </div>
-          <div class="table-wrap" id="compare-table" tabindex="0" role="region" aria-label="Tabel perbandingan" hidden></div>
-
-          <div class="product-grid" id="catalog-grid">
-            <noscript><p>Aktifkan JavaScript untuk melihat katalog.</p></noscript>
-          </div>
-
-          <div class="empty-state" id="catalog-empty" hidden>
-            <h2 class="title--sub">Produk tidak ditemukan</h2>
-            <p>Ubah kata kunci atau kurangi filter yang aktif.</p>
-            <button type="button" id="reset-filters" class="btn btn--outline">Hapus semua filter</button>
-          </div>
-
-          <div class="load-more">
-            <button type="button" id="load-more" class="btn btn--outline" hidden>Muat lebih banyak</button>
+          <div class="produk-header-media">
+            <img src="assets/images/services/instalasi.jpg" alt="Teknisi Solusi CCTV melakukan pemasangan kamera pengawas di ruang perkantoran" width="1200" height="670" fetchpriority="high">
           </div>
         </div>
       </div>
-    </div>
+    </header>
 
-    <section class="band">
+    <!-- 2. Grid Skenario Lokasi seperti Beranda (klik untuk membuka deskripsi & panduan titik pantau) -->
+    <section class="section" id="skenario" aria-labelledby="h-skenario">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="title" id="h-skenario">Pilih Berdasarkan Jenis Lokasi</h2>
+            <p class="lead">Klik salah satu lokasi untuk melihat panduan titik pantau, deskripsi solusi, dan menyaring perangkat yang cocok di bawah.</p>
+          </div>
+          <button type="button" id="scenario-all-btn" class="btn btn--outline btn--sm" hidden>Tampilkan semua lokasi</button>
+        </div>
+
+        <ul class="solution-grid" id="scenario-selector">
+          <li>
+            <button type="button" class="solution-btn" data-scenario="rumah" aria-pressed="false">
+              <span class="solution-btn-media"><img src="assets/images/solutions/rumah.jpg" alt="" width="800" height="600" loading="lazy"></span>
+              <h3>CCTV untuk Rumah &amp; Ruko</h3>
+              <p>Teras, pagar, garasi, dan ruang keluarga.</p>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="solution-btn" data-scenario="perkantoran" aria-pressed="false">
+              <span class="solution-btn-media"><img src="assets/images/solutions/perkantoran.jpg" alt="" width="800" height="600" loading="lazy"></span>
+              <h3>CCTV untuk Perkantoran</h3>
+              <p>Lobi, koridor, dan ruang kerja.</p>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="solution-btn" data-scenario="retail" aria-pressed="false">
+              <span class="solution-btn-media"><img src="assets/images/solutions/retail.jpg" alt="" width="800" height="600" loading="lazy"></span>
+              <h3>CCTV untuk Retail &amp; Toko</h3>
+              <p>Kasir, etalase, dan pintu masuk.</p>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="solution-btn" data-scenario="gudang" aria-pressed="false">
+              <span class="solution-btn-media"><img src="assets/images/solutions/gudang.jpg" alt="" width="800" height="600" loading="lazy"></span>
+              <h3>CCTV untuk Gudang</h3>
+              <p>Lorong rak, area muat, dan gerbang.</p>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="solution-btn" data-scenario="gedung" aria-pressed="false">
+              <span class="solution-btn-media"><img src="assets/images/solutions/gedung.jpg" alt="" width="800" height="600" loading="lazy"></span>
+              <h3>CCTV untuk Gedung Komersial</h3>
+              <p>Banyak lantai dengan perekaman terpusat.</p>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="solution-btn" data-scenario="industri" aria-pressed="false">
+              <span class="solution-btn-media"><img src="assets/images/solutions/industri.jpg" alt="" width="800" height="600" loading="lazy"></span>
+              <h3>CCTV untuk Industri</h3>
+              <p>Area produksi dan perimeter yang luas.</p>
+            </button>
+          </li>
+        </ul>
+
+        <div class="scenario-detail" id="scenario-guide" hidden></div>
+      </div>
+    </section>
+
+    <!-- 3. Daftar Solusi Perangkat Berbentuk Baris Editorial (latar tint #F5F7F9) -->
+    <section class="section section--tint" id="rekomendasi-perangkat" aria-labelledby="h-rekomendasi">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="title" id="h-rekomendasi">Rekomendasi Perangkat &amp; Spesifikasi Inti</h2>
+            <p class="lead">Seluruh perangkat dapat dipesan sekaligus bersama jasa survei, penarikan kabel, konfigurasi, dan perawatan berkala.</p>
+          </div>
+          <p id="result-count" class="muted" aria-live="polite">Memuat rekomendasi...</p>
+        </div>
+
+        <div class="category-strip" id="category-strip" role="group" aria-label="Kategori perangkat"></div>
+
+        <form class="catalog-controls" id="search-form" role="search">
+          <div>
+            <label for="product-search" class="sr-only">Cari perangkat</label>
+            <input type="search" id="product-search" name="q" class="field-control" placeholder="Cari tipe perangkat atau kebutuhan (mis. outdoor, PoE, NVR)..." autocomplete="off">
+          </div>
+          <div>
+            <label for="brand-select" class="sr-only">Filter merek</label>
+            <select id="brand-select" class="field-control">
+              <option value="">Semua merek</option>
+            </select>
+          </div>
+          <div>
+            <label for="product-sort" class="sr-only">Urutkan</label>
+            <select id="product-sort" class="field-control">
+              <option value="">Urutan rekomendasi</option>
+              <option value="az">Nama A ke Z</option>
+              <option value="za">Nama Z ke A</option>
+              <option value="res">Resolusi tertinggi</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="active-filters" id="active-filters" aria-label="Filter aktif" hidden></div>
+
+        <div class="compare-bar notice" id="compare-bar" hidden>
+          <p id="compare-status" role="status"></p>
+          <div class="actions">
+            <button type="button" id="compare-toggle" class="btn btn--primary btn--sm" disabled>Bandingkan spesifikasi</button>
+            <button type="button" id="compare-clear" class="btn btn--outline btn--sm">Hapus pilihan</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="compare-table" tabindex="0" role="region" aria-label="Tabel perbandingan" hidden></div>
+
+        <div class="solution-list" id="catalog-grid">
+          <noscript><p>Aktifkan JavaScript untuk melihat rekomendasi perangkat.</p></noscript>
+        </div>
+
+        <div class="empty-state" id="catalog-empty" hidden>
+          <h3 class="title--sub">Solusi spesifik belum ditemukan di daftar ini</h3>
+          <p>Kebutuhan lokasi Anda mungkin memerlukan kombinasi perangkat khusus. Diskusikan langsung bersama tim teknis kami.</p>
+          <div class="actions" style="justify-content: center">
+            <a href="kontak.html" data-wa-link="general" class="btn btn--primary">Konsultasi via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+            <button type="button" id="reset-filters" class="btn btn--outline">Hapus filter</button>
+          </div>
+        </div>
+
+        <div class="load-more">
+          <button type="button" id="load-more" class="btn btn--outline" hidden>Tampilkan perangkat lainnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Alur Pendampingan Layanan (putih) -->
+    <section class="section" id="alur-layanan" aria-labelledby="h-alur">
+      <div class="container split split--flip">
+        <img src="assets/images/services/survey.jpg" alt="Tim teknis memeriksa denah bangunan untuk penentuan titik kamera CCTV" width="1200" height="750" loading="lazy">
+        <div class="stack">
+          <h2 class="title" id="h-alur">Pendampingan Penuh dari Survei hingga Pemeliharaan</h2>
+          <p class="lead">Anda tidak perlu menebak sendiri spesifikasi kabel, lensa, atau kapasitas penyimpanan.</p>
+          <ol class="rows">
+            <li><strong>01. Konsultasi &amp; survei lokasi</strong>Pemetaan akses masuk, pencahayaan, dan area blind spot.</li>
+            <li><strong>02. Rekomendasi &amp; penawaran</strong>Daftar perangkat, kapasitas harddisk, serta estimasi pemasangan transparan.</li>
+            <li><strong>03. Instalasi &amp; konfigurasi</strong>Pemasangan rapi, pengaturan DVR/NVR, dan integrasi pantauan di smartphone.</li>
+            <li><strong>04. Serah terima &amp; maintenance</strong>Uji fungsi seluruh titik kamera, panduan pemakaian, dan dukungan perawatan.</li>
+          </ol>
+          <a href="layanan.html" class="link">Pelajari seluruh layanan instalasi &amp; maintenance</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CTA Penutup (seragam dengan seluruh situs) -->
+    <section class="band" aria-labelledby="h-produk-cta">
       <div class="container">
         <div>
-          <h2>Belum yakin memilih tipe yang mana?</h2>
-          <p>Ceritakan lokasi dan jumlah titik pantau, kami bantu menyusun daftar perangkatnya.</p>
+          <h2 id="h-produk-cta">Belum yakin menentukan tipe kamera dan jumlah titiknya?</h2>
+          <p>Ceritakan jenis lokasi dan area yang ingin dipantau. Tim kami membantu menyusun rekomendasi perangkat sekaligus estimasi pemasangannya.</p>
         </div>
-        <div class="actions"><a href="kontak.html" data-wa-link="quote" class="btn btn--primary">Minta penawaran</a></div>
+        <div class="actions">
+          <a href="kontak.html" data-wa-link="quote" class="btn btn--primary">Konsultasi via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="kontak.html" class="btn btn--light">Isi form konsultasi</a>
+        </div>
       </div>
     </section>
   </main>

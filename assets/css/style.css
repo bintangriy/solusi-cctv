@@ -23,6 +23,10 @@
   --space: 4rem;            /* jarak vertikal section */
   --radius: 2px;
   --header-h: 72px;
+
+  /* AntiSlop signature easings */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -43,7 +47,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button, select, summary, label[for], input[type="checkbox"] { cursor: pointer; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 p { margin: 0; }
-h1, h2, h3 {
+h1, h2, h3, h4 {
   margin: 0;
   font-family: var(--font-head);
   font-weight: 600;
@@ -97,8 +101,25 @@ section[id] { scroll-margin-top: var(--header-h); }
 .title--sub { font-size: 1.375rem; margin-bottom: 1rem; }
 .lead { margin-top: 0.5rem; color: var(--muted); max-width: 64ch; }
 .muted { color: var(--muted); }
-.link { color: var(--blue-ink); font-weight: 600; }
-.link:hover { text-decoration: underline; }
+.link {
+  position: relative;
+  display: inline-block;
+  color: var(--blue-ink);
+  font-weight: 600;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms var(--ease-io);
+}
+.link:hover::after { transform: scaleX(1); }
 .stack > * + * { margin-top: 1rem; }
 
 /* Header */
@@ -204,5 +225,41 @@ section[id] { scroll-margin-top: var(--header-h); }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  a, button { transition: background-color 150ms, border-color 150ms, color 150ms; }
+  a, button {
+    transition:
+      background-color 240ms var(--ease-expo),
+      border-color 240ms var(--ease-expo),
+      color 240ms var(--ease-expo),
+      transform 280ms var(--ease-expo);
+  }
+
+  /* Intentional scroll reveals (transform + opacity only) */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 680ms var(--ease-expo),
+      transform 680ms var(--ease-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hero entrance choreography */
+  @keyframes heroRise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes heroMediaSettle {
+    from { transform: scale(1.045); }
+    to { transform: scale(1); }
+  }
+  .hero-bg { animation: heroMediaSettle 1.1s var(--ease-expo) both; }
+  .hero-content > * { animation: heroRise 760ms var(--ease-expo) both; }
+  .hero-content > *:nth-child(1) { animation-delay: 40ms; }
+  .hero-content > *:nth-child(2) { animation-delay: 120ms; }
+  .hero-content > *:nth-child(3) { animation-delay: 200ms; }
+  .hero-content > *:nth-child(4) { animation-delay: 280ms; }
 }

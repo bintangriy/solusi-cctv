@@ -141,6 +141,7 @@
               <li><a href="tentang-kami.html">Tentang Kami</a></li>
               <li><a href="artikel.html">Artikel</a></li>
               <li><a href="kontak.html">Kontak</a></li>
+              <li><a href="kebijakan-privasi.html">Kebijakan Privasi</a></li>
             </ul>
           </div>
           <div>
@@ -327,6 +328,34 @@
     `;
   }
 
+  function initMotion() {
+    const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets = document.querySelectorAll("main > section:not(.hero), .service-row, .band");
+    if (!targets.length) return;
+
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+    );
+
+    targets.forEach((el) => {
+      el.setAttribute("data-reveal", "");
+      observer.observe(el);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderLayout();
     initNavigation();
@@ -334,6 +363,7 @@
     initFloatingWhatsApp();
     initArticlesPage();
     initArticleDetailPage();
+    initMotion();
   });
 })();
 

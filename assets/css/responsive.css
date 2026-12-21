@@ -47,7 +47,11 @@
 
   .product-grid, .catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .solution-grid, .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split, .detail-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .split, .detail-grid, .contact-grid, .scenario-spotlight, .produk-header-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .sol-row { grid-template-columns: 140px minmax(0, 1fr); gap: 1.25rem; }
+  .sol-row-aside { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .sol-row-aside .btn { flex: 1 1 180px; }
+  .catalog-controls { grid-template-columns: minmax(0, 1fr); }
   .split--flip > :first-child { order: 0; }
 
   .catalog { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -70,7 +74,9 @@
   .nav-actions { gap: 0.25rem; }
 
   .product-grid, .catalog .product-grid, .solution-grid, .article-grid,
-  .footer-grid, .form-grid, .filter-row { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid, .form-grid, .filter-row, .sol-row, .sol-row-specs { grid-template-columns: minmax(0, 1fr); }
+  .sol-row:hover { padding-left: 0.5rem; }
+  .scenario-detail { padding: 1.25rem; }
 
   .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .category-grid a { padding: 0.375rem; font-size: 0.8125rem; }

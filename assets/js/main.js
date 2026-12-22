@@ -82,16 +82,19 @@
     }
   ];
 
-  // Header dan footer didefinisikan sekali di sini untuk semua halaman
+  // Header, footer, dan CTA didefinisikan sekali di sini untuk semua halaman
   const NAV_LINKS = [
     ["beranda", "index.html", "Beranda"],
-    ["produk", "produk.html", "Solusi & Perencanaan"],
-    ["layanan", "layanan.html", "Layanan Instalasi"],
+    ["produk", "produk.html", "Rencanakan CCTV"],
+    ["layanan", "layanan.html", "Layanan"],
     ["tentang", "tentang-kami.html", "Tentang Kami"],
-    ["artikel", "artikel.html", "Artikel"]
+    ["artikel", "artikel.html", "Artikel"],
+    ["kontak", "kontak.html", "Kontak"]
   ];
 
   const brandHTML = `<a href="index.html" class="brand"><img src="assets/images/logo/logo.svg" alt="" width="34" height="34"><span>Solusi CCTV</span></a>`;
+
+  const WA_ICON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
 
   function renderLayout() {
     const page = document.body.dataset.page;
@@ -107,51 +110,34 @@
           </button>
           <ul class="nav-menu" id="nav-menu">
             ${NAV_LINKS.map(([key, href, label]) => `<li><a href="${href}" class="nav-link"${key === page ? ' aria-current="page"' : ""}>${label}</a></li>`).join("")}
-            <li class="nav-menu-contact"><a href="kontak.html" class="nav-link">Kontak</a></li>
           </ul>
         </nav>
         <div class="nav-actions">
-          <a href="produk.html#perencana-sistem" class="nav-search" aria-label="Rencanakan sistem CCTV">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          </a>
-          <a href="kontak.html" class="nav-contact"${page === "kontak" ? ' aria-current="page"' : ""}>Kontak</a>
-          <a href="kontak.html" data-wa-link="general" class="btn btn--navy btn--sm">Konsultasi</a>
+          <a href="kontak.html" data-wa-link="general" class="btn btn--wa btn--sm"><span>Konsultasi<span class="long"> via WhatsApp</span></span></a>
         </div>
       </div>`;
 
     footer.innerHTML = `
-      <div class="footer-bg-media" aria-hidden="true">
-        <video data-src="assets/videos/cctv-footer.mp4" poster="assets/images/hero/poster-footer.jpg" muted loop playsinline preload="none"></video>
-      </div>
-      <svg class="footer-lens" viewBox="0 0 320 320" fill="none" aria-hidden="true">
-        <circle cx="160" cy="160" r="154" stroke="#8FDDF0" stroke-width="1" stroke-dasharray="6 10"/>
-        <circle cx="160" cy="160" r="118" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.6"/>
-        <circle cx="160" cy="160" r="76" stroke="#00A6C7" stroke-width="1.2" stroke-dasharray="2 8"/>
-        <path d="M160 6v24M160 290v24M6 160h24M290 160h24" stroke="#8FDDF0" stroke-width="1"/>
-      </svg>
-      <div class="footer-watermark" aria-hidden="true">SOLUSI CCTV</div>
       <div class="container">
-        <div class="footer-status-bar">
-          <span class="footer-signal"><span class="footer-signal-dot" aria-hidden="true"></span>SOLUSI-CCTV.COM &middot; INTEGRATED SURVEILLANCE</span>
-          <span>KONSULTASI &amp; INSTALASI &middot; INDONESIA</span>
-        </div>
-        <div class="footer-grid">
+        <div class="f-grid">
           <div>
             ${brandHTML}
-            <p class="muted" style="margin-top: 0.75rem; color: #9FB1C5; max-width: 28ch;">Perencanaan, instalasi, dan pemeliharaan sistem keamanan CCTV terintegrasi.</p>
+            <p class="f-about">Konsultasi, perencanaan, instalasi, dan perawatan sistem CCTV untuk rumah, kantor, toko, gudang, dan industri.</p>
+            <a href="kontak.html" data-wa-link="general" class="btn btn--wa">Konsultasi via WhatsApp</a>
           </div>
           <div>
-            <h2>Solusi &amp; Layanan</h2>
-            <ul class="footer-links">
-              <li><a href="produk.html#perencana-sistem">Perencana Sistem</a></li>
-              <li><a href="produk.html#skenario">Solusi per Lokasi</a></li>
-              <li><a href="produk.html#tipe-sistem">Tipe Perangkat</a></li>
-              <li><a href="layanan.html">Jasa Instalasi &amp; Maintenance</a></li>
+            <h2>Layanan</h2>
+            <ul class="f-links">
+              <li><a href="produk.html#perencana-sistem">Rencanakan Kebutuhan CCTV</a></li>
+              <li><a href="layanan.html#survey">Survei &amp; Konsultasi</a></li>
+              <li><a href="layanan.html#instalasi">Instalasi CCTV</a></li>
+              <li><a href="layanan.html#maintenance">Maintenance &amp; Perbaikan</a></li>
+              <li><a href="layanan.html#upgrade">Upgrade Sistem Lama</a></li>
             </ul>
           </div>
           <div>
             <h2>Perusahaan</h2>
-            <ul class="footer-links">
+            <ul class="f-links">
               <li><a href="tentang-kami.html">Tentang Kami</a></li>
               <li><a href="artikel.html">Artikel</a></li>
               <li><a href="kontak.html">Kontak</a></li>
@@ -160,18 +146,76 @@
           </div>
           <div>
             <h2>Hubungi Kami</h2>
-            <ul class="footer-contact">
-              <li>WhatsApp: <a href="kontak.html" data-wa-link="general" data-company-wa-display style="color: #8FDDF0;"></a></li>
-              <li>Email: <a data-company-email></a></li>
-              <li data-company-address></li>
+            <ul class="f-contact">
+              <li><b>WhatsApp</b><a href="kontak.html" data-wa-link="general" data-company-wa-display></a></li>
+              <li><b>Email</b><a data-company-email></a></li>
+              <li><b>Alamat</b><span data-company-address></span></li>
+              <li><b>Jam operasional</b><span data-company-hours></span></li>
             </ul>
           </div>
         </div>
-        <div class="footer-bottom">
+        <div class="f-bottom">
           <span>&copy; <span data-year></span> Solusi CCTV (solusi-cctv.com)</span>
-          <span data-company-hours></span>
+          <span>Konsultasi &amp; instalasi CCTV profesional</span>
         </div>
       </div>`;
+  }
+
+  // CTA bersama: konten per halaman, tampilan seragam
+  const CTA_VARIANTS = {
+    home: {
+      eyebrow: "Mulai dari percakapan singkat",
+      title: "Ceritakan bangunan Anda. Kami bantu merencanakan sistemnya.",
+      text: "Sampaikan jenis lokasi dan kebutuhan pengawasan. Tim teknis akan membantu menentukan langkah berikutnya, termasuk jadwal survei.",
+      wa: () => WA_TEMPLATES.quote,
+      cta: "Konsultasi via WhatsApp",
+      alt: ["Rencanakan Kebutuhan", "produk.html#perencana-sistem"],
+      video: "assets/videos/cctv-cta-home.mp4",
+      poster: "assets/images/hero/poster-cta-home"
+    },
+    planner: {
+      eyebrow: "Siap melangkah",
+      title: "Bahas hasil rencana Anda langsung dengan tim teknis.",
+      text: "Rekomendasi awal perlu dipastikan lewat konsultasi dan survei lokasi sebelum menjadi penawaran.",
+      wa: () => WA_TEMPLATES.quote,
+      cta: "Konsultasi via WhatsApp",
+      alt: ["Isi Form Konsultasi", "kontak.html"],
+      video: "assets/videos/cctv-cta-produk.mp4",
+      poster: "assets/images/hero/poster-cta-produk"
+    },
+    services: {
+      eyebrow: "Survei, instalasi, perawatan",
+      title: "Butuh teknisi untuk survei atau instalasi?",
+      text: "Ceritakan kondisi bangunan atau kendala sistem CCTV Anda. Kami bantu arahkan layanan yang paling sesuai.",
+      wa: () => WA_TEMPLATES.service("Survei dan Instalasi CCTV"),
+      cta: "Jadwalkan via WhatsApp",
+      alt: ["Rencanakan Kebutuhan", "produk.html#perencana-sistem"],
+      image: "assets/images/hero/cta-layanan"
+    }
+  };
+
+  function renderCTAs() {
+    document.querySelectorAll("[data-cta]").forEach((el) => {
+      const v = CTA_VARIANTS[el.dataset.cta];
+      if (!v) return;
+      const media = v.video
+        ? `<video class="band-video" data-src="${v.video}" poster="${v.poster}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>`
+        : `<picture><source srcset="${v.image}.webp" type="image/webp"><img class="band-bg" src="${v.image}.jpg" alt="" width="1400" height="787" loading="lazy" decoding="async" aria-hidden="true"></picture>`;
+      el.classList.add("band");
+      el.classList.remove("c-cta");
+      el.innerHTML = `
+        ${media}
+        <div class="container">
+          <div class="band-copy">
+            <h2>${v.title}</h2>
+            <p>${v.text}</p>
+          </div>
+          <div class="actions">
+            <a href="${buildWhatsAppUrl(v.wa())}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">${v.cta} <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="${v.alt[1]}" class="btn btn--light">${v.alt[0]}</a>
+          </div>
+        </div>`;
+    });
   }
 
   function initNavigation() {
@@ -203,6 +247,7 @@
       let message = WA_TEMPLATES.general;
       if (type === "product" && param) message = WA_TEMPLATES.product(param);
       else if (type === "service" && param) message = WA_TEMPLATES.service(param);
+      else if (type === "scenario" && param) message = WA_TEMPLATES.scenario(param);
       else if (type === "quote") message = WA_TEMPLATES.quote;
 
       el.setAttribute("href", buildWhatsAppUrl(message));
@@ -232,6 +277,18 @@
     });
   }
 
+  function renderTestimonials() {
+    const box = document.getElementById("testimonials");
+    if (!box || typeof COMPANY_CONFIG === "undefined") return;
+    const list = (COMPANY_CONFIG.testimonials || []).filter((t) => t && t.quote && t.name);
+    if (!list.length) return;
+    const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    box.innerHTML = list
+      .map((t) => `<blockquote class="c-quote"><p>&ldquo;${esc(t.quote)}&rdquo;</p><footer>${esc(t.name)}${t.location ? `, ${esc(t.location)}` : ""}</footer></blockquote>`)
+      .join("");
+    box.hidden = false;
+  }
+
   function initFloatingWhatsApp() {
     if (typeof COMPANY_CONFIG === "undefined" || document.querySelector(".wa-float")) return;
     const btn = document.createElement("a");
@@ -244,7 +301,7 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
       </svg>
-      <span>Konsultasi WhatsApp</span>
+      <span>Chat Konsultasi</span>
     `;
     document.body.appendChild(btn);
   }
@@ -316,13 +373,6 @@
     const related = ARTICLES_DATA.filter((a) => a.slug !== article.slug).slice(0, 3);
 
     container.innerHTML = `
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Beranda</a>
-        <span aria-hidden="true">/</span>
-        <a href="artikel.html">Artikel</a>
-        <span aria-hidden="true">/</span>
-        <span>${article.title}</span>
-      </nav>
       <article class="article-body stack">
         <p class="article-meta">${article.category}, ${article.date}${article.isDraft ? " (contoh artikel / draft)" : ""}</p>
         <h1>${article.title}</h1>
@@ -360,7 +410,7 @@
 
   function initMotion() {
     const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const targets = document.querySelectorAll("main > section:not(.hero):not(.home-hero), .service-row, .band");
+    const targets = document.querySelectorAll("main > section:not(.c-hero):not(.c-pagehead), .c-svc, .band, .c-areas > *, .c-steps > *");
     if (!targets.length) return;
 
     if (prefersReduced || !("IntersectionObserver" in window)) {
@@ -388,7 +438,7 @@
 
   function initCctvMedia() {
     const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const videos = document.querySelectorAll("video.cctv-video, video.band-video, .footer-bg-media video");
+    const videos = document.querySelectorAll("video.cctv-video, video.band-video");
 
     videos.forEach((vid) => {
       const markReady = () => vid.classList.add("is-ready");
@@ -426,8 +476,10 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     renderLayout();
+    renderCTAs();
     initNavigation();
     hydrateCompanyConfig();
+    renderTestimonials();
     initFloatingWhatsApp();
     initArticlesPage();
     initArticleDetailPage();

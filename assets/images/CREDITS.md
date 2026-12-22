@@ -65,3 +65,13 @@ Format URL asal: `https://images.unsplash.com/photo-<id>`
 
 ## 3. Wikimedia Commons & Creative Commons Photography
 - `products/aksesori` (Konektor BNC koaksial), `services/upgrade` (Unit kamera eksisting), `solutions/produk-gedung` (Flickr CC `9569863543` — Gedung perkantoran modern), `articles/artikel-2` (Port switch RJ45), `articles/artikel-4` (Kamera dome eksterior), `articles/artikel-5` (Harddisk penyimpanan NAS/Surveillance).
+
+## 3. Tambahan Redesain Konsultasi (Unsplash License — Bebas Komersial)
+
+| File Lokal | Unsplash Photo (halaman sumber) | Fotografer | Konteks Penggunaan |
+|---|---|---|---|
+| `hero/teknisi-instalasi` | https://unsplash.com/photos/K4dBR3TiH4U | Citadel Life Safety | Hero Beranda: teknisi berhelm memeriksa panel perangkat |
+| `services/monitoring` | https://unsplash.com/photos/D4jB19C9Eg8 | Cova Software | Pemantauan multi-kamera pada monitor |
+| `services/pasang-kamera` | https://unsplash.com/photos/pEgDmoDZkng | Samsung Memory | Tangan memasang kamera pada dinding |
+
+Catatan: foto stok digunakan sebagai ilustrasi suasana kerja, bukan dokumentasi proyek Solusi CCTV. Ganti dengan foto proyek nyata perusahaan bila tersedia.

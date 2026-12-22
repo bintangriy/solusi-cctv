@@ -14,180 +14,99 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222f">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261222f">
-  <link rel="stylesheet" href="assets/css/responsive.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223a">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261223a">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261223a">
+  <link rel="stylesheet" href="assets/css/consult.css?v=20261223e">
 </head>
 <body data-page="layanan">
   <header class="site-header"></header>
 
-  <main>
-    <header class="page-hero">
+  <main id="konten">
+    <header class="page-hero" aria-labelledby="h-layanan">
       <picture>
         <source srcset="assets/images/hero/banner-layanan.webp" type="image/webp">
         <img class="page-hero-bg" src="assets/images/hero/banner-layanan.jpg" alt="" width="1600" height="1067" fetchpriority="high" decoding="async" aria-hidden="true">
       </picture>
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Layanan</span>
-        </nav>
-        <h1>Layanan Instalasi &amp; Maintenance CCTV</h1>
-        <p class="page-hero-lead">Pendampingan teknis menyeluruh dari survei titik pantau, penarikan kabel rapi, konfigurasi NVR/DVR, hingga perawatan berkala.</p>
+        <h1 id="h-layanan">Dari survei sampai perawatan, ditangani satu tim.</h1>
+        <p class="page-hero-lead">Enam layanan yang saling menyambung: merencanakan sistem baru, memperbaiki yang bermasalah, atau meng-upgrade CCTV lama.</p>
       </div>
     </header>
 
-    <div class="section">
-      <div class="container">
-        <article class="service-row split" id="instalasi">
-          <picture>
-            <source srcset="assets/images/services/instalasi.webp" type="image/webp">
-            <img src="assets/images/services/instalasi.jpg" alt="Tim teknisi memeriksa instalasi sistem dan perangkat panel keamanan" width="1280" height="720" fetchpriority="high" decoding="async">
-          </picture>
-          <div class="stack">
-            <h2 class="title">Instalasi CCTV</h2>
-            <p>Pemasangan kamera indoor &amp; outdoor beserta penataan jalur kabel dan perekam.</p>
-            <details class="disclosure">
-              <summary>Manfaat &amp; proses</summary>
-              <div class="disclosure-body">
-                <ul class="rows">
-                  <li><strong>Manfaat</strong>Penempatan presisi dan kabel terlindungi rapi.</li>
-                  <li><strong>Proses</strong>Penarikan kabel, pemasangan bracket, terminasi, uji sudut pandang.</li>
-                </ul>
-              </div>
-            </details>
-            <a href="kontak.html" data-wa-link="service" data-wa-param="Instalasi CCTV" class="btn btn--primary">Konsultasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
+    <nav class="c-jump" aria-label="Loncat ke layanan">
+      <div class="container c-jump-list"><a href="#survey">Survei & Konsultasi</a><a href="#instalasi">Instalasi</a><a href="#konfigurasi">Konfigurasi</a><a href="#smartphone">Smartphone</a><a href="#maintenance">Maintenance</a><a href="#upgrade">Upgrade</a></div>
+    </nav>
 
-        <article class="service-row split split--flip" id="survey">
-          <picture>
-            <source srcset="assets/images/services/survey.webp" type="image/webp">
-            <img src="assets/images/services/survey.jpg" alt="Dua teknisi memeriksa gambar denah di meja kerja" width="1200" height="750" loading="lazy" decoding="async">
-          </picture>
-          <div class="stack">
-            <h2 class="title">Survei &amp; Konsultasi Lokasi</h2>
-            <p>Pemetaan titik kamera, pilihan lensa, dan estimasi jalur kabel sebelum pemasangan.</p>
-            <details class="disclosure">
-              <summary>Manfaat &amp; proses</summary>
-              <div class="disclosure-body">
-                <ul class="rows">
-                  <li><strong>Manfaat</strong>Jumlah kamera tepat guna dan blind spot minimal.</li>
-                  <li><strong>Proses</strong>Diskusi kebutuhan, pemetaan area kritis, rekomendasi spesifikasi.</li>
-                </ul>
-              </div>
-            </details>
-            <a href="kontak.html" data-wa-link="service" data-wa-param="Survey dan Konsultasi Lokasi" class="btn btn--primary">Jadwalkan Survei <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+    <div class="container">
+        <article class="c-svc" id="survey" aria-labelledby="h-survey">
+          <div class="c-svc-media"><picture><source srcset="assets/images/services/survey.webp" type="image/webp"><img src="assets/images/services/survey.jpg" alt="Dua teknisi memeriksa gambar denah di meja kerja" width="1200" height="750" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <h2 id="h-survey">Survei & Konsultasi Lokasi</h2>
+            <p class="c-svc-what">Teknisi datang memeriksa bangunan Anda, memetakan titik kamera, memilih lensa, dan memperkirakan jalur kabel sebelum ada yang dipasang.</p>
+            <div class="c-svc-block"><h3>Masalah yang diselesaikan</h3><p>Memasang CCTV tanpa survei sering berujung pada kamera berlebih di satu area, blind spot di area lain, dan biaya tambahan yang tidak terduga.</p></div>
+            <div class="c-svc-block"><h3>Yang Anda terima</h3><ul><li><span>Pemetaan titik kamera sesuai area kritis</span></li><li><span>Rekomendasi jenis kamera dan perekam</span></li><li><span>Perkiraan jalur kabel dan kebutuhan pekerjaan</span></li><li><span>Dasar penawaran yang lebih akurat</span></li></ul></div>
+            <div class="actions"><a href="kontak.html" data-wa-link="service" data-wa-param="Survey dan Konsultasi Lokasi" class="btn btn--wa">Jadwalkan Survei</a></div>
           </div>
         </article>
-
-        <article class="service-row split" id="konfigurasi">
-          <picture>
-            <source srcset="assets/images/services/konfigurasi.webp" type="image/webp">
-            <img src="assets/images/services/konfigurasi.jpg" alt="Engineer mengonfigurasi server perekam NVR dan sistem jaringan keamanan" width="1280" height="720" loading="lazy" decoding="async">
-          </picture>
-          <div class="stack">
-            <h2 class="title">Konfigurasi DVR/NVR</h2>
-            <p>Pengaturan kapasitas simpan, jadwal perekaman, dan hak akses perangkat.</p>
-            <details class="disclosure">
-              <summary>Manfaat &amp; proses</summary>
-              <div class="disclosure-body">
-                <ul class="rows">
-                  <li><strong>Manfaat</strong>Retensi rekaman terukur dan playback lebih cepat.</li>
-                  <li><strong>Proses</strong>Inisialisasi harddisk, jadwal rekaman, pengaturan akun.</li>
-                </ul>
-              </div>
-            </details>
-            <a href="kontak.html" data-wa-link="service" data-wa-param="Konfigurasi DVR/NVR" class="btn btn--primary">Konsultasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+        <article class="c-svc c-svc--flip" id="instalasi" aria-labelledby="h-instalasi">
+          <div class="c-svc-media"><picture><source srcset="assets/images/services/pasang-kamera.webp" type="image/webp"><img src="assets/images/services/pasang-kamera.jpg" alt="Tangan memasang kamera CCTV pada dinding" width="975" height="1300" loading="lazy" decoding="async" style="object-position:50% 30%"></picture></div>
+          <div>
+            <h2 id="h-instalasi">Instalasi CCTV</h2>
+            <p class="c-svc-what">Pemasangan kamera indoor dan outdoor, penarikan serta perapian kabel, dan pemasangan perekam sesuai titik hasil survei.</p>
+            <div class="c-svc-block"><h3>Masalah yang diselesaikan</h3><p>Instalasi asal-asalan membuat kabel berantakan, sudut pandang meleset, dan kamera cepat rusak terkena cuaca.</p></div>
+            <div class="c-svc-block"><h3>Yang Anda terima</h3><ul><li><span>Kamera terpasang pada titik yang sudah direncanakan</span></li><li><span>Kabel terlindungi dan tertata rapi</span></li><li><span>Uji sudut pandang tiap kamera</span></li><li><span>Sistem siap dipakai saat serah terima</span></li></ul></div>
+            <div class="actions"><a href="kontak.html" data-wa-link="service" data-wa-param="Instalasi CCTV" class="btn btn--wa">Minta Jadwal Instalasi</a></div>
           </div>
         </article>
-
-        <article class="service-row split split--flip" id="smartphone">
-          <picture>
-            <source srcset="assets/images/services/smartphone.webp" type="image/webp">
-            <img src="assets/images/services/smartphone.jpg" alt="Kamera pan-tilt di samping smartphone untuk akses pemantauan jarak jauh" width="1200" height="750" loading="lazy" decoding="async">
-          </picture>
-          <div class="stack">
-            <h2 class="title">Integrasi Smartphone</h2>
-            <p>Koneksi DVR/NVR dan IP Camera ke internet untuk pantauan langsung dari HP.</p>
-            <details class="disclosure">
-              <summary>Manfaat &amp; proses</summary>
-              <div class="disclosure-body">
-                <ul class="rows">
-                  <li><strong>Manfaat</strong>Live view dan playback dari mana saja lewat aplikasi resmi.</li>
-                  <li><strong>Proses</strong>Koneksi jaringan, aktivasi aplikasi, uji tayang, panduan pakai.</li>
-                </ul>
-              </div>
-            </details>
-            <a href="kontak.html" data-wa-link="service" data-wa-param="Integrasi CCTV dengan Smartphone" class="btn btn--primary">Konsultasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+        <article class="c-svc" id="konfigurasi" aria-labelledby="h-konfigurasi">
+          <div class="c-svc-media"><picture><source srcset="assets/images/services/konfigurasi.webp" type="image/webp"><img src="assets/images/services/konfigurasi.jpg" alt="Engineer mengonfigurasi perekam NVR pada rak perangkat" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <h2 id="h-konfigurasi">Konfigurasi DVR/NVR</h2>
+            <p class="c-svc-what">Pengaturan perekam: inisialisasi harddisk, jadwal perekaman, kapasitas simpan, dan akun pengguna.</p>
+            <div class="c-svc-block"><h3>Masalah yang diselesaikan</h3><p>Perekam yang dibiarkan pada pengaturan bawaan bisa menimpa rekaman penting terlalu cepat atau berhenti merekam tanpa disadari.</p></div>
+            <div class="c-svc-block"><h3>Yang Anda terima</h3><ul><li><span>Harddisk terinisialisasi dan terdeteksi</span></li><li><span>Jadwal dan mode perekaman sesuai kebutuhan</span></li><li><span>Akun dan hak akses terpisah</span></li><li><span>Playback yang sudah diuji</span></li></ul></div>
+            <div class="actions"><a href="kontak.html" data-wa-link="service" data-wa-param="Konfigurasi DVR/NVR" class="btn btn--wa">Konsultasi Konfigurasi</a></div>
           </div>
         </article>
-
-        <article class="service-row split" id="maintenance">
-          <picture>
-            <source srcset="assets/images/services/maintenance.webp" type="image/webp">
-            <img src="assets/images/services/maintenance.jpg" alt="Teknisi menyetel dan merawat kamera CCTV pada dinding luar" width="1200" height="750" loading="lazy" decoding="async">
-          </picture>
-          <div class="stack">
-            <h2 class="title">Maintenance &amp; Perbaikan</h2>
-            <p>Pengecekan berkala dan penanganan gangguan kamera, kabel, atau harddisk.</p>
-            <details class="disclosure">
-              <summary>Manfaat &amp; proses</summary>
-              <div class="disclosure-body">
-                <ul class="rows">
-                  <li><strong>Manfaat</strong>Sistem tetap stabil merekam tanpa henti lama.</li>
-                  <li><strong>Proses</strong>Diagnosa perangkat, pembersihan lensa, penggantian komponen.</li>
-                </ul>
-              </div>
-            </details>
-            <a href="kontak.html" data-wa-link="service" data-wa-param="Maintenance dan Troubleshooting" class="btn btn--primary">Konsultasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+        <article class="c-svc c-svc--flip" id="smartphone" aria-labelledby="h-smartphone">
+          <div class="c-svc-media"><picture><source srcset="assets/images/services/smartphone.webp" type="image/webp"><img src="assets/images/services/smartphone.jpg" alt="Kamera pintar di samping smartphone untuk pemantauan jarak jauh" width="1200" height="750" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <h2 id="h-smartphone">Integrasi Smartphone</h2>
+            <p class="c-svc-what">Menghubungkan DVR/NVR atau IP camera ke internet agar Anda bisa melihat live view dan playback dari HP.</p>
+            <div class="c-svc-block"><h3>Masalah yang diselesaikan</h3><p>Tanpa integrasi, Anda harus berada di lokasi untuk memeriksa rekaman. Pengaturan jaringan yang keliru juga membuat akses putus-putus.</p></div>
+            <div class="c-svc-block"><h3>Yang Anda terima</h3><ul><li><span>Koneksi jaringan dan aplikasi aktif di HP Anda</span></li><li><span>Uji tayang langsung dan playback</span></li><li><span>Panduan singkat cara menggunakan aplikasi</span></li></ul></div>
+            <div class="actions"><a href="kontak.html" data-wa-link="service" data-wa-param="Integrasi CCTV dengan Smartphone" class="btn btn--wa">Tanya Integrasi HP</a></div>
           </div>
         </article>
-
-        <article class="service-row split split--flip" id="upgrade">
-          <picture>
-            <source srcset="assets/images/services/upgrade.webp" type="image/webp">
-            <img src="assets/images/services/upgrade.jpg" alt="Deretan kamera CCTV lama yang siap diremajakan ke sistem baru" width="1000" height="667" loading="lazy" decoding="async">
-          </picture>
-          <div class="stack">
-            <h2 class="title">Upgrade Sistem CCTV</h2>
-            <p>Peningkatan resolusi kamera, penambahan titik pantau, atau migrasi ke NVR.</p>
-            <details class="disclosure">
-              <summary>Manfaat &amp; proses</summary>
-              <div class="disclosure-body">
-                <ul class="rows">
-                  <li><strong>Manfaat</strong>Gambar lebih tajam dengan memanfaatkan jalur eksisting.</li>
-                  <li><strong>Proses</strong>Audit perangkat lama, rekomendasi unit baru, instalasi bertahap.</li>
-                </ul>
-              </div>
-            </details>
-            <a href="kontak.html" data-wa-link="service" data-wa-param="Upgrade Sistem CCTV" class="btn btn--primary">Konsultasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+        <article class="c-svc" id="maintenance" aria-labelledby="h-maintenance">
+          <div class="c-svc-media"><picture><source srcset="assets/images/services/maintenance.webp" type="image/webp"><img src="assets/images/services/maintenance.jpg" alt="Teknisi memasang dan menyetel kamera CCTV pada dinding" width="1200" height="750" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <h2 id="h-maintenance">Maintenance & Perbaikan</h2>
+            <p class="c-svc-what">Pemeriksaan berkala dan penanganan gangguan pada kamera, kabel, power supply, atau harddisk.</p>
+            <div class="c-svc-block"><h3>Masalah yang diselesaikan</h3><p>CCTV yang tampak menyala belum tentu merekam. Lensa kotor, konektor longgar, atau harddisk rusak baru ketahuan saat rekaman dibutuhkan.</p></div>
+            <div class="c-svc-block"><h3>Yang Anda terima</h3><ul><li><span>Diagnosa kondisi perangkat</span></li><li><span>Pembersihan lensa dan pemeriksaan konektor</span></li><li><span>Pengecekan kesehatan harddisk</span></li><li><span>Penggantian komponen bila diperlukan</span></li></ul></div>
+            <div class="actions"><a href="kontak.html" data-wa-link="service" data-wa-param="Maintenance dan Troubleshooting" class="btn btn--wa">Laporkan Kendala</a></div>
           </div>
         </article>
-      </div>
+        <article class="c-svc c-svc--flip" id="upgrade" aria-labelledby="h-upgrade">
+          <div class="c-svc-media"><picture><source srcset="assets/images/services/upgrade.webp" type="image/webp"><img src="assets/images/services/upgrade.jpg" alt="Deretan kamera CCTV lama pada dinding" width="1000" height="667" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <h2 id="h-upgrade">Upgrade Sistem CCTV Lama</h2>
+            <p class="c-svc-what">Meningkatkan resolusi kamera, menambah titik pantau, atau migrasi dari DVR ke NVR dengan memanfaatkan jalur yang ada bila memungkinkan.</p>
+            <div class="c-svc-block"><h3>Masalah yang diselesaikan</h3><p>Sistem lama sering menghasilkan gambar buram dan sulit diakses dari HP, tetapi mengganti semuanya belum tentu perlu.</p></div>
+            <div class="c-svc-block"><h3>Yang Anda terima</h3><ul><li><span>Audit perangkat dan jalur kabel yang ada</span></li><li><span>Rekomendasi bagian yang perlu diganti</span></li><li><span>Instalasi bertahap agar pengawasan tetap berjalan</span></li></ul></div>
+            <div class="actions"><a href="kontak.html" data-wa-link="service" data-wa-param="Upgrade Sistem CCTV" class="btn btn--wa">Konsultasi Upgrade</a></div>
+          </div>
+        </article>
     </div>
 
-    <section class="band" aria-labelledby="h-layanan-cta">
-      <picture>
-        <source srcset="assets/images/hero/cta-layanan.webp" type="image/webp">
-        <img class="band-bg" src="assets/images/hero/cta-layanan.jpg" alt="" width="1400" height="787" loading="lazy" decoding="async" aria-hidden="true">
-      </picture>
-      <div class="container">
-        <div class="band-copy">
-          <span class="band-status"><span class="band-rec-dot" aria-hidden="true"></span>JADWAL SURVEI &middot; INSTALASI &amp; PERAWATAN</span>
-          <h2 id="h-layanan-cta">Butuh Tim Teknis untuk Survei atau Instalasi?</h2>
-          <p>Konsultasikan kondisi bangunan, jumlah titik pantau, atau kendala sistem CCTV lama Anda bersama teknisi kami.</p>
-        </div>
-        <div class="actions">
-          <a href="kontak.html" data-wa-link="service" data-wa-param="Survei dan Instalasi CCTV" class="btn btn--primary">Jadwalkan via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-          <a href="produk.html#perencana-sistem" class="btn btn--light">Simulasikan Kebutuhan</a>
-        </div>
-      </div>
-    </section>
+    <section data-cta="services" aria-label="Jadwalkan layanan"></section>
   </main>
 
   <footer class="site-footer"></footer>
 
-  <script src="assets/js/config.js?v=20261222f"></script>
-  <script src="assets/js/main.js?v=20261222f"></script>
+  <script src="assets/js/config.js?v=20261223a"></script>
+  <script src="assets/js/main.js?v=20261223d"></script>
 </body>
 </html>

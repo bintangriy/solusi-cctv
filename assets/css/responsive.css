@@ -10,7 +10,6 @@
   .home-hw-grid,
   .home-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .category-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
   .navbar { gap: 0.75rem; }
   .nav-menu { gap: 0; }
   .nav-link { padding-inline: 0.5rem; }
@@ -76,7 +75,7 @@
   .nav-actions { gap: 0.25rem; }
 
   .product-grid, .catalog .product-grid, .solution-grid, .article-grid,
-  .footer-grid, .form-grid, .filter-row, .sol-row, .sol-row-specs, .home-hw-grid, .home-steps, .cctv-monitor-grid, .about-infra-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-grid, .filter-row, .sol-row, .sol-row-specs, .home-hw-grid, .home-steps, .cctv-monitor-grid, .about-infra-grid { grid-template-columns: minmax(0, 1fr); }
   .cctv-hud--hero { display: none; }
   .sol-row:hover { padding-left: 0.5rem; }
   .scenario-detail, .planner-result, .home-showcase { padding: 1.25rem; }
@@ -86,7 +85,6 @@
 
   .hero .btn, .band .actions, .band .btn { width: 100%; }
   .band { min-height: 300px; padding: 2.5rem 1.25rem; }
-  .footer-bg-media { width: 100%; opacity: 0.14; }
   .specs-table th, .specs-table td { padding-inline: 0.625rem; font-size: 0.875rem; }
   .specs-table th { width: 40%; }
 

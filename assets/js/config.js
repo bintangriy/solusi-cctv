@@ -13,6 +13,9 @@ const COMPANY_CONFIG = {
   email: "info@solusi-cctv.com",
   address: "Jl. Contoh Perkantoran No. 12, Jakarta (Placeholder Alamat Perusahaan)",
   operatingHours: "Senin - Sabtu, 08.30 - 17.30 WIB",
+  // Testimoni pelanggan ASLI (dengan izin). Biarkan kosong bila belum ada: bagian testimoni tidak akan tampil.
+  // Format: { quote: "Teks testimoni", name: "Nama / Perusahaan", location: "Kota (opsional)" }
+  testimonials: [],
   social: {
     instagram: "https://instagram.com/solicicctv.placeholder",
     linkedin: "https://linkedin.com/company/solusi-cctv-placeholder",

@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solusi CCTV: Katalog Perangkat CCTV &amp; Jasa Instalasi</title>
-  <meta name="description" content="Katalog perangkat CCTV, DVR, NVR, dan aksesori untuk rumah, kantor, toko, gudang, dan industri. Konsultasi dan jasa instalasi dari Solusi CCTV.">
+  <title>Solusi CCTV: Perencanaan Sistem Keamanan &amp; Jasa Instalasi</title>
+  <meta name="description" content="Solusi CCTV membantu merancang arsitektur pengawasan, memilih perangkat CCTV, serta menyediakan jasa survei, instalasi, dan maintenance untuk rumah, kantor, gudang, dan industri.">
   <link rel="canonical" href="https://solusi-cctv.com/">
   <meta property="og:title" content="Solusi CCTV: Solusi Keamanan Terintegrasi untuk Setiap Kebutuhan">
-  <meta property="og:description" content="Jelajahi perangkat CCTV dan sistem keamanan, lalu konsultasikan penawaran bersama tim Solusi CCTV.">
+  <meta property="og:description" content="Perencanaan sistem CCTV, rekomendasi perangkat, dan layanan instalasi profesional berbasis konsultasi.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://solusi-cctv.com/">
   <meta property="og:image" content="https://solusi-cctv.com/assets/images/hero/hero-cctv.jpg">
@@ -15,124 +15,201 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261222f">
 </head>
 <body data-page="beranda">
+  <!-- Header V1 tetap dipertahankan utuh -->
   <header class="site-header"></header>
 
   <main>
+    <!-- 1. Hero Section V1 dengan latar video halus -->
     <section class="hero">
-      <img class="hero-bg" src="assets/images/hero/hero-cctv.jpg" alt="Kamera CCTV bullet terpasang pada fasad kaca gedung komersial" width="1200" height="896" fetchpriority="high">
+      <video class="hero-bg cctv-video" src="assets/videos/cctv-hero.mp4" poster="assets/images/hero/hero-cctv.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
       <div class="container hero-content">
-        <h1>Temukan Solusi CCTV yang Tepat untuk Kebutuhan Anda.</h1>
-        <p>Perangkat CCTV dan sistem keamanan untuk rumah, bisnis, perkantoran, hingga lingkungan industri.</p>
+        <h1>Solusi CCTV Tepat untuk Setiap Lokasi.</h1>
+        <p>Perencanaan sistem, perangkat, dan instalasi profesional untuk hunian hingga industri.</p>
         <div class="actions">
-          <a href="produk.html" class="btn btn--navy">Lihat Solusi &amp; Perangkat <span aria-hidden="true">&nbsp;&rarr;</span></a>
+          <a href="produk.html" class="btn btn--navy">Rencanakan Sistem <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
           <a href="kontak.html" data-wa-link="general" class="btn btn--outline">Konsultasi WhatsApp</a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="kategori" aria-labelledby="h-kategori">
+    <!-- 2. Interactive Location Showcase (Verkada style) -->
+    <section class="section section--tint" id="solusi" aria-labelledby="h-solusi">
       <div class="container">
         <div class="section-head">
-          <h2 class="title" id="h-kategori">Kategori Produk</h2>
-          <a href="produk.html" class="link">Semua produk</a>
+          <h2 class="title" id="h-solusi">Solusi Berdasarkan Lokasi</h2>
         </div>
-        <ul class="category-grid">
-          <li><a href="produk.html?kategori=Indoor%20Camera"><img src="assets/images/products/cctv-indoor.jpg" alt="" width="900" height="900" loading="lazy">Indoor Camera</a></li>
-          <li><a href="produk.html?kategori=Outdoor%20Camera"><img src="assets/images/products/cctv-outdoor.jpg" alt="" width="900" height="900" loading="lazy">Outdoor Camera</a></li>
-          <li><a href="produk.html?kategori=IP%20Camera"><img src="assets/images/products/ip-camera.jpg" alt="" width="900" height="900" loading="lazy">IP Camera</a></li>
-          <li><a href="produk.html?kategori=Analog%20Camera"><img src="assets/images/products/analog-camera.jpg" alt="" width="900" height="900" loading="lazy">Analog Camera</a></li>
-          <li><a href="produk.html?kategori=Wireless%20Camera"><img src="assets/images/products/cctv-wireless.jpg" alt="" width="900" height="900" loading="lazy">Wireless Camera</a></li>
-          <li><a href="produk.html?kategori=PTZ%20Camera"><img src="assets/images/products/cctv-ptz.jpg" alt="" width="896" height="896" loading="lazy">PTZ Camera</a></li>
-          <li><a href="produk.html?kategori=DVR"><img src="assets/images/products/dvr.jpg" alt="" width="900" height="900" loading="lazy">DVR</a></li>
-          <li><a href="produk.html?kategori=NVR"><img src="assets/images/products/nvr.jpg" alt="" width="900" height="900" loading="lazy">NVR</a></li>
-          <li><a href="produk.html?kategori=Accessories"><img src="assets/images/products/aksesori.jpg" alt="" width="720" height="720" loading="lazy">Accessories</a></li>
-        </ul>
+
+        <div class="home-tabs" id="home-scenario-tabs" role="group" aria-label="Pilih skenario lokasi">
+          <button type="button" class="planner-opt" data-key="perkantoran" aria-pressed="true">Perkantoran</button>
+          <button type="button" class="planner-opt" data-key="rumah" aria-pressed="false">Rumah &amp; Ruko</button>
+          <button type="button" class="planner-opt" data-key="retail" aria-pressed="false">Retail &amp; Toko</button>
+          <button type="button" class="planner-opt" data-key="gudang" aria-pressed="false">Gudang &amp; Logistik</button>
+          <button type="button" class="planner-opt" data-key="gedung" aria-pressed="false">Gedung Komersial</button>
+          <button type="button" class="planner-opt" data-key="industri" aria-pressed="false">Industri &amp; Pabrik</button>
+        </div>
+
+        <div class="home-showcase" id="home-showcase"></div>
       </div>
     </section>
 
-    <section class="section section--tint" aria-labelledby="h-produk">
+    <!-- 3. Hardware Architecture Showcase (Ubiquiti Dark Band) -->
+    <section class="section section--dark" id="kategori" aria-labelledby="h-arsitektur">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 class="title" id="h-produk">Produk CCTV Pilihan</h2>
-            <p class="lead">Jelajahi berbagai perangkat pengawasan untuk memenuhi kebutuhan sistem keamanan Anda.</p>
+          <h2 class="title" id="h-arsitektur">Tipe Sistem Keamanan</h2>
+          <a href="produk.html#tipe-sistem" class="btn btn--light btn--sm">Spesifikasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <!-- 2-Channel Video Showcase (lazy-loaded, bersih tanpa overlay palsu) -->
+        <div class="cctv-monitor-grid" aria-label="Dokumentasi instalasi dan perangkat CCTV">
+          <div class="cctv-stage">
+            <video class="cctv-video" data-src="assets/videos/cctv-monitor.mp4?v=2" poster="assets/images/hero/why-security.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
-          <a href="produk.html" class="btn btn--outline">Lihat semua solusi perangkat</a>
-        </div>
-        <div class="product-grid" id="featured-grid">
-          <noscript><p>Aktifkan JavaScript untuk melihat daftar produk.</p></noscript>
-        </div>
-      </div>
-    </section>
 
-    <section class="section" id="solusi" aria-labelledby="h-solusi">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="title" id="h-solusi">Pilih Berdasarkan Kebutuhan</h2>
-            <p class="lead">Pilih jenis lokasi Anda untuk melihat rekomendasi perangkat dan panduan titik pantau.</p>
+          <div class="cctv-stage">
+            <video class="cctv-video" data-src="assets/videos/cctv-surveillance.mp4?v=2" poster="assets/images/hero/poster-surveillance.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
         </div>
-        <ul class="solution-grid">
-          <li><a href="produk.html?solusi=rumah"><img src="assets/images/solutions/rumah.jpg" alt="" width="800" height="600" loading="lazy"><h3>CCTV untuk Rumah</h3><p>Teras, pagar, garasi, dan ruang keluarga.</p></a></li>
-          <li><a href="produk.html?solusi=perkantoran"><img src="assets/images/solutions/perkantoran.jpg" alt="" width="800" height="600" loading="lazy"><h3>CCTV untuk Perkantoran</h3><p>Lobi, koridor, dan ruang kerja.</p></a></li>
-          <li><a href="produk.html?solusi=retail"><img src="assets/images/solutions/retail.jpg" alt="" width="800" height="600" loading="lazy"><h3>CCTV untuk Retail dan Toko</h3><p>Kasir, etalase, dan pintu masuk.</p></a></li>
-          <li><a href="produk.html?solusi=gudang"><img src="assets/images/solutions/gudang.jpg" alt="" width="800" height="600" loading="lazy"><h3>CCTV untuk Gudang</h3><p>Lorong rak, area muat, dan gerbang.</p></a></li>
-          <li><a href="produk.html?solusi=gedung"><img src="assets/images/solutions/gedung.jpg" alt="" width="800" height="600" loading="lazy"><h3>CCTV untuk Gedung Komersial</h3><p>Banyak lantai dengan perekaman terpusat.</p></a></li>
-          <li><a href="produk.html?solusi=industri"><img src="assets/images/solutions/industri.jpg" alt="" width="800" height="600" loading="lazy"><h3>CCTV untuk Industri</h3><p>Area produksi dan perimeter yang luas.</p></a></li>
-        </ul>
+
+        <div class="home-hw-grid">
+          <a href="produk.html#tipe-sistem" class="home-hw-card">
+            <div class="home-hw-media">
+              <picture>
+                <source srcset="assets/images/products/hw-indoor.webp" type="image/webp">
+                <img src="assets/images/products/hw-indoor.jpg" alt="Kamera Dome dan Turret Indoor terpasang rapi" width="900" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="home-hw-body">
+              <h3>Indoor Dome &amp; Turret</h3>
+              <p>Plafon ruang kerja, lobi, kasir, dan hunian.</p>
+              <div class="home-hw-foot">Full HD · IR 20m</div>
+            </div>
+          </a>
+          <a href="produk.html#tipe-sistem" class="home-hw-card">
+            <div class="home-hw-media">
+              <picture>
+                <source srcset="assets/images/products/hw-outdoor.webp" type="image/webp">
+                <img src="assets/images/products/hw-outdoor.jpg" alt="Kamera Outdoor Bullet IP67 dengan pipa conduit pelindung" width="900" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="home-hw-body">
+              <h3>Outdoor Weatherproof</h3>
+              <p>Tahan hujan &amp; debu untuk pagar dan parkir.</p>
+              <div class="home-hw-foot">IP67 · IR 40m</div>
+            </div>
+          </a>
+          <a href="produk.html#tipe-sistem" class="home-hw-card">
+            <div class="home-hw-media">
+              <picture>
+                <source srcset="assets/images/products/hw-poe-nvr.webp" type="image/webp">
+                <img src="assets/images/products/hw-poe-nvr.jpg" alt="Kabel jaringan Cat6 PoE terhubung ke switch dan NVR" width="900" height="600" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="home-hw-body">
+              <h3>IP Camera PoE &amp; NVR</h3>
+              <p>Satu kabel LAN dengan arsip rekaman panjang.</p>
+              <div class="home-hw-foot">PoE 4K · 24/7 HDD</div>
+            </div>
+          </a>
+          <a href="produk.html#tipe-sistem" class="home-hw-card">
+            <div class="home-hw-media">
+              <picture>
+                <source srcset="assets/images/products/hw-ptz.webp" type="image/webp">
+                <img src="assets/images/products/hw-ptz.jpg" alt="Kamera PTZ Speed Dome Optical Zoom pada tiang pengawasan" width="900" height="580" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="home-hw-body">
+              <h3>PTZ Optical Zoom</h3>
+              <p>Rotasi 360° jarak jauh untuk pabrik &amp; area luas.</p>
+              <div class="home-hw-foot">25x Zoom · IR 100m</div>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
-    <section class="section section--tint" aria-labelledby="h-merek">
+    <!-- 4. 4-Step Engineering Timeline (Rhombus style) -->
+    <section class="section" aria-labelledby="h-proses">
       <div class="container">
-        <div class="section-head"><h2 class="title" id="h-merek">Telusuri Berdasarkan Merek</h2></div>
-        <ul class="brand-row" id="brand-row"></ul>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="h-instalasi">
-      <div class="container split">
-        <img src="assets/images/services/instalasi.jpg" alt="Teknisi memasang kamera dome di dinding kantor" width="1200" height="670" loading="lazy">
-        <div>
-          <h2 class="title" id="h-instalasi">Jasa Instalasi CCTV</h2>
-          <p class="lead">Perangkat dipilih dari katalog, lalu dipasang sesuai kondisi lokasi.</p>
-          <ul class="rows" style="margin-block: 1.25rem">
-            <li><strong>Survey dan konsultasi</strong>Menentukan titik kamera, lensa, dan jalur kabel.</li>
-            <li><strong>Pemasangan dan konfigurasi</strong>Kamera, DVR/NVR, dan akses lewat smartphone.</li>
-            <li><strong>Maintenance dan upgrade</strong>Pemeriksaan gangguan dan penambahan titik kamera.</li>
-          </ul>
-          <a href="layanan.html" class="btn btn--outline">Detail layanan</a>
+        <div class="section-head">
+          <h2 class="title" id="h-proses">Alur Layanan</h2>
+          <a href="layanan.html" class="btn btn--outline btn--sm">Detail layanan <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
         </div>
+
+        <ol class="home-steps">
+          <li class="home-step">
+            <div class="home-step-media">
+              <picture>
+                <source srcset="assets/images/services/step-1-survei.webp" type="image/webp">
+                <img src="assets/images/services/step-1-survei.jpg" alt="Pemeriksaan denah lokasi untuk survei titik pantau CCTV" width="800" height="587" loading="lazy" decoding="async">
+              </picture>
+              <span class="home-step-num">01 · SURVEI</span>
+            </div>
+            <div class="home-step-body">
+              <h3>Diskusi &amp; Survei</h3>
+              <p>Pemetaan titik pantau, blind spot, dan kondisi cahaya lokasi.</p>
+            </div>
+          </li>
+          <li class="home-step">
+            <div class="home-step-media">
+              <picture>
+                <source srcset="assets/images/services/step-2-rekomendasi.webp" type="image/webp">
+                <img src="assets/images/services/step-2-rekomendasi.jpg" alt="Denah arsitektur perencanaan titik kamera dan jalur kabel" width="800" height="647" loading="lazy" decoding="async">
+              </picture>
+              <span class="home-step-num">02 · DESAIN</span>
+            </div>
+            <div class="home-step-body">
+              <h3>Rekomendasi</h3>
+              <p>Komposisi kamera, kapasitas rekaman, dan estimasi transparan.</p>
+            </div>
+          </li>
+          <li class="home-step">
+            <div class="home-step-media">
+              <picture>
+                <source srcset="assets/images/services/step-3-instalasi.webp" type="image/webp">
+                <img src="assets/images/services/step-3-instalasi.jpg" alt="Penataan kabel jaringan terstruktur pada rak sistem keamanan" width="800" height="449" loading="lazy" decoding="async">
+              </picture>
+              <span class="home-step-num">03 · INSTALASI</span>
+            </div>
+            <div class="home-step-body">
+              <h3>Instalasi</h3>
+              <p>Pemasangan rapi, konfigurasi DVR/NVR, dan integrasi akses HP.</p>
+            </div>
+          </li>
+          <li class="home-step">
+            <div class="home-step-media">
+              <picture>
+                <source srcset="assets/images/services/step-4-maintenance.webp" type="image/webp">
+                <img src="assets/images/services/step-4-maintenance.jpg" alt="Tim teknisi memeriksa panel perangkat dan pemeliharaan berkala" width="960" height="540" loading="lazy" decoding="async">
+              </picture>
+              <span class="home-step-num">04 · SUPPORT</span>
+            </div>
+            <div class="home-step-body">
+              <h3>Maintenance</h3>
+              <p>Uji fungsi seluruh titik pantau dan dukungan perawatan berkala.</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section class="section section--tint" aria-labelledby="h-profil">
-      <div class="container split split--flip">
-        <img src="assets/images/hero/why-security.jpg" alt="Operator memantau beberapa layar kamera di ruang kontrol" width="1200" height="896" loading="lazy">
-        <div class="stack">
-          <h2 class="title" id="h-profil">Tentang Solusi CCTV</h2>
-          <p>Solusi CCTV menjual perangkat CCTV dan menyediakan jasa instalasi untuk pelanggan individu, perkantoran, toko, instansi, gudang, dan industri.</p>
-          <p>Rekomendasi sistem disusun lewat konsultasi, berdasarkan kondisi lokasi, jumlah kamera, spesifikasi, dan anggaran.</p>
-          <a href="tentang-kami.html" class="link">Profil lengkap perusahaan</a>
-        </div>
-      </div>
-    </section>
-
+    <!-- 5. Cinematic Full-Bleed Surveillance CTA bridging seamlessly into Footer -->
     <section class="band" aria-labelledby="h-cta">
+      <video class="band-video" data-src="assets/videos/cctv-cta-home.mp4" poster="assets/images/hero/poster-cta-home.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="container">
-        <div>
-          <h2 id="h-cta">Sudah menemukan perangkatnya?</h2>
-          <p>Kirim daftar kebutuhan Anda. Tim kami menyiapkan rekomendasi dan penawaran harga setelah konsultasi.</p>
+        <div class="band-copy">
+          <span class="band-status"><span class="band-rec-dot" aria-hidden="true"></span>KONSULTASI AKTIF &middot; SURVEI &amp; INSTALASI</span>
+          <h2 id="h-cta">Amankan Setiap Sudut Properti Anda.</h2>
+          <p>Konsultasikan kebutuhan lokasi Anda bersama tim teknis Solusi CCTV.</p>
         </div>
         <div class="actions">
-          <a href="kontak.html" data-wa-link="quote" class="btn btn--primary">Minta penawaran</a>
-          <a href="kontak.html" class="btn btn--light">Isi form konsultasi</a>
+          <a href="kontak.html" data-wa-link="quote" class="btn btn--primary">Konsultasi via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="produk.html" class="btn btn--light">Simulasikan Kebutuhan</a>
         </div>
       </div>
     </section>
@@ -140,8 +217,8 @@
 
   <footer class="site-footer"></footer>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/products.js"></script>
+  <script src="assets/js/config.js?v=20261222f"></script>
+  <script src="assets/js/main.js?v=20261222f"></script>
+  <script src="assets/js/products.js?v=20261222g"></script>
 </body>
 </html>

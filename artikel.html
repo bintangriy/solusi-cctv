@@ -14,33 +14,37 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261222f">
 </head>
 <body data-page="artikel">
   <header class="site-header"></header>
 
   <main>
-    <div class="page-head">
+    <header class="page-hero">
+      <picture>
+        <source srcset="assets/images/hero/banner-artikel.webp" type="image/webp">
+        <img class="page-hero-bg" src="assets/images/hero/banner-artikel.jpg" alt="" width="1600" height="1066" fetchpriority="high" decoding="async" aria-hidden="true">
+      </picture>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Artikel</span>
         </nav>
-        <h1>Artikel &amp; Panduan CCTV</h1>
-        <p class="muted">Artikel di halaman ini masih berupa contoh/draft, menunggu publikasi resmi.</p>
+        <h1>Artikel &amp; Panduan Teknis</h1>
+        <p class="page-hero-lead">Referensi pemilihan kamera, perencanaan titik pemasangan, arsitektur DVR/NVR, dan perawatan sistem pengawasan.</p>
       </div>
-    </div>
+    </header>
 
-    <div class="section" style="padding-top: 0">
+    <div class="section" style="padding-top: 1.5rem">
       <div class="container">
         <div class="filter-row">
           <div class="form-group">
-            <label for="article-search" class="form-label">Cari artikel</label>
-            <input type="search" id="article-search" class="field-control" placeholder="Topik atau kata kunci...">
+            <label for="article-search" class="sr-only">Cari artikel</label>
+            <input type="search" id="article-search" class="field-control" placeholder="Cari topik...">
           </div>
           <div class="form-group">
-            <label for="article-category" class="form-label">Kategori</label>
+            <label for="article-category" class="sr-only">Kategori</label>
             <select id="article-category" class="field-control">
               <option value="all">Semua Kategori</option>
               <option value="Edukasi CCTV">Edukasi CCTV</option>
@@ -60,11 +64,29 @@
         </div>
       </div>
     </div>
+
+    <section class="band" aria-labelledby="h-artikel-cta">
+      <picture>
+        <source srcset="assets/images/hero/cta-artikel.webp" type="image/webp">
+        <img class="band-bg" src="assets/images/hero/cta-artikel.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async" aria-hidden="true">
+      </picture>
+      <div class="container">
+        <div class="band-copy">
+          <span class="band-status"><span class="band-rec-dot" aria-hidden="true"></span>KONSULTASI TEKNIS &middot; REKOMENDASI PERANGKAT</span>
+          <h2 id="h-artikel-cta">Masih Ragu Menentukan Spesifikasi CCTV?</h2>
+          <p>Tim kami siap membantu memetakan titik kamera dan kapasitas penyimpanan yang paling efisien untuk properti Anda.</p>
+        </div>
+        <div class="actions">
+          <a href="kontak.html" data-wa-link="general" class="btn btn--primary">Tanya Tim Teknis <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="produk.html#perencana-sistem" class="btn btn--light">Buka Perencana Sistem</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer"></footer>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/config.js?v=20261222f"></script>
+  <script src="assets/js/main.js?v=20261222f"></script>
 </body>
 </html>

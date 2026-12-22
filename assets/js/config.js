@@ -42,6 +42,8 @@ const WA_TEMPLATES = {
   },
   scenario: (scenarioName) =>
     `Halo tim Solusi CCTV, saya ingin konsultasi solusi CCTV untuk lokasi ${scenarioName}. Mohon rekomendasi titik pantau, jenis kamera yang sesuai, dan estimasi jasa instalasinya.`,
+  planner: ({ location, points, need, system }) =>
+    `Halo tim Solusi CCTV, saya ingin konsultasi perencanaan sistem CCTV:\n- Jenis Lokasi: ${location}\n- Perkiraan Jumlah Titik: ${points}\n- Kebutuhan: ${need}\n- Rekomendasi Awal: ${system}\n\nMohon informasi jadwal survei lokasi dan estimasi penawarannya.`,
   service: (serviceName) =>
     `Halo tim Solusi CCTV, saya tertarik dengan layanan ${serviceName}. Mohon informasi mengenai proses kerja, survei lokasi, dan estimasi biayanya.`,
   quote:

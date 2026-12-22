@@ -14,27 +14,45 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261222f">
 </head>
 <body data-page="kontak">
   <header class="site-header"></header>
 
   <main>
-    <div class="page-head">
+    <header class="page-hero">
+      <picture>
+        <source srcset="assets/images/hero/banner-kontak.webp" type="image/webp">
+        <img class="page-hero-bg" src="assets/images/hero/banner-kontak.jpg" alt="" width="1600" height="1200" fetchpriority="high" decoding="async" aria-hidden="true">
+      </picture>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Kontak</span>
         </nav>
-        <h1>Kontak &amp; Form Konsultasi</h1>
-        <p class="muted">Isian form dirangkai menjadi pesan WhatsApp ke tim Solusi CCTV.</p>
+        <h1>Kontak &amp; Konsultasi</h1>
+        <p class="page-hero-lead">Diskusikan kebutuhan titik kamera, jadwal survei lokasi, atau permintaan penawaran instalasi bersama tim teknis kami.</p>
       </div>
-    </div>
+    </header>
 
     <div class="section">
       <div class="container contact-grid">
         <section>
+          <div class="contact-visual-card">
+            <div class="contact-visual-media">
+              <picture>
+                <source srcset="assets/images/services/kontak-konsultasi.webp" type="image/webp">
+                <img src="assets/images/services/kontak-konsultasi.jpg" alt="Perencanaan teknis dan evaluasi denah lokasi untuk pemasangan CCTV" width="1000" height="563" loading="lazy" decoding="async">
+              </picture>
+              <span class="planner-preview-badge">SURVEI &amp; KONSULTASI TEKNIS</span>
+            </div>
+            <div class="contact-visual-body">
+              <strong>Pendampingan dari Pemetaan hingga Instalasi</strong>
+              Sampaikan denah atau kondisi lokasi Anda untuk mendapatkan rekomendasi titik pantau dan komposisi perangkat yang tepat.
+            </div>
+          </div>
+
           <h2 class="title--sub">Informasi Kontak</h2>
           <ul class="rows">
             <li><strong>WhatsApp</strong><a href="#consultation-form" class="link" data-wa-link="general" data-company-wa-display>Isi form konsultasi</a></li>
@@ -45,7 +63,7 @@
         </section>
 
         <section>
-          <h2 class="title--sub">Form Konsultasi Kebutuhan CCTV</h2>
+          <h2 class="title--sub">Form Konsultasi</h2>
           <div id="form-status" class="notice" role="status" style="margin-bottom: 1rem" hidden></div>
 
           <form id="consultation-form" novalidate>
@@ -118,8 +136,8 @@
 
   <footer class="site-footer"></footer>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/contact.js"></script>
+  <script src="assets/js/config.js?v=20261222f"></script>
+  <script src="assets/js/main.js?v=20261222f"></script>
+  <script src="assets/js/contact.js?v=20261222f"></script>
 </body>
 </html>

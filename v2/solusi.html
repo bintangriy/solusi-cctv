@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solusi &amp; Perencanaan Sistem | Solusi CCTV V2</title>
+  <meta name="description" content="Rencanakan arsitektur CCTV sesuai jenis lokasi, jumlah titik kamera, dan kebutuhan instalasi bersama Solusi CCTV.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v2.css">
+</head>
+<body data-page="solusi">
+  <header class="v2-header"></header>
+
+  <main>
+    <section class="v2-subhero">
+      <div class="container">
+        <span class="mono-kicker"><span class="mono-dot" aria-hidden="true"></span> SYSTEM ARCHITECT · CONSULTATION</span>
+        <h1>Perencanaan Sistem &amp; Konsultasi CCTV</h1>
+        <p>Tentukan profil lokasi dan perkiraan titik kamera Anda untuk mendapatkan gambaran arsitektur sistem sebelum berbicara dengan tim teknis kami.</p>
+      </div>
+    </section>
+
+    <!-- Interactive 3-Step System Planner -->
+    <section class="v2-section" id="planner">
+      <div class="container v2-planner">
+        <div>
+          <span class="mono-kicker">LANGKAH 01 – 03</span>
+          <h2 class="sec-title">Susun Profil Kebutuhan Anda</h2>
+          <p class="sec-lead" style="margin-bottom: 2rem;">Pilihan Anda langsung membentuk ringkasan rekomendasi sistem dan pesan konsultasi WhatsApp di sisi kanan.</p>
+
+          <div id="v2-planner-controls">
+            <div class="v2-planner-group">
+              <span class="v2-planner-label">01 · Jenis Lokasi</span>
+              <div class="v2-tabs" data-group="location" style="margin-bottom: 0;">
+                <button type="button" class="v2-tab" data-value="perkantoran" aria-pressed="true">Perkantoran</button>
+                <button type="button" class="v2-tab" data-value="rumah" aria-pressed="false">Rumah &amp; Ruko</button>
+                <button type="button" class="v2-tab" data-value="retail" aria-pressed="false">Retail &amp; Toko</button>
+                <button type="button" class="v2-tab" data-value="gudang" aria-pressed="false">Gudang &amp; Logistik</button>
+                <button type="button" class="v2-tab" data-value="industri" aria-pressed="false">Industri &amp; Pabrik</button>
+              </div>
+            </div>
+
+            <div class="v2-planner-group">
+              <span class="v2-planner-label">02 · Perkiraan Jumlah Titik Kamera</span>
+              <div class="v2-tabs" data-group="points" style="margin-bottom: 0;">
+                <button type="button" class="v2-tab" data-value="2–4 titik kamera" aria-pressed="false">2–4 titik</button>
+                <button type="button" class="v2-tab" data-value="5–8 titik kamera" aria-pressed="true">5–8 titik</button>
+                <button type="button" class="v2-tab" data-value="9–16 titik kamera" aria-pressed="false">9–16 titik</button>
+                <button type="button" class="v2-tab" data-value="Lebih dari 16 titik kamera" aria-pressed="false">16+ titik</button>
+              </div>
+            </div>
+
+            <div class="v2-planner-group">
+              <span class="v2-planner-label">03 · Jenis Layanan</span>
+              <div class="v2-tabs" data-group="need" style="margin-bottom: 0;">
+                <button type="button" class="v2-tab" data-value="Pemasangan sistem baru" aria-pressed="true">Pasang Baru</button>
+                <button type="button" class="v2-tab" data-value="Upgrade sistem CCTV lama" aria-pressed="false">Upgrade Sistem</button>
+                <button type="button" class="v2-tab" data-value="Maintenance &amp; perbaikan" aria-pressed="false">Maintenance</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v2-planner-box" id="v2-planner-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- System Specifier Rows (Ubiquiti/Verkada Datasheet Style) -->
+    <section class="v2-section v2-section--alt" id="sistem" data-reveal>
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="mono-kicker">SPESIFIKASI ARSITEKTUR</span>
+            <h2 class="sec-title">4 Tipe Sistem yang Kami Rancang &amp; Pasang</h2>
+            <p class="sec-lead">Seluruh unit dan merek resmi dikonfirmasi saat konsultasi berdasarkan kondisi lapangan dan anggaran.</p>
+          </div>
+        </div>
+
+        <div class="v2-spec-list">
+          <article class="v2-spec-row">
+            <img src="../assets/images/products/cctv-indoor.jpg" alt="Sistem Kamera Indoor" width="600" height="450" loading="lazy">
+            <div>
+              <span class="mono-kicker" style="margin-bottom: 0.25rem;">SYS-01 · INTERIOR</span>
+              <h3 style="font-size: 1.25rem; color: var(--ink-950); margin-bottom: 0.375rem;">Sistem Kamera Indoor &amp; Ruang Kerja</h3>
+              <p style="color: var(--text-muted); font-size: 0.9375rem;">Kamera dome/turret minimalis untuk plafon kantor, lobi, meja kasir, dan interior rumah dengan pencahayaan malam Smart IR.</p>
+              <dl class="v2-spec-meta">
+                <div><dt>Penempatan</dt><dd>Plafon Interior</dd></div>
+                <div><dt>Night Vision</dt><dd>Smart IR 20 m</dd></div>
+                <div><dt>Ideal Untuk</dt><dd>Kantor, Toko, Rumah</dd></div>
+              </dl>
+            </div>
+            <div class="actions" style="flex-direction: column;">
+              <a href="kontak.html" data-wa-link="product" data-wa-param="Sistem Kamera Indoor & Ruang Kerja" class="btn btn--dark btn--sm btn--block">Konsultasikan <span class="arr" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="v2-spec-row">
+            <img src="../assets/images/products/cctv-outdoor.jpg" alt="Sistem Perimeter Outdoor IP67" width="600" height="450" loading="lazy">
+            <div>
+              <span class="mono-kicker" style="margin-bottom: 0.25rem;">SYS-02 · PERIMETER</span>
+              <h3 style="font-size: 1.25rem; color: var(--ink-950); margin-bottom: 0.375rem;">Sistem Perimeter Outdoor Tahan Cuaca</h3>
+              <p style="color: var(--text-muted); font-size: 0.9375rem;">Kamera bullet casing metal IP67 untuk pagar depan, area parkir, dan gerbang gudang dengan jangkauan inframerah jauh.</p>
+              <dl class="v2-spec-meta">
+                <div><dt>Proteksi</dt><dd>Weatherproof IP67</dd></div>
+                <div><dt>Night Vision</dt><dd>Inframerah 40 m</dd></div>
+                <div><dt>Ideal Untuk</dt><dd>Parkir, Pagar, Gudang</dd></div>
+              </dl>
+            </div>
+            <div class="actions" style="flex-direction: column;">
+              <a href="kontak.html" data-wa-link="product" data-wa-param="Sistem Perimeter Outdoor IP67" class="btn btn--dark btn--sm btn--block">Konsultasikan <span class="arr" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="v2-spec-row">
+            <img src="../assets/images/products/nvr.jpg" alt="Sistem Jaringan IP Camera PoE dan NVR" width="600" height="450" loading="lazy">
+            <div>
+              <span class="mono-kicker" style="margin-bottom: 0.25rem;">SYS-03 · NETWORK</span>
+              <h3 style="font-size: 1.25rem; color: var(--ink-950); margin-bottom: 0.375rem;">Sistem IP Camera PoE &amp; NVR Bisnis</h3>
+              <p style="color: var(--text-muted); font-size: 0.9375rem;">Instalasi satu kabel LAN (PoE), True WDR 120dB untuk pintu masuk silau, dan NVR multi-channel dengan 2 slot harddisk surveillance.</p>
+              <dl class="v2-spec-meta">
+                <div><dt>Koneksi</dt><dd>PoE 1 Kabel LAN</dd></div>
+                <div><dt>Perekaman</dt><dd>NVR 4K · 2-Bay HDD</dd></div>
+                <div><dt>Ideal Untuk</dt><dd>Gedung, Logistik</dd></div>
+              </dl>
+            </div>
+            <div class="actions" style="flex-direction: column;">
+              <a href="kontak.html" data-wa-link="product" data-wa-param="Sistem IP Camera PoE & NVR Bisnis" class="btn btn--dark btn--sm btn--block">Konsultasikan <span class="arr" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <article class="v2-spec-row">
+            <img src="../assets/images/products/cctv-ptz.jpg" alt="Sistem PTZ Optical Zoom" width="600" height="450" loading="lazy">
+            <div>
+              <span class="mono-kicker" style="margin-bottom: 0.25rem;">SYS-04 · WIDE AREA</span>
+              <h3 style="font-size: 1.25rem; color: var(--ink-950); margin-bottom: 0.375rem;">Sistem PTZ Zoom &amp; Wireless Fleksibel</h3>
+              <p style="color: var(--text-muted); font-size: 0.9375rem;">PTZ Speed Dome 25x optical zoom untuk kawasan pabrik luas, atau opsi Wireless Pan-Tilt untuk hunian/kios tanpa tarik kabel panjang.</p>
+              <dl class="v2-spec-meta">
+                <div><dt>Jangkauan</dt><dd>360° &amp; 25x Zoom</dd></div>
+                <div><dt>Kontrol</dt><dd>Aplikasi HP / NVR</dd></div>
+                <div><dt>Ideal Untuk</dt><dd>Pabrik, Parkir, Hunian</dd></div>
+              </dl>
+            </div>
+            <div class="actions" style="flex-direction: column;">
+              <a href="kontak.html" data-wa-link="product" data-wa-param="Sistem PTZ Zoom & Wireless" class="btn btn--dark btn--sm btn--block">Konsultasikan <span class="arr" aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="v2-float-cta" data-reveal>
+      <div class="v2-float-cta-card">
+        <div>
+          <span class="mono-kicker" style="color: #38BDF8">SURVEI &amp; PENAWARAN</span>
+          <h2>Ingin Jadwalkan Survei Lokasi Bersama Teknisi?</h2>
+          <p>Kami membantu memetakan titik kamera di lokasi Anda dan menyusun estimasi perangkat serta pemasangan yang transparan.</p>
+        </div>
+        <div class="actions">
+          <a href="kontak.html" data-wa-link="quote" class="btn btn--accent">Hubungi via WhatsApp <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a href="kontak.html" class="btn btn--ghost-dark">Isi Form Konsultasi</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v2-footer"></footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="js/v2.js"></script>
+</body>
+</html>
+

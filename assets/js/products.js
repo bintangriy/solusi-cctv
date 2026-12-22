@@ -36,87 +36,87 @@
 
   const SCENARIO_DETAILS = {
     "": {
-      image: "assets/images/hero/why-security.jpg",
+      image: "assets/images/hero/scenario-default.jpg",
       alt: "Ruang pemantauan CCTV multi-layar untuk pengawasan lokasi secara terpusat",
-      kicker: "Pendekatan Konsultatif",
-      title: "Sistem Dirancang Berdasarkan Kondisi Lokasi Anda",
-      summary: "Setiap bangunan memiliki sudut blind spot, pencahayaan, dan kebutuhan durasi rekaman berbeda. Pilih tab lokasi di atas untuk melihat panduan titik pantau spesifik, atau konsultasikan langsung dengan tim kami.",
+      kicker: "Konsultasi Lokasi",
+      title: "Sistem Sesuai Kondisi Lokasi",
+      summary: "Pemetaan titik pantau, pemilihan kamera, dan instalasi terencana.",
       points: [
-        ["Pemetaan titik pantau", "Menentukan posisi kamera agar akses utama dan area kritis tercakup optimal."],
-        ["Kombinasi perangkat tepat", "Menyesuaikan tipe kamera indoor, outdoor, IP/Analog, dan kapasitas harddisk."],
-        ["Instalasi & perawatan", "Pemasangan rapi, integrasi pantauan HP, hingga dukungan maintenance berkala."]
+        ["Titik pantau", "Akses utama & area rawan blind spot."],
+        ["Perangkat", "Indoor, outdoor IP67, dan DVR/NVR."],
+        ["Instalasi", "Pemasangan rapi & pantauan HP."]
       ]
     },
     rumah: {
       image: "assets/images/solutions/rumah.jpg",
       alt: "Area eksterior rumah tinggal dengan pengawasan CCTV",
-      kicker: "Skenario: Rumah & Ruko",
-      title: "Pengawasan Praktis untuk Hunian & Ruko",
-      summary: "Fokus pada keamanan akses keluar-masuk, halaman, dan kemudahan pantauan langsung dari smartphone keluarga.",
+      kicker: "Rumah & Ruko",
+      title: "Pengawasan Hunian & Ruko",
+      summary: "Akses keluar-masuk aman dengan pantauan langsung di HP.",
       points: [
-        ["Area luar (pagar & garasi)", "Kamera outdoor tahan hujan IP67 dengan penglihatan malam inframerah."],
-        ["Area dalam (teras & ruang utama)", "Kamera dome ringkas atau wireless pan-tilt dengan audio dua arah."],
-        ["Perekaman & akses HP", "DVR 4–8 channel dengan notifikasi dan live view dari aplikasi resmi."]
+        ["Pagar & garasi", "Kamera outdoor IP67 + night vision."],
+        ["Teras & interior", "Kamera dome ringkas atau wireless."],
+        ["Perekaman", "DVR 4–8 channel + live view HP."]
       ]
     },
     perkantoran: {
       image: "assets/images/solutions/perkantoran.jpg",
       alt: "Area perkantoran modern dengan sistem pengawasan CCTV",
-      kicker: "Skenario: Perkantoran",
-      title: "Keamanan Terpusat untuk Operasional Kantor",
-      summary: "Kombinasi kamera dome indoor yang rapi dan jaringan IP/NVR untuk perekaman stabil 24 jam.",
+      kicker: "Perkantoran",
+      title: "Keamanan Terpusat Kantor",
+      summary: "Arsitektur IP Camera & NVR stabil untuk operasional 24 jam.",
       points: [
-        ["Lobi & pintu akses", "IP Camera dengan True WDR agar wajah tetap jelas meski latar cahaya terang."],
-        ["Koridor & ruang kerja", "Kamera dome indoor berdesain rapi yang menyatu dengan plafon kantor."],
-        ["Ruang server & arsip", "NVR PoE multi-channel dengan kapasitas penyimpanan jangka panjang."]
+        ["Lobi & akses", "IP Camera True WDR anti-silau."],
+        ["Koridor & ruang kerja", "Kamera dome rapi di plafon."],
+        ["Server & arsip", "NVR PoE multi-channel."]
       ]
     },
     retail: {
       image: "assets/images/solutions/retail.jpg",
       alt: "Area toko dan retail dengan pengawasan CCTV di kasir dan etalase",
-      kicker: "Skenario: Retail & Toko",
-      title: "Detail Tajam untuk Kasir & Etalase Toko",
-      summary: "Sudut pandang jelas pada titik transaksi kasir dan lorong barang untuk meminimalkan selisih stok.",
+      kicker: "Retail & Toko",
+      title: "Detail Kasir & Etalase",
+      summary: "Pantauan tajam titik transaksi dan arus pengunjung.",
       points: [
-        ["Meja kasir & transaksi", "Kamera resolusi Full HD sudut terarah untuk memantau aktivitas transaksi."],
-        ["Etalase & pintu masuk", "Lensa sudut lebar untuk mengawasi alur pengunjung dan rak produk."],
-        ["Pantauan pemilik toko", "Integrasi smartphone agar cabang toko dapat dipantau dari mana saja."]
+        ["Meja kasir", "Kamera Full HD sudut terarah."],
+        ["Etalase & pintu", "Lensa lebar untuk rak & akses masuk."],
+        ["Pantauan cabang", "Satu aplikasi HP untuk banyak lokasi."]
       ]
     },
     gudang: {
       image: "assets/images/solutions/gudang.jpg",
       alt: "Area gudang logistik dengan lorong rak dan pintu bongkar muat",
-      kicker: "Skenario: Gudang & Logistik",
-      title: "Cakupan Jauh untuk Lorong Rak & Bongkar Muat",
-      summary: "Kamera beresolusi tinggi dengan jangkauan malam hari jauh untuk mengawasi arus keluar-masuk barang.",
+      kicker: "Gudang & Logistik",
+      title: "Cakupan Lorong & Bongkar Muat",
+      summary: "Resolusi tinggi dengan jangkauan malam jarak jauh.",
       points: [
-        ["Loading dock & gerbang", "Kamera bullet outdoor 5MP tahan cuaca dengan inframerah jarak jauh."],
-        ["Lorong rak penyimpanan", "IP Camera PoE 4MP dengan penarikan satu kabel LAN yang efisien."],
-        ["Penyimpanan terpusat", "NVR 2-bay harddisk surveillance untuk retensi rekaman panjang."]
+        ["Loading dock", "Bullet outdoor 5MP IR hingga 40 m."],
+        ["Lorong rak", "IP Camera PoE satu kabel LAN."],
+        ["Arsip panjang", "NVR 2-bay harddisk 24/7."]
       ]
     },
     gedung: {
       image: "assets/images/solutions/gedung.jpg",
       alt: "Gedung komersial bertingkat dengan sistem pengawasan terintegrasi",
-      kicker: "Skenario: Gedung Komersial",
-      title: "Arsitektur IP/NVR untuk Gedung Multi-Lantai",
-      summary: "Pengelolaan banyak titik kamera lintas lantai secara terpusat dari ruang kontrol keamanan.",
+      kicker: "Gedung Komersial",
+      title: "Sistem IP/NVR Multi-Lantai",
+      summary: "Pengelolaan banyak titik kamera dari satu ruang kontrol.",
       points: [
-        ["Lobi, lift & tangga darurat", "IP Camera PoE terintegrasi ke jaringan gedung secara rapi."],
-        ["Area parkir bertingkat", "Kamera outdoor IP67 dan PTZ untuk cakupan area parkir luas."],
-        ["Ruang kontrol keamanan", "NVR 16+ channel output 4K dengan manajemen hak akses operator."]
+        ["Lobi & lift", "IP Camera PoE terintegrasi jaringan."],
+        ["Area parkir", "Outdoor IP67 & PTZ area luas."],
+        ["Ruang kontrol", "NVR 16+ channel output 4K."]
       ]
     },
     industri: {
       image: "assets/images/solutions/industri.jpg",
       alt: "Kawasan industri dan pabrik dengan pengawasan perimeter luas",
-      kicker: "Skenario: Industri & Pabrik",
-      title: "Pengawasan Tangguh untuk Area Produksi & Perimeter",
-      summary: "Perangkat outdoor tahan cuaca ekstrem dan kamera PTZ optical zoom untuk pemantauan jarak jauh.",
+      kicker: "Industri & Pabrik",
+      title: "Area Produksi & Perimeter",
+      summary: "Perangkat tahan cuaca ekstrem dan PTZ zoom jarak jauh.",
       points: [
-        ["Gerbang utama & perimeter", "Kamera PTZ 25x optical zoom dengan inframerah hingga 100 meter."],
-        ["Area produksi & bahan baku", "Kamera outdoor/IP tahan debu & cuaca (IP66/IP67) dengan casing metal."],
-        ["Dukungan pemeliharaan", "Layanan maintenance berkala agar sistem beroperasi tanpa downtime."]
+        ["Gerbang & perimeter", "PTZ 25x optical zoom, IR 100 m."],
+        ["Area produksi", "Casing metal IP67 tahan debu."],
+        ["Pemeliharaan", "Maintenance berkala tanpa downtime."]
       ]
     }
   };
@@ -390,6 +390,9 @@
   const waLink = (p, label, cls, locationLabel = "") =>
     `<a href="${buildWhatsAppUrl(WA_TEMPLATES.product(p.name, locationLabel))}" target="_blank" rel="noopener noreferrer" class="${cls}">${label}</a>`;
   const modelText = (p) => p.model || "dikonfirmasi saat konsultasi";
+  const toWebp = (p) => p.replace(/\.(jpe?g|png)$/i, ".webp");
+  const picHTML = (src, alt, w, h, attrs = 'loading="lazy" decoding="async"') =>
+    `<picture><source srcset="${toWebp(src)}" type="image/webp"><img src="${src}" alt="${alt}" width="${w}" height="${h}" ${attrs}></picture>`;
 
   // Kartu untuk Beranda & Produk Terkait
   function cardHTML(p, { heading = "h3" } = {}) {
@@ -397,7 +400,7 @@
     return `
       <article class="product-card">
         <a href="${detailUrl(p)}" tabindex="-1" aria-hidden="true">
-          <img src="${IMG}${p.images[0]}" alt="" width="900" height="900" loading="lazy">
+          ${picHTML(IMG + p.images[0], "", 900, 900)}
         </a>
         <div class="product-body">
           <p class="product-brand">${p.brand} &middot; ${p.category}</p>
@@ -441,107 +444,144 @@
   }
 
   function initHome() {
-    const featured = document.getElementById("featured-grid");
-    if (featured) featured.innerHTML = PRODUCTS_DATA.slice(0, 8).map((p) => cardHTML(p)).join("");
+    const tabs = document.getElementById("home-scenario-tabs");
+    const showcase = document.getElementById("home-showcase");
+    if (tabs && showcase) {
+      let current = "perkantoran";
+      const renderShowcase = () => {
+        const info = SCENARIO_DETAILS[current] || SCENARIO_DETAILS.perkantoran;
+        const label = SOLUTIONS[current] || "Perkantoran";
+        tabs.querySelectorAll("button[data-key]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.key === current));
+        });
+        showcase.innerHTML = `
+          <div class="stack">
+            <div>
+              <p class="scenario-meta">${info.kicker}</p>
+              <h3 style="font-size: clamp(1.375rem, 2.2vw, 1.875rem)">${info.title}</h3>
+              <p class="muted" style="margin-top: 0.5rem">${info.summary}</p>
+            </div>
+            <ul class="rows">
+              ${info.points.map(([head, desc]) => `<li><strong>${head}</strong>${desc}</li>`).join("")}
+            </ul>
+            <div class="actions">
+              <a href="${buildWhatsAppUrl(WA_TEMPLATES.scenario(label))}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Konsultasi ${label} <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="produk.html?solusi=${encodeURIComponent(current)}" class="btn btn--outline">Simulasikan</a>
+            </div>
+          </div>
+          <div class="home-showcase-media">
+            ${picHTML(info.image, info.alt, 900, 560, 'decoding="async"')}
+          </div>`;
+      };
 
-    const brands = document.getElementById("brand-row");
-    if (brands) {
-      const uniqueBrands = [...new Set(PRODUCTS_DATA.map((p) => p.brand))].sort();
-      brands.innerHTML = uniqueBrands
-        .map((b) => {
-          const n = PRODUCTS_DATA.filter((p) => p.brand === b).length;
-          return `<li><a href="produk.html?brand=${encodeURIComponent(b)}">${b}<span>${n} solusi perangkat</span></a></li>`;
-        })
-        .join("");
+      tabs.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-key]");
+        if (!btn) return;
+        current = btn.dataset.key;
+        renderShowcase();
+      });
+      renderShowcase();
     }
   }
 
   function initCatalog() {
-    const grid = document.getElementById("catalog-grid");
-    if (!grid) return;
+    const plannerResult = document.getElementById("planner-result");
+    const scenarioSelector = document.getElementById("scenario-selector");
+    const scenarioGuide = document.getElementById("scenario-guide");
+    const scenarioAllBtn = document.getElementById("scenario-all-btn");
+    if (!plannerResult && !scenarioSelector) return;
 
-    const $ = (id) => document.getElementById(id);
-    const search = $("product-search");
-    const brandSelect = $("brand-select");
-    const sort = $("product-sort");
-    const strip = $("category-strip");
-    const scenarioSelector = $("scenario-selector");
-    const scenarioGuide = $("scenario-guide");
-    const scenarioAllBtn = $("scenario-all-btn");
-
-    const state = { q: "", solusi: "", kategori: "", brand: "", sort: "" };
-    const compare = new Set();
-    let shown = PAGE_SIZE;
-    let showTable = false;
-
-    const uniqueBrands = [...new Set(PRODUCTS_DATA.map((p) => p.brand))].sort();
-    if (brandSelect) {
-      brandSelect.innerHTML =
-        `<option value="">Semua merek</option>` +
-        uniqueBrands.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
-    }
-
-    const catValues = CATEGORIES.map((c) => c[0]).filter((cat) =>
-      PRODUCTS_DATA.some((p) => p.category === cat)
-    );
-    strip.innerHTML = ["", ...catValues]
-      .map((v) => `<button type="button" data-category="${esc(v)}">${v || "Semua Kategori"}</button>`)
-      .join("");
-
-    // Hydrate state from URL
     const params = new URLSearchParams(location.search);
-    state.q = params.get("q") || "";
-    state.solusi = SOLUTIONS[params.get("solusi")] ? params.get("solusi") : "";
-    const rawCat = params.get("kategori") || "";
-    const normalizedCat = CATEGORY_ALIAS[rawCat] || rawCat;
-    state.kategori = catValues.includes(normalizedCat) ? normalizedCat : "";
-    const rawBrand = params.get("brand") || "";
-    state.brand = uniqueBrands.includes(rawBrand) ? rawBrand : "";
-    state.sort = params.get("sort") || "";
+    const initialSol = SOLUTIONS[params.get("solusi")] ? params.get("solusi") : "";
 
-    function matches(p) {
-      const text = [p.name, p.brand, p.category, p.type, p.resolution, p.placementNote, p.shortDesc, ...p.tags, ...p.connectivity, ...Object.values(p.specs)]
-        .join(" ")
-        .toLowerCase();
-      return (
-        (!state.q || state.q.toLowerCase().split(/\s+/).every((word) => text.includes(word))) &&
-        (!state.solusi || p.uses.includes(state.solusi)) &&
-        (!state.kategori || p.category === state.kategori) &&
-        (!state.brand || p.brand === state.brand)
+    const plannerState = {
+      location: initialSol || "rumah",
+      points: "2–4 titik kamera",
+      need: "Pemasangan sistem baru"
+    };
+    let activeScenario = initialSol;
+
+    function getRecommendedSystem({ location, points, need }) {
+      if (need.includes("Maintenance")) {
+        return {
+          system: "Layanan Audit, Perbaikan & Maintenance Berkala",
+          detail: "Pengecekan kondisi kamera, jalur kabel, konektor, power supply, serta kesehatan harddisk perekam."
+        };
+      }
+      if (points.includes("16") || location === "gedung" || location === "industri") {
+        return {
+          system: "Sistem IP Camera PoE + NVR Multi-Channel (2-Bay HDD)",
+          detail: "Penarikan kabel jaringan terpusat, kamera outdoor IP67 / PTZ untuk area luas, dan retensi rekaman panjang."
+        };
+      }
+      if (location === "perkantoran" || location === "gudang" || points.includes("5–8")) {
+        return {
+          system: "Sistem IP Camera PoE / Analog HD 8 Channel + Akses HP",
+          detail: "Kombinasi kamera dome indoor & bullet outdoor dengan kapasitas penyimpanan disesuaikan durasi arsip."
+        };
+      }
+      return {
+        system: "Paket Kamera Indoor/Outdoor 4 Channel + Integrasi Smartphone",
+        detail: "Kombinasi kamera teras/pagar tahan cuaca dan kamera dalam ruangan yang langsung terhubung ke aplikasi HP."
+      };
+    }
+
+    function renderPlanner() {
+      if (!plannerResult) return;
+      const locLabel = SOLUTIONS[plannerState.location] || "Rumah & Ruko";
+      const rec = getRecommendedSystem(plannerState);
+      const info = SCENARIO_DETAILS[plannerState.location] || SCENARIO_DETAILS.rumah;
+      const waUrl = buildWhatsAppUrl(
+        WA_TEMPLATES.planner({
+          location: locLabel,
+          points: plannerState.points,
+          need: plannerState.need,
+          system: rec.system
+        })
       );
-    }
 
-    function sorted(list) {
-      const mp = (p) => parseInt(p.resolution, 10) || 0;
-      if (state.sort === "az") list.sort((a, b) => a.name.localeCompare(b.name));
-      if (state.sort === "za") list.sort((a, b) => b.name.localeCompare(a.name));
-      if (state.sort === "res") list.sort((a, b) => mp(b) - mp(a));
-      return list;
-    }
+      plannerResult.innerHTML = `
+        <p class="scenario-meta">Rekomendasi Awal</p>
+        <h3 class="planner-result-title">${rec.system}</h3>
+        <ul class="rows">
+          <li><strong>Profil</strong>${locLabel} &middot; ${plannerState.points} &middot; ${plannerState.need}</li>
+          <li><strong>Titik pantau</strong>${info.points.map(([head]) => head).join(", ")}</li>
+        </ul>
+        <details class="disclosure" style="margin-bottom: 1.25rem;">
+          <summary>Cakupan layanan</summary>
+          <div class="disclosure-body">${rec.detail} Termasuk konsultasi teknis, survei bila diperlukan, instalasi rapi, dan integrasi HP.</div>
+        </details>
+        <div class="actions">
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--block">Konsultasi via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+        </div>
+      `;
 
-    function syncUrl() {
-      const next = new URLSearchParams();
-      if (state.solusi) next.set("solusi", state.solusi);
-      if (state.kategori) next.set("kategori", state.kategori);
-      if (state.brand) next.set("brand", state.brand);
-      if (state.q) next.set("q", state.q);
-      if (state.sort) next.set("sort", state.sort);
-      const query = next.toString();
-      history.replaceState(null, "", query ? `?${query}` : location.pathname);
+      document.querySelectorAll("[data-planner-group]").forEach((group) => {
+        const key = group.dataset.plannerGroup;
+        group.querySelectorAll(".planner-opt").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.value === plannerState[key]));
+        });
+      });
     }
 
     function renderScenarioGuide() {
       if (!scenarioGuide) return;
-      if (scenarioAllBtn) scenarioAllBtn.hidden = !state.solusi;
+      if (scenarioAllBtn) scenarioAllBtn.hidden = !activeScenario;
 
-      if (!state.solusi || !SCENARIO_DETAILS[state.solusi]) {
+      if (scenarioSelector) {
+        scenarioSelector.querySelectorAll("button[data-scenario]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.scenario === activeScenario));
+        });
+      }
+
+      if (!activeScenario || !SCENARIO_DETAILS[activeScenario]) {
         scenarioGuide.hidden = true;
         scenarioGuide.innerHTML = "";
         return;
       }
 
-      const info = SCENARIO_DETAILS[state.solusi];
-      const label = SOLUTIONS[state.solusi];
+      const info = SCENARIO_DETAILS[activeScenario];
+      const label = SOLUTIONS[activeScenario];
       const ctaUrl = buildWhatsAppUrl(WA_TEMPLATES.scenario(label));
 
       scenarioGuide.hidden = false;
@@ -558,12 +598,11 @@
             </ul>
             <div class="actions">
               <a href="${ctaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Konsultasi Solusi ${label} <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-              <a href="#rekomendasi-perangkat" class="btn btn--outline">Lihat perangkat terkait</a>
               <button type="button" class="btn btn--outline btn--sm" data-close-scenario>Tutup</button>
             </div>
           </div>
           <div class="scenario-spotlight-media">
-            <img src="${info.image}" alt="${info.alt}" width="900" height="560" loading="lazy">
+            ${picHTML(info.image, info.alt, 900, 560)}
           </div>
         </div>
       `;
@@ -571,91 +610,22 @@
       const closeBtn = scenarioGuide.querySelector("[data-close-scenario]");
       if (closeBtn) {
         closeBtn.addEventListener("click", () => {
-          state.solusi = "";
-          update();
+          activeScenario = "";
+          renderScenarioGuide();
         });
       }
     }
 
-    function activeFilters() {
-      const list = [];
-      if (state.solusi) list.push(["solusi", `Skenario: ${SOLUTIONS[state.solusi]}`]);
-      if (state.kategori) list.push(["kategori", `Kategori: ${state.kategori}`]);
-      if (state.brand) list.push(["brand", `Merek: ${state.brand}`]);
-      if (state.q) list.push(["q", `Kata kunci: ${state.q}`]);
-      return list;
-    }
-
-    function render() {
-      const result = sorted(PRODUCTS_DATA.filter(matches));
-      grid.innerHTML = result
-        .slice(0, shown)
-        .map((p) => solutionCardHTML(p, { checked: compare.has(p.id), activeScenario: state.solusi }))
-        .join("");
-
-      $("result-count").textContent = `${result.length} rekomendasi perangkat`;
-      $("catalog-empty").hidden = result.length > 0;
-      $("load-more").hidden = result.length <= shown;
-
-      const active = activeFilters();
-      $("active-filters").hidden = !active.length;
-      $("active-filters").innerHTML =
-        active
-          .map(([key, label]) => `<button type="button" data-remove="${key}">${esc(label)} <span aria-hidden="true">&times;</span><span class="sr-only">, hapus</span></button>`)
-          .join("") + `<button type="button" class="clear" data-remove="all">Reset semua filter</button>`;
-
-      search.value = state.q;
-      if (brandSelect) brandSelect.value = state.brand;
-      sort.value = state.sort;
-
-      strip.querySelectorAll("button").forEach((b) => {
-        b.setAttribute("aria-pressed", String(b.dataset.category === state.kategori));
+    const plannerControls = document.getElementById("planner-controls");
+    if (plannerControls) {
+      plannerControls.addEventListener("click", (e) => {
+        const btn = e.target.closest(".planner-opt");
+        if (!btn) return;
+        const group = btn.closest("[data-planner-group]");
+        if (!group) return;
+        plannerState[group.dataset.plannerGroup] = btn.dataset.value;
+        renderPlanner();
       });
-
-      if (scenarioSelector) {
-        scenarioSelector.querySelectorAll("button[data-scenario]").forEach((btn) => {
-          btn.setAttribute("aria-pressed", String(btn.dataset.scenario === state.solusi));
-        });
-      }
-
-      renderScenarioGuide();
-    }
-
-    function update() {
-      shown = PAGE_SIZE;
-      syncUrl();
-      render();
-    }
-
-    function clearAll() {
-      state.q = state.solusi = state.kategori = state.brand = "";
-      update();
-    }
-
-    function renderCompare() {
-      const count = compare.size;
-      if (count < 2) showTable = false;
-      $("compare-bar").hidden = !count;
-      $("compare-status").textContent = `${count} dari maksimal 3 perangkat dipilih untuk dibandingkan`;
-      $("compare-toggle").disabled = count < 2;
-      $("compare-toggle").textContent = showTable ? "Tutup perbandingan" : "Bandingkan spesifikasi";
-      $("compare-table").hidden = !showTable;
-      if (!showTable) return;
-
-      const items = PRODUCTS_DATA.filter((p) => compare.has(p.id));
-      const keys = [...new Set(items.flatMap((p) => Object.keys(p.specs)))];
-      const locLabel = state.solusi ? SOLUTIONS[state.solusi] : "";
-      const row = (label, cell) => `<tr><th scope="row">${label}</th>${items.map((p) => `<td>${cell(p)}</td>`).join("")}</tr>`;
-      $("compare-table").innerHTML = `
-        <table class="compare-table">
-          <thead><tr><th scope="col">Spesifikasi</th>${items.map((p) => `<th scope="col">${p.name}</th>`).join("")}</tr></thead>
-          <tbody>
-            ${row("Kategori & merek", (p) => `${p.category} (${p.brand})`)}
-            ${row("Rekomendasi penempatan", (p) => p.placementNote)}
-            ${keys.map((k) => row(k, (p) => p.specs[k] || "-")).join("")}
-            ${row("Konsultasi", (p) => waLink(p, "Konsultasikan Solusi Ini", "btn btn--primary btn--sm", locLabel))}
-          </tbody>
-        </table>`;
     }
 
     if (scenarioSelector) {
@@ -663,9 +633,13 @@
         const btn = e.target.closest("button[data-scenario]");
         if (!btn) return;
         const picked = btn.dataset.scenario || "";
-        state.solusi = state.solusi === picked ? "" : picked;
-        update();
-        if (state.solusi && scenarioGuide) {
+        activeScenario = activeScenario === picked ? "" : picked;
+        if (activeScenario) {
+          plannerState.location = activeScenario;
+          renderPlanner();
+        }
+        renderScenarioGuide();
+        if (activeScenario && scenarioGuide) {
           scenarioGuide.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       });
@@ -673,69 +647,13 @@
 
     if (scenarioAllBtn) {
       scenarioAllBtn.addEventListener("click", () => {
-        state.solusi = "";
-        update();
+        activeScenario = "";
+        renderScenarioGuide();
       });
     }
 
-    $("search-form").addEventListener("submit", (e) => e.preventDefault());
-    search.addEventListener("input", () => {
-      state.q = search.value.trimStart();
-      update();
-    });
-    if (brandSelect) {
-      brandSelect.addEventListener("change", () => {
-        state.brand = brandSelect.value;
-        update();
-      });
-    }
-    sort.addEventListener("change", () => {
-      state.sort = sort.value;
-      update();
-    });
-    strip.addEventListener("click", (e) => {
-      const button = e.target.closest("button");
-      if (!button) return;
-      state.kategori = button.dataset.category;
-      update();
-    });
-    $("active-filters").addEventListener("click", (e) => {
-      const button = e.target.closest("button");
-      if (!button) return;
-      const key = button.dataset.remove;
-      if (key === "all") return clearAll();
-      state[key] = "";
-      update();
-    });
-    $("reset-filters").addEventListener("click", clearAll);
-    $("load-more").addEventListener("click", () => {
-      shown += PAGE_SIZE;
-      render();
-    });
-    grid.addEventListener("change", (e) => {
-      const id = e.target.dataset.compare;
-      if (!id) return;
-      if (e.target.checked && compare.size >= 3) {
-        e.target.checked = false;
-        $("compare-status").textContent = "Maksimal 3 perangkat dapat dibandingkan sekaligus.";
-        return;
-      }
-      if (e.target.checked) compare.add(id);
-      else compare.delete(id);
-      renderCompare();
-    });
-    $("compare-toggle").addEventListener("click", () => {
-      showTable = !showTable;
-      renderCompare();
-    });
-    $("compare-clear").addEventListener("click", () => {
-      compare.clear();
-      renderCompare();
-      render();
-    });
-
-    render();
-    if (location.hash === "#product-search") search.focus();
+    renderPlanner();
+    renderScenarioGuide();
   }
 
   function initDetail() {
@@ -781,12 +699,15 @@
       <div class="detail-grid">
         <div>
           <div class="gallery-main">
-            <img id="gallery-main" src="${IMG}${product.images[0]}" alt="${alt(0)}" width="900" height="900" fetchpriority="high">
+            <picture>
+              <source id="gallery-main-webp" srcset="${toWebp(IMG + product.images[0])}" type="image/webp">
+              <img id="gallery-main" src="${IMG}${product.images[0]}" alt="${alt(0)}" width="900" height="900" fetchpriority="high" decoding="async">
+            </picture>
           </div>
           ${
             product.images.length > 1
               ? `<div class="gallery-thumbs">${product.images
-                  .map((img, i) => `<button type="button" data-index="${i}" aria-pressed="${i === 0}" aria-label="Tampilkan foto ${i + 1}"><img src="${IMG}${img}" alt="" width="900" height="900"></button>`)
+                  .map((img, i) => `<button type="button" data-index="${i}" aria-pressed="${i === 0}" aria-label="Tampilkan foto ${i + 1}">${picHTML(IMG + img, "", 900, 900)}</button>`)
                   .join("")}</div>`
               : ""
           }
@@ -838,9 +759,11 @@
       </section>`;
 
     const main = document.getElementById("gallery-main");
+    const mainWebp = document.getElementById("gallery-main-webp");
     container.querySelectorAll(".gallery-thumbs button").forEach((button, _, all) => {
       button.addEventListener("click", () => {
         const i = Number(button.dataset.index);
+        if (mainWebp) mainWebp.srcset = toWebp(IMG + product.images[i]);
         main.src = IMG + product.images[i];
         main.alt = alt(i);
         all.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));

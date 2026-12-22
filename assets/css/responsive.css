@@ -6,7 +6,9 @@
 
 @media (max-width: 1100px) {
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog .product-grid,
+  .home-hw-grid,
+  .home-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .category-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .navbar { gap: 0.75rem; }
@@ -47,7 +49,7 @@
 
   .product-grid, .catalog .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .solution-grid, .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .split, .detail-grid, .contact-grid, .scenario-spotlight, .produk-header-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .split, .detail-grid, .contact-grid, .scenario-spotlight, .produk-header-grid, .planner-grid, .home-showcase { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .sol-row { grid-template-columns: 140px minmax(0, 1fr); gap: 1.25rem; }
   .sol-row-aside { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .sol-row-aside .btn { flex: 1 1 180px; }
@@ -74,14 +76,17 @@
   .nav-actions { gap: 0.25rem; }
 
   .product-grid, .catalog .product-grid, .solution-grid, .article-grid,
-  .footer-grid, .form-grid, .filter-row, .sol-row, .sol-row-specs { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid, .form-grid, .filter-row, .sol-row, .sol-row-specs, .home-hw-grid, .home-steps, .cctv-monitor-grid, .about-infra-grid { grid-template-columns: minmax(0, 1fr); }
+  .cctv-hud--hero { display: none; }
   .sol-row:hover { padding-left: 0.5rem; }
-  .scenario-detail { padding: 1.25rem; }
+  .scenario-detail, .planner-result, .home-showcase { padding: 1.25rem; }
 
   .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .category-grid a { padding: 0.375rem; font-size: 0.8125rem; }
 
   .hero .btn, .band .actions, .band .btn { width: 100%; }
+  .band { min-height: 300px; padding: 2.5rem 1.25rem; }
+  .footer-bg-media { width: 100%; opacity: 0.14; }
   .specs-table th, .specs-table td { padding-inline: 0.625rem; font-size: 0.875rem; }
   .specs-table th { width: 40%; }
 

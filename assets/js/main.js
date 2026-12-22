@@ -85,13 +85,13 @@
   // Header dan footer didefinisikan sekali di sini untuk semua halaman
   const NAV_LINKS = [
     ["beranda", "index.html", "Beranda"],
-    ["produk", "produk.html", "Produk"],
-    ["layanan", "layanan.html", "Layanan"],
+    ["produk", "produk.html", "Solusi & Perencanaan"],
+    ["layanan", "layanan.html", "Layanan Instalasi"],
     ["tentang", "tentang-kami.html", "Tentang Kami"],
     ["artikel", "artikel.html", "Artikel"]
   ];
 
-  const brandHTML = `<a href="index.html" class="brand"><img src="assets/images/logo/logo.svg" alt="" width="36" height="36"><span>Solusi CCTV<small>Keamanan Terintegrasi</small></span></a>`;
+  const brandHTML = `<a href="index.html" class="brand"><img src="assets/images/logo/logo.svg" alt="" width="34" height="34"><span>Solusi CCTV</span></a>`;
 
   function renderLayout() {
     const page = document.body.dataset.page;
@@ -111,7 +111,7 @@
           </ul>
         </nav>
         <div class="nav-actions">
-          <a href="produk.html#product-search" class="nav-search" aria-label="Cari produk">
+          <a href="produk.html#perencana-sistem" class="nav-search" aria-label="Rencanakan sistem CCTV">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           </a>
           <a href="kontak.html" class="nav-contact"${page === "kontak" ? ' aria-current="page"' : ""}>Kontak</a>
@@ -120,24 +120,38 @@
       </div>`;
 
     footer.innerHTML = `
+      <div class="footer-bg-media" aria-hidden="true">
+        <video data-src="assets/videos/cctv-footer.mp4" poster="assets/images/hero/poster-footer.jpg" muted loop playsinline preload="none"></video>
+      </div>
+      <svg class="footer-lens" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+        <circle cx="160" cy="160" r="154" stroke="#8FDDF0" stroke-width="1" stroke-dasharray="6 10"/>
+        <circle cx="160" cy="160" r="118" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.6"/>
+        <circle cx="160" cy="160" r="76" stroke="#00A6C7" stroke-width="1.2" stroke-dasharray="2 8"/>
+        <path d="M160 6v24M160 290v24M6 160h24M290 160h24" stroke="#8FDDF0" stroke-width="1"/>
+      </svg>
+      <div class="footer-watermark" aria-hidden="true">SOLUSI CCTV</div>
       <div class="container">
+        <div class="footer-status-bar">
+          <span class="footer-signal"><span class="footer-signal-dot" aria-hidden="true"></span>SOLUSI-CCTV.COM &middot; INTEGRATED SURVEILLANCE</span>
+          <span>KONSULTASI &amp; INSTALASI &middot; INDONESIA</span>
+        </div>
         <div class="footer-grid">
           <div>
             ${brandHTML}
-            <p>Solusi Keamanan Terintegrasi untuk Setiap Kebutuhan.</p>
+            <p class="muted" style="margin-top: 0.75rem; color: #9FB1C5; max-width: 28ch;">Perencanaan, instalasi, dan pemeliharaan sistem keamanan CCTV terintegrasi.</p>
           </div>
           <div>
-            <h2>Kategori produk</h2>
-            <ul class="footer-links footer-links--2col">
-              ${["Indoor Camera", "Outdoor Camera", "IP Camera", "Analog Camera", "Wireless Camera", "PTZ Camera", "DVR", "NVR", "Accessories"]
-                .map((c) => `<li><a href="produk.html?kategori=${encodeURIComponent(c)}">${c}</a></li>`)
-                .join("")}
+            <h2>Solusi &amp; Layanan</h2>
+            <ul class="footer-links">
+              <li><a href="produk.html#perencana-sistem">Perencana Sistem</a></li>
+              <li><a href="produk.html#skenario">Solusi per Lokasi</a></li>
+              <li><a href="produk.html#tipe-sistem">Tipe Perangkat</a></li>
+              <li><a href="layanan.html">Jasa Instalasi &amp; Maintenance</a></li>
             </ul>
           </div>
           <div>
             <h2>Perusahaan</h2>
             <ul class="footer-links">
-              <li><a href="layanan.html">Layanan instalasi</a></li>
               <li><a href="tentang-kami.html">Tentang Kami</a></li>
               <li><a href="artikel.html">Artikel</a></li>
               <li><a href="kontak.html">Kontak</a></li>
@@ -145,15 +159,18 @@
             </ul>
           </div>
           <div>
-            <h2>Hubungi kami</h2>
+            <h2>Hubungi Kami</h2>
             <ul class="footer-contact">
-              <li>WhatsApp: <a href="kontak.html" data-wa-link="general" data-company-wa-display></a></li>
+              <li>WhatsApp: <a href="kontak.html" data-wa-link="general" data-company-wa-display style="color: #8FDDF0;"></a></li>
               <li>Email: <a data-company-email></a></li>
               <li data-company-address></li>
             </ul>
           </div>
         </div>
-        <p class="footer-bottom">&copy; <span data-year></span> Solusi CCTV (solusi-cctv.com)</p>
+        <div class="footer-bottom">
+          <span>&copy; <span data-year></span> Solusi CCTV (solusi-cctv.com)</span>
+          <span data-company-hours></span>
+        </div>
       </div>`;
   }
 
@@ -232,6 +249,10 @@
     document.body.appendChild(btn);
   }
 
+  const toWebp = (p) => p.replace(/\.(jpe?g|png)$/i, ".webp");
+  const picHTML = (src, alt, w, h, attrs = 'loading="lazy" decoding="async"') =>
+    `<picture><source srcset="${toWebp(src)}" type="image/webp"><img src="${src}" alt="${alt}" width="${w}" height="${h}" ${attrs}></picture>`;
+
   function initArticlesPage() {
     const grid = document.getElementById("articles-grid");
     if (!grid) return;
@@ -263,11 +284,15 @@
       grid.innerHTML = filtered
         .map(
           (item) => `
-        <article>
-          <img src="${item.image}" alt="" width="1200" height="750" loading="lazy">
-          <p class="article-meta">${item.category}, ${item.date}${item.isDraft ? " (contoh artikel)" : ""}</p>
-          <h2><a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="link">${item.title}</a></h2>
-          <p class="muted">${item.summary}</p>
+        <article class="article-card">
+          <a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="article-card-media" tabindex="-1" aria-hidden="true">
+            ${picHTML(item.image, "", 1200, 750)}
+          </a>
+          <div class="article-card-body">
+            <p class="article-meta">${item.category} &middot; ${item.date}</p>
+            <h2><a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="link">${item.title}</a></h2>
+            <p class="article-excerpt">${item.summary}</p>
+          </div>
         </article>`
         )
         .join("");
@@ -301,7 +326,7 @@
       <article class="article-body stack">
         <p class="article-meta">${article.category}, ${article.date}${article.isDraft ? " (contoh artikel / draft)" : ""}</p>
         <h1>${article.title}</h1>
-        <img src="${article.image}" alt="" width="1200" height="750">
+        ${picHTML(article.image, article.title, 1200, 750, 'fetchpriority="high" decoding="async"')}
         ${article.content.map((p) => `<p>${p}</p>`).join("")}
         <div class="notice">
           <strong>Butuh rekomendasi sistem CCTV?</strong> Konsultasikan kebutuhan lokasi Anda bersama tim Solusi CCTV.
@@ -316,10 +341,15 @@
           ${related
             .map(
               (item) => `
-            <article>
-              <p class="article-meta">${item.category}</p>
-              <h3><a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="link">${item.title}</a></h3>
-              <p class="muted">${item.summary}</p>
+            <article class="article-card">
+              <a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="article-card-media" tabindex="-1" aria-hidden="true">
+                ${picHTML(item.image, "", 1200, 750)}
+              </a>
+              <div class="article-card-body">
+                <p class="article-meta">${item.category}</p>
+                <h3><a href="detail-artikel.html?slug=${encodeURIComponent(item.slug)}" class="link">${item.title}</a></h3>
+                <p class="article-excerpt">${item.summary}</p>
+              </div>
             </article>`
             )
             .join("")}
@@ -330,7 +360,7 @@
 
   function initMotion() {
     const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const targets = document.querySelectorAll("main > section:not(.hero), .service-row, .band");
+    const targets = document.querySelectorAll("main > section:not(.hero):not(.home-hero), .service-row, .band");
     if (!targets.length) return;
 
     if (prefersReduced || !("IntersectionObserver" in window)) {
@@ -356,6 +386,44 @@
     });
   }
 
+  function initCctvMedia() {
+    const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const videos = document.querySelectorAll("video.cctv-video, video.band-video, .footer-bg-media video");
+
+    videos.forEach((vid) => {
+      const markReady = () => vid.classList.add("is-ready");
+      if (vid.readyState >= 2) markReady();
+      vid.addEventListener("loadeddata", markReady, { once: true });
+      vid.addEventListener("canplay", markReady, { once: true });
+
+      if (prefersReduced) {
+        vid.pause();
+        vid.removeAttribute("autoplay");
+      }
+    });
+
+    if (!prefersReduced && videos.length && "IntersectionObserver" in window) {
+      const vidObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              if (vid.dataset.src && !vid.getAttribute("src")) {
+                vid.src = vid.dataset.src;
+                vid.load();
+              }
+              vid.play().catch(() => {});
+            } else if (!vid.paused) {
+              vid.pause();
+            }
+          });
+        },
+        { rootMargin: "200px 0px", threshold: 0.05 }
+      );
+      videos.forEach((vid) => vidObs.observe(vid));
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderLayout();
     initNavigation();
@@ -364,6 +432,7 @@
     initArticlesPage();
     initArticleDetailPage();
     initMotion();
+    initCctvMedia();
   });
 })();
 

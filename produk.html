@@ -3,99 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solusi Perangkat &amp; Jasa Instalasi CCTV | Solusi CCTV</title>
-  <meta name="description" content="Rekomendasi perangkat CCTV, DVR, NVR, dan pendampingan instalasi sesuai lokasi rumah, kantor, toko, gudang, hingga industri.">
+  <title>Perencanaan Sistem &amp; Konsultasi CCTV | Solusi CCTV</title>
+  <meta name="description" content="Rencanakan sistem CCTV sesuai jenis lokasi dan jumlah titik kamera. Pendampingan konsultasi, survei lokasi, instalasi, hingga maintenance oleh Solusi CCTV.">
   <link rel="canonical" href="https://solusi-cctv.com/produk.html">
-  <meta property="og:title" content="Solusi Perangkat &amp; Jasa Instalasi CCTV | Solusi CCTV">
-  <meta property="og:description" content="Konsultasikan kebutuhan lokasi Anda untuk mendapatkan rekomendasi perangkat CCTV dan jasa instalasi dari Solusi CCTV.">
+  <meta property="og:title" content="Perencanaan Sistem &amp; Konsultasi CCTV | Solusi CCTV">
+  <meta property="og:description" content="Tentukan kebutuhan lokasi dan jumlah titik pantau Anda, lalu konsultasikan rekomendasi sistem dan jasa instalasi bersama tim Solusi CCTV.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://solusi-cctv.com/produk.html">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261222f">
+  <link rel="stylesheet" href="assets/css/responsive.css?v=20261222f">
 </head>
 <body data-page="produk">
   <header class="site-header"></header>
 
   <main>
-    <!-- 1. Header Split Ringkas (catchy, tidak menutupi konten utama) -->
+    <!-- 1. Header Split Ringkas (Fokus Konsultasi & Pelayanan) -->
     <header class="produk-header" aria-labelledby="h-produk-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Solusi &amp; Perangkat</span>
+          <a href="index.html">Beranda</a><span aria-hidden="true">/</span><span aria-current="page">Konsultasi &amp; Solusi</span>
         </nav>
         <div class="produk-header-grid">
           <div>
-            <h1 class="title" id="h-produk-hero">Solusi Perangkat &amp; Pendampingan Instalasi CCTV</h1>
-            <p>Kami membantu menentukan kombinasi kamera, titik pantau, dan pemasangan sesuai kondisi lokasi Anda—bukan sekadar menjual unit.</p>
+            <h1 class="title" id="h-produk-hero">Perencanaan Sistem &amp; Konsultasi CCTV</h1>
+            <p>Kami membantu merancang sistem pengawasan, menentukan titik kamera, hingga pemasangan dan perawatan sesuai kondisi lokasi Anda.</p>
             <div class="actions">
               <a href="kontak.html" data-wa-link="general" class="btn btn--navy">Konsultasi via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-              <a href="layanan.html" class="btn btn--outline">Detail layanan instalasi</a>
+              <a href="#perencana-sistem" class="btn btn--outline">Simulasikan Kebutuhan</a>
             </div>
           </div>
-          <div class="produk-header-media">
-            <img src="assets/images/services/instalasi.jpg" alt="Teknisi Solusi CCTV melakukan pemasangan kamera pengawas di ruang perkantoran" width="1200" height="670" fetchpriority="high">
+          <div class="produk-header-media cctv-stage">
+            <video class="cctv-video" data-src="assets/videos/cctv-solusi.mp4?v=3" poster="assets/images/hero/poster-produk-header.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
           </div>
         </div>
       </div>
     </header>
 
-    <!-- 2. Grid Skenario Lokasi seperti Beranda (klik untuk membuka deskripsi & panduan titik pantau) -->
-    <section class="section" id="skenario" aria-labelledby="h-skenario">
+    <!-- 2. Perencana Kebutuhan Sistem Interaktif (Consultation-First, seimbang kiri-kanan) -->
+    <section class="section" id="perencana-sistem" aria-labelledby="h-planner">
+      <div class="container planner-grid">
+        <div>
+          <h2 class="title" id="h-planner">Rencanakan Kebutuhan</h2>
+          <p class="lead">Pilih tiga parameter untuk melihat rekomendasi awal.</p>
+
+          <div id="planner-controls" class="planner-controls">
+            <div class="planner-group">
+              <span class="planner-label">1. Lokasi</span>
+              <div class="planner-options" data-planner-group="location" role="group" aria-label="Pilih jenis lokasi">
+                <button type="button" class="planner-opt" data-value="rumah" aria-pressed="true">Rumah &amp; Ruko</button>
+                <button type="button" class="planner-opt" data-value="perkantoran" aria-pressed="false">Perkantoran</button>
+                <button type="button" class="planner-opt" data-value="retail" aria-pressed="false">Retail &amp; Toko</button>
+                <button type="button" class="planner-opt" data-value="gudang" aria-pressed="false">Gudang &amp; Logistik</button>
+                <button type="button" class="planner-opt" data-value="gedung" aria-pressed="false">Gedung Komersial</button>
+                <button type="button" class="planner-opt" data-value="industri" aria-pressed="false">Industri &amp; Pabrik</button>
+              </div>
+            </div>
+
+            <div class="planner-group">
+              <span class="planner-label">2. Jumlah titik kamera</span>
+              <div class="planner-options" data-planner-group="points" role="group" aria-label="Pilih perkiraan jumlah titik kamera">
+                <button type="button" class="planner-opt" data-value="2–4 titik kamera" aria-pressed="true">2–4 titik</button>
+                <button type="button" class="planner-opt" data-value="5–8 titik kamera" aria-pressed="false">5–8 titik</button>
+                <button type="button" class="planner-opt" data-value="9–16 titik kamera" aria-pressed="false">9–16 titik</button>
+                <button type="button" class="planner-opt" data-value="Lebih dari 16 titik kamera" aria-pressed="false">16+ titik</button>
+              </div>
+            </div>
+
+            <div class="planner-group">
+              <span class="planner-label">3. Layanan</span>
+              <div class="planner-options" data-planner-group="need" role="group" aria-label="Pilih kebutuhan layanan">
+                <button type="button" class="planner-opt" data-value="Pemasangan sistem baru" aria-pressed="true">Pasang baru</button>
+                <button type="button" class="planner-opt" data-value="Upgrade sistem CCTV lama" aria-pressed="false">Upgrade sistem lama</button>
+                <button type="button" class="planner-opt" data-value="Maintenance &amp; perbaikan" aria-pressed="false">Maintenance / perbaikan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="planner-result" id="planner-result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. Panduan Skenario Lokasi (Grid 6 foto seperti Beranda, klik muncul deskripsi) -->
+    <section class="section section--tint" id="skenario" aria-labelledby="h-skenario">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 class="title" id="h-skenario">Pilih Berdasarkan Jenis Lokasi</h2>
-            <p class="lead">Klik salah satu lokasi untuk melihat panduan titik pantau, deskripsi solusi, dan menyaring perangkat yang cocok di bawah.</p>
-          </div>
-          <button type="button" id="scenario-all-btn" class="btn btn--outline btn--sm" hidden>Tampilkan semua lokasi</button>
+          <h2 class="title" id="h-skenario">Panduan per Lokasi</h2>
+          <button type="button" id="scenario-all-btn" class="btn btn--outline btn--sm" hidden>Tutup</button>
         </div>
 
         <ul class="solution-grid" id="scenario-selector">
           <li>
             <button type="button" class="solution-btn" data-scenario="rumah" aria-pressed="false">
-              <span class="solution-btn-media"><img src="assets/images/solutions/rumah.jpg" alt="" width="800" height="600" loading="lazy"></span>
-              <h3>CCTV untuk Rumah &amp; Ruko</h3>
-              <p>Teras, pagar, garasi, dan ruang keluarga.</p>
+              <span class="solution-btn-media"><picture><source srcset="assets/images/solutions/produk-rumah.webp" type="image/webp"><img src="assets/images/solutions/produk-rumah.jpg" alt="" width="960" height="640" loading="lazy" decoding="async"></picture></span>
+              <h3>Rumah &amp; Ruko</h3>
+              <p>Pagar, garasi, teras.</p>
             </button>
           </li>
           <li>
             <button type="button" class="solution-btn" data-scenario="perkantoran" aria-pressed="false">
-              <span class="solution-btn-media"><img src="assets/images/solutions/perkantoran.jpg" alt="" width="800" height="600" loading="lazy"></span>
-              <h3>CCTV untuk Perkantoran</h3>
-              <p>Lobi, koridor, dan ruang kerja.</p>
+              <span class="solution-btn-media"><picture><source srcset="assets/images/solutions/produk-perkantoran.webp" type="image/webp"><img src="assets/images/solutions/produk-perkantoran.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></picture></span>
+              <h3>Perkantoran</h3>
+              <p>Lobi, koridor, ruang kerja.</p>
             </button>
           </li>
           <li>
             <button type="button" class="solution-btn" data-scenario="retail" aria-pressed="false">
-              <span class="solution-btn-media"><img src="assets/images/solutions/retail.jpg" alt="" width="800" height="600" loading="lazy"></span>
-              <h3>CCTV untuk Retail &amp; Toko</h3>
-              <p>Kasir, etalase, dan pintu masuk.</p>
+              <span class="solution-btn-media"><picture><source srcset="assets/images/solutions/produk-retail.webp" type="image/webp"><img src="assets/images/solutions/produk-retail.jpg" alt="" width="960" height="540" loading="lazy" decoding="async"></picture></span>
+              <h3>Retail &amp; Toko</h3>
+              <p>Kasir, etalase, pintu masuk.</p>
             </button>
           </li>
           <li>
             <button type="button" class="solution-btn" data-scenario="gudang" aria-pressed="false">
-              <span class="solution-btn-media"><img src="assets/images/solutions/gudang.jpg" alt="" width="800" height="600" loading="lazy"></span>
-              <h3>CCTV untuk Gudang</h3>
-              <p>Lorong rak, area muat, dan gerbang.</p>
+              <span class="solution-btn-media"><picture><source srcset="assets/images/solutions/produk-gudang.webp" type="image/webp"><img src="assets/images/solutions/produk-gudang.jpg" alt="" width="960" height="640" loading="lazy" decoding="async"></picture></span>
+              <h3>Gudang</h3>
+              <p>Lorong rak, loading dock.</p>
             </button>
           </li>
           <li>
             <button type="button" class="solution-btn" data-scenario="gedung" aria-pressed="false">
-              <span class="solution-btn-media"><img src="assets/images/solutions/gedung.jpg" alt="" width="800" height="600" loading="lazy"></span>
-              <h3>CCTV untuk Gedung Komersial</h3>
-              <p>Banyak lantai dengan perekaman terpusat.</p>
+              <span class="solution-btn-media"><picture><source srcset="assets/images/solutions/produk-gedung.webp" type="image/webp"><img src="assets/images/solutions/produk-gedung.jpg" alt="" width="1024" height="768" loading="lazy" decoding="async"></picture></span>
+              <h3>Gedung Komersial</h3>
+              <p>Multi-lantai &amp; ruang kontrol.</p>
             </button>
           </li>
           <li>
             <button type="button" class="solution-btn" data-scenario="industri" aria-pressed="false">
-              <span class="solution-btn-media"><img src="assets/images/solutions/industri.jpg" alt="" width="800" height="600" loading="lazy"></span>
-              <h3>CCTV untuk Industri</h3>
-              <p>Area produksi dan perimeter yang luas.</p>
+              <span class="solution-btn-media"><picture><source srcset="assets/images/solutions/produk-industri.webp" type="image/webp"><img src="assets/images/solutions/produk-industri.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture></span>
+              <h3>Industri</h3>
+              <p>Produksi &amp; perimeter luas.</p>
             </button>
           </li>
         </ul>
@@ -104,99 +146,125 @@
       </div>
     </section>
 
-    <!-- 3. Daftar Solusi Perangkat Berbentuk Baris Editorial (latar tint #F5F7F9) -->
-    <section class="section section--tint" id="rekomendasi-perangkat" aria-labelledby="h-rekomendasi">
+    <!-- 4. Tipe Sistem yang Kami Tangani (4 baris kapabilitas, bukan daftar SKU e-commerce) -->
+    <section class="section" id="tipe-sistem" aria-labelledby="h-sistem">
       <div class="container">
         <div class="section-head">
-          <div>
-            <h2 class="title" id="h-rekomendasi">Rekomendasi Perangkat &amp; Spesifikasi Inti</h2>
-            <p class="lead">Seluruh perangkat dapat dipesan sekaligus bersama jasa survei, penarikan kabel, konfigurasi, dan perawatan berkala.</p>
-          </div>
-          <p id="result-count" class="muted" aria-live="polite">Memuat rekomendasi...</p>
+          <h2 class="title" id="h-sistem">Tipe Sistem</h2>
         </div>
 
-        <div class="category-strip" id="category-strip" role="group" aria-label="Kategori perangkat"></div>
+        <div class="solution-list">
+          <article class="sol-row">
+            <a href="detail-produk.html?id=dome-indoor-2mp" class="sol-row-media" tabindex="-1" aria-hidden="true">
+              <picture><source srcset="assets/images/products/sol-paket-indoor.webp" type="image/webp"><img src="assets/images/products/sol-paket-indoor.jpg" alt="" width="960" height="640" loading="lazy" decoding="async"></picture>
+            </a>
+            <div class="sol-row-body">
+              <h3 class="sol-row-title">Kamera Indoor &amp; Ruang Kerja</h3>
+              <p class="sol-row-note">Dome/turret ringkas untuk plafon kantor, kasir, lobi, dan hunian.</p>
+              <dl class="sol-row-specs">
+                <div><dt>Area</dt><dd>Interior</dd></div>
+                <div><dt>Malam</dt><dd>Smart IR 20 m</dd></div>
+                <div><dt>Cocok</dt><dd>Rumah, toko, kantor</dd></div>
+              </dl>
+            </div>
+            <div class="sol-row-aside">
+              <a href="kontak.html" data-wa-link="product" data-wa-param="Sistem Kamera Indoor & Ruang Operasional" class="btn btn--primary btn--sm">Konsultasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="detail-produk.html?id=dome-indoor-2mp" class="btn btn--outline btn--sm">Spesifikasi</a>
+            </div>
+          </article>
 
-        <form class="catalog-controls" id="search-form" role="search">
-          <div>
-            <label for="product-search" class="sr-only">Cari perangkat</label>
-            <input type="search" id="product-search" name="q" class="field-control" placeholder="Cari tipe perangkat atau kebutuhan (mis. outdoor, PoE, NVR)..." autocomplete="off">
-          </div>
-          <div>
-            <label for="brand-select" class="sr-only">Filter merek</label>
-            <select id="brand-select" class="field-control">
-              <option value="">Semua merek</option>
-            </select>
-          </div>
-          <div>
-            <label for="product-sort" class="sr-only">Urutkan</label>
-            <select id="product-sort" class="field-control">
-              <option value="">Urutan rekomendasi</option>
-              <option value="az">Nama A ke Z</option>
-              <option value="za">Nama Z ke A</option>
-              <option value="res">Resolusi tertinggi</option>
-            </select>
-          </div>
-        </form>
+          <article class="sol-row">
+            <a href="detail-produk.html?id=bullet-outdoor-5mp" class="sol-row-media" tabindex="-1" aria-hidden="true">
+              <picture><source srcset="assets/images/products/sol-outdoor-bullet.webp" type="image/webp"><img src="assets/images/products/sol-outdoor-bullet.jpg" alt="" width="960" height="720" loading="lazy" decoding="async"></picture>
+            </a>
+            <div class="sol-row-body">
+              <h3 class="sol-row-title">Perimeter Outdoor IP67</h3>
+              <p class="sol-row-note">Kamera bullet tahan hujan &amp; debu untuk pagar, parkir, dan gerbang.</p>
+              <dl class="sol-row-specs">
+                <div><dt>Proteksi</dt><dd>IP67 Weatherproof</dd></div>
+                <div><dt>Malam</dt><dd>IR hingga 40 m</dd></div>
+                <div><dt>Cocok</dt><dd>Parkir, gudang</dd></div>
+              </dl>
+            </div>
+            <div class="sol-row-aside">
+              <a href="kontak.html" data-wa-link="product" data-wa-param="Sistem Perimeter Outdoor Tahan Cuaca" class="btn btn--primary btn--sm">Konsultasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="detail-produk.html?id=bullet-outdoor-5mp" class="btn btn--outline btn--sm">Spesifikasi</a>
+            </div>
+          </article>
 
-        <div class="active-filters" id="active-filters" aria-label="Filter aktif" hidden></div>
+          <article class="sol-row">
+            <a href="detail-produk.html?id=ip-cam-poe-4mp" class="sol-row-media" tabindex="-1" aria-hidden="true">
+              <picture><source srcset="assets/images/products/sol-ip-nvr.webp" type="image/webp"><img src="assets/images/products/sol-ip-nvr.jpg" alt="" width="960" height="636" loading="lazy" decoding="async"></picture>
+            </a>
+            <div class="sol-row-body">
+              <h3 class="sol-row-title">IP Camera PoE &amp; NVR Terpusat</h3>
+              <p class="sol-row-note">Satu kabel LAN, True WDR anti-silau, dan arsip harddisk panjang.</p>
+              <dl class="sol-row-specs">
+                <div><dt>Sistem</dt><dd>IP PoE + NVR 4K</dd></div>
+                <div><dt>Rekam</dt><dd>HDD 24/7</dd></div>
+                <div><dt>Cocok</dt><dd>Kantor, gedung</dd></div>
+              </dl>
+            </div>
+            <div class="sol-row-aside">
+              <a href="kontak.html" data-wa-link="product" data-wa-param="Sistem Jaringan IP Camera PoE & NVR Terpusat" class="btn btn--primary btn--sm">Konsultasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="detail-produk.html?id=ip-cam-poe-4mp" class="btn btn--outline btn--sm">Spesifikasi</a>
+            </div>
+          </article>
 
-        <div class="compare-bar notice" id="compare-bar" hidden>
-          <p id="compare-status" role="status"></p>
-          <div class="actions">
-            <button type="button" id="compare-toggle" class="btn btn--primary btn--sm" disabled>Bandingkan spesifikasi</button>
-            <button type="button" id="compare-clear" class="btn btn--outline btn--sm">Hapus pilihan</button>
-          </div>
-        </div>
-        <div class="table-wrap" id="compare-table" tabindex="0" role="region" aria-label="Tabel perbandingan" hidden></div>
-
-        <div class="solution-list" id="catalog-grid">
-          <noscript><p>Aktifkan JavaScript untuk melihat rekomendasi perangkat.</p></noscript>
-        </div>
-
-        <div class="empty-state" id="catalog-empty" hidden>
-          <h3 class="title--sub">Solusi spesifik belum ditemukan di daftar ini</h3>
-          <p>Kebutuhan lokasi Anda mungkin memerlukan kombinasi perangkat khusus. Diskusikan langsung bersama tim teknis kami.</p>
-          <div class="actions" style="justify-content: center">
-            <a href="kontak.html" data-wa-link="general" class="btn btn--primary">Konsultasi via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-            <button type="button" id="reset-filters" class="btn btn--outline">Hapus filter</button>
-          </div>
-        </div>
-
-        <div class="load-more">
-          <button type="button" id="load-more" class="btn btn--outline" hidden>Tampilkan perangkat lainnya</button>
+          <article class="sol-row">
+            <a href="detail-produk.html?id=ptz-speed-dome-4mp" class="sol-row-media" tabindex="-1" aria-hidden="true">
+              <picture><source srcset="assets/images/products/sol-ptz-wireless.webp" type="image/webp"><img src="assets/images/products/sol-ptz-wireless.jpg" alt="" width="960" height="640" loading="lazy" decoding="async"></picture>
+            </a>
+            <div class="sol-row-body">
+              <h3 class="sol-row-title">PTZ Zoom &amp; Wireless</h3>
+              <p class="sol-row-note">PTZ 25x optical zoom untuk area luas atau Wireless praktis tanpa kabel.</p>
+              <dl class="sol-row-specs">
+                <div><dt>Gerak</dt><dd>360° &amp; Optical Zoom</dd></div>
+                <div><dt>Kontrol</dt><dd>HP &amp; NVR</dd></div>
+                <div><dt>Cocok</dt><dd>Pabrik, hunian</dd></div>
+              </dl>
+            </div>
+            <div class="sol-row-aside">
+              <a href="kontak.html" data-wa-link="product" data-wa-param="Sistem PTZ Zoom Jarak Jauh & Wireless" class="btn btn--primary btn--sm">Konsultasi <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="detail-produk.html?id=ptz-speed-dome-4mp" class="btn btn--outline btn--sm">Spesifikasi</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. Alur Pendampingan Layanan (putih) -->
-    <section class="section" id="alur-layanan" aria-labelledby="h-alur">
+    <!-- 5. Alur Pendampingan Layanan (latar tint #F5F7F9) -->
+    <section class="section section--tint" id="alur-layanan" aria-labelledby="h-alur">
       <div class="container split split--flip">
-        <img src="assets/images/services/survey.jpg" alt="Tim teknis memeriksa denah bangunan untuk penentuan titik kamera CCTV" width="1200" height="750" loading="lazy">
+        <picture>
+          <source srcset="assets/images/services/alur-pendampingan.webp" type="image/webp">
+          <img src="assets/images/services/alur-pendampingan.jpg" alt="Tim teknis membahas denah bangunan untuk penentuan titik kamera CCTV" width="1280" height="720" loading="lazy" decoding="async">
+        </picture>
         <div class="stack">
-          <h2 class="title" id="h-alur">Pendampingan Penuh dari Survei hingga Pemeliharaan</h2>
-          <p class="lead">Anda tidak perlu menebak sendiri spesifikasi kabel, lensa, atau kapasitas penyimpanan.</p>
+          <h2 class="title" id="h-alur">Alur Pendampingan Layanan</h2>
           <ol class="rows">
-            <li><strong>01. Konsultasi &amp; survei lokasi</strong>Pemetaan akses masuk, pencahayaan, dan area blind spot.</li>
-            <li><strong>02. Rekomendasi &amp; penawaran</strong>Daftar perangkat, kapasitas harddisk, serta estimasi pemasangan transparan.</li>
-            <li><strong>03. Instalasi &amp; konfigurasi</strong>Pemasangan rapi, pengaturan DVR/NVR, dan integrasi pantauan di smartphone.</li>
-            <li><strong>04. Serah terima &amp; maintenance</strong>Uji fungsi seluruh titik kamera, panduan pemakaian, dan dukungan perawatan.</li>
+            <li><strong>Konsultasi &amp; survei lokasi</strong>Pemetaan akses masuk, pencahayaan, dan area rawan blind spot.</li>
+            <li><strong>Rekomendasi &amp; penawaran</strong>Komposisi perangkat, kapasitas harddisk, dan estimasi pemasangan transparan.</li>
+            <li><strong>Instalasi &amp; konfigurasi</strong>Pemasangan rapi, pengaturan DVR/NVR, dan integrasi pantauan di HP.</li>
+            <li><strong>Serah terima &amp; maintenance</strong>Uji fungsi seluruh titik kamera serta dukungan perawatan berkala.</li>
           </ol>
-          <a href="layanan.html" class="link">Pelajari seluruh layanan instalasi &amp; maintenance</a>
+          <a href="layanan.html" class="link">Pelajari detail layanan instalasi</a>
         </div>
       </div>
     </section>
 
-    <!-- 5. CTA Penutup (seragam dengan seluruh situs) -->
+    <!-- 6. Cinematic Full-Bleed Surveillance CTA -->
     <section class="band" aria-labelledby="h-produk-cta">
+      <video class="band-video" data-src="assets/videos/cctv-cta-produk.mp4" poster="assets/images/hero/poster-cta-produk.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="container">
-        <div>
-          <h2 id="h-produk-cta">Belum yakin menentukan tipe kamera dan jumlah titiknya?</h2>
-          <p>Ceritakan jenis lokasi dan area yang ingin dipantau. Tim kami membantu menyusun rekomendasi perangkat sekaligus estimasi pemasangannya.</p>
+        <div class="band-copy">
+          <span class="band-status"><span class="band-rec-dot" aria-hidden="true"></span>KONSULTASI AKTIF &middot; SURVEI &amp; INSTALASI</span>
+          <h2 id="h-produk-cta">Siap Merencanakan Sistem Keamanan Anda?</h2>
+          <p>Sampaikan kondisi lokasi dan jadwal survei yang Anda inginkan bersama tim kami.</p>
         </div>
         <div class="actions">
           <a href="kontak.html" data-wa-link="quote" class="btn btn--primary">Konsultasi via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-          <a href="kontak.html" class="btn btn--light">Isi form konsultasi</a>
+          <a href="kontak.html" class="btn btn--light">Isi Form Konsultasi</a>
         </div>
       </div>
     </section>
@@ -204,8 +272,8 @@
 
   <footer class="site-footer"></footer>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/products.js"></script>
+  <script src="assets/js/config.js?v=20261222f"></script>
+  <script src="assets/js/main.js?v=20261222f"></script>
+  <script src="assets/js/products.js?v=20261222g"></script>
 </body>
 </html>

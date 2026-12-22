@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak &amp; Jadwalkan Konsultasi | Solusi CCTV V2</title>
+  <meta name="description" content="Hubungi tim Solusi CCTV untuk konsultasi sistem keamanan, survei lokasi, dan estimasi jasa instalasi.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/v2.css">
+</head>
+<body data-page="kontak">
+  <header class="v2-header"></header>
+
+  <main>
+    <section class="v2-subhero">
+      <div class="container">
+        <span class="mono-kicker"><span class="mono-dot" aria-hidden="true"></span> DIRECT CONSULTATION</span>
+        <h1>Jadwalkan Konsultasi &amp; Survei Lokasi</h1>
+        <p>Isi ringkasan kebutuhan Anda. Formulir akan langsung menyusun pesan terstruktur ke WhatsApp tim Solusi CCTV.</p>
+      </div>
+    </section>
+
+    <section class="v2-section">
+      <div class="container v2-contact-grid">
+        <div>
+          <span class="mono-kicker">KONTAK LANGSUNG</span>
+          <h2 class="sec-title" style="font-size: 1.625rem;">Hubungi Tim Solusi CCTV</h2>
+          <p class="sec-lead">Tersedia untuk konsultasi rumah, ruko, kantor, gudang, gedung komersial, hingga kawasan industri.</p>
+          <ul class="v2-rows">
+            <li><strong>WhatsApp</strong><a href="#" data-wa-link="general" style="color: var(--accent-hover); font-weight: 600;">Klik untuk chat langsung via WhatsApp →</a></li>
+            <li><strong>Jam Operasional</strong>Senin – Sabtu, 08.30 – 17.30 WIB</li>
+            <li><strong>Kebijakan Privasi</strong><a href="../kebijakan-privasi.html" style="color: var(--accent-hover);">Baca kebijakan privasi data konsultasi</a></li>
+          </ul>
+        </div>
+
+        <div style="background: var(--surface-alt); border: 1px solid var(--border-light); border-radius: var(--radius); padding: 2rem;">
+          <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem;">Formulir Konsultasi</h3>
+          <p id="v2-form-status" style="margin-bottom: 1rem; padding: 0.75rem 1rem; background: var(--surface); border-left: 3px solid var(--accent); font-size: 0.875rem;" hidden></p>
+          <form id="v2-contact-form" novalidate>
+            <div class="v2-form-grid">
+              <div class="v2-field">
+                <label for="v2-nama">Nama Lengkap *</label>
+                <input type="text" id="v2-nama" name="nama" class="v2-input" placeholder="Nama Anda" required>
+              </div>
+              <div class="v2-field">
+                <label for="v2-wa">Nomor WhatsApp *</label>
+                <input type="tel" id="v2-wa" name="whatsapp" class="v2-input" placeholder="08..." required>
+              </div>
+              <div class="v2-field">
+                <label for="v2-jenis">Jenis Lokasi *</label>
+                <select id="v2-jenis" name="jenis" class="v2-input">
+                  <option value="Perkantoran">Perkantoran</option>
+                  <option value="Rumah & Ruko">Rumah &amp; Ruko</option>
+                  <option value="Retail & Toko">Retail &amp; Toko</option>
+                  <option value="Gudang & Logistik">Gudang &amp; Logistik</option>
+                  <option value="Gedung Komersial">Gedung Komersial</option>
+                  <option value="Industri & Pabrik">Industri &amp; Pabrik</option>
+                </select>
+              </div>
+              <div class="v2-field">
+                <label for="v2-titik">Perkiraan Titik Kamera</label>
+                <select id="v2-titik" name="titik" class="v2-input">
+                  <option value="2–4 titik">2–4 titik</option>
+                  <option value="5–8 titik">5–8 titik</option>
+                  <option value="9–16 titik">9–16 titik</option>
+                  <option value="16+ titik">16+ titik</option>
+                </select>
+              </div>
+              <div class="v2-field v2-field--full">
+                <label for="v2-lokasi">Kota / Area Pemasangan *</label>
+                <input type="text" id="v2-lokasi" name="lokasi" class="v2-input" placeholder="Contoh: Jakarta Selatan" required>
+              </div>
+              <div class="v2-field v2-field--full">
+                <label for="v2-catatan">Catatan Tambahan</label>
+                <textarea id="v2-catatan" name="catatan" rows="3" class="v2-input" placeholder="Ceritakan kondisi lokasi atau jadwal survei yang diinginkan..."></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--dark btn--block">Kirim Permintaan via WhatsApp <span class="arr" aria-hidden="true">&rarr;</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v2-footer"></footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="js/v2.js"></script>
+</body>
+</html>
+

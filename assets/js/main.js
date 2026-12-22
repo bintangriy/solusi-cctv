@@ -360,6 +360,45 @@
     render();
   }
 
+  function initSeoEnvironment() {
+    const host = window.location.hostname;
+    const isProd = host === "solusi-cctv.com" || host === "www.solusi-cctv.com";
+
+    // Staging / preview environment harus noindex; produksi tetap indexable.
+    if (!isProd && !document.querySelector('meta[name="robots"]')) {
+      const meta = document.createElement("meta");
+      meta.name = "robots";
+      meta.content = "noindex, nofollow";
+      document.head.appendChild(meta);
+    }
+
+    // Muat GA4 gtag.js secara otomatis jika ga4MeasurementId sudah diisi di config.js.
+    const gaId = typeof COMPANY_CONFIG !== "undefined" ? String(COMPANY_CONFIG.ga4MeasurementId || "").trim() : "";
+    if (gaId && !window.gtag) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", gaId);
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      document.head.appendChild(s);
+    }
+  }
+
+  function initLeadTracking() {
+    if (typeof trackGenerateLead !== "function") return;
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[data-wa-link], a.wa-float, a[href*="wa.me/"]');
+      if (!link) return;
+      const type = link.getAttribute("data-wa-link") || (link.classList.contains("wa-float") ? "floating_wa" : "whatsapp");
+      const param = link.getAttribute("data-wa-param") || "";
+      trackGenerateLead("whatsapp_click", param ? `${type}:${param}` : type);
+    });
+  }
+
   function initArticleDetailPage() {
     const container = document.getElementById("article-detail-container");
     if (!container) return;
@@ -369,6 +408,22 @@
     const article = ARTICLES_DATA.find((a) => a.slug === slug) || ARTICLES_DATA[0];
 
     document.title = `${article.title} | Solusi CCTV`;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const articleUrl = `https://solusi-cctv.com/detail-artikel.html?slug=${encodeURIComponent(article.slug)}`;
+    if (canonical) canonical.href = articleUrl;
+
+    const ldScript = document.createElement("script");
+    ldScript.type = "application/ld+json";
+    ldScript.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: article.title,
+      description: article.summary,
+      image: `https://solusi-cctv.com/${article.image}`,
+      url: articleUrl,
+      publisher: { "@type": "Organization", name: "Solusi CCTV", url: "https://solusi-cctv.com/" }
+    });
+    document.head.appendChild(ldScript);
 
     const related = ARTICLES_DATA.filter((a) => a.slug !== article.slug).slice(0, 3);
 
@@ -475,12 +530,14 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initSeoEnvironment();
     renderLayout();
     renderCTAs();
     initNavigation();
     hydrateCompanyConfig();
     renderTestimonials();
     initFloatingWhatsApp();
+    initLeadTracking();
     initArticlesPage();
     initArticleDetailPage();
     initMotion();

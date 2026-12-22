@@ -7,6 +7,8 @@ const COMPANY_CONFIG = {
   name: "Solusi CCTV",
   tagline: "Solusi Keamanan Terintegrasi untuk Setiap Kebutuhan.",
   domain: "https://solusi-cctv.com",
+  // Isi Measurement ID GA4 produksi (misal "G-XXXXXXXXXX") sebelum go-live.
+  ga4MeasurementId: "",
   // Format nomor WhatsApp: kode negara Indonesia (62) tanpa tanda +, spasi, atau angka 0 di depan.
   whatsapp: "6281200000000",
   whatsappDisplay: "+62 812-0000-0000 (Placeholder)",
@@ -31,6 +33,25 @@ const COMPANY_CONFIG = {
 function buildWhatsAppUrl(message) {
   const cleanNumber = String(COMPANY_CONFIG.whatsapp).replace(/[^0-9]/g, "");
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/**
+ * Mengirim event GA4 generate_lead (via gtag dan dataLayer) untuk klik WhatsApp maupun submit form.
+ * @param {string} leadSource - Sumber interaksi (misal "whatsapp_click" atau "consultation_form").
+ * @param {string} [leadLabel] - Konteks tambahan interaksi.
+ */
+function trackGenerateLead(leadSource, leadLabel = "") {
+  const payload = {
+    event_category: "lead",
+    event_label: leadLabel || document.body.dataset.page || "website",
+    lead_source: leadSource,
+    page_location: window.location.href
+  };
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "generate_lead", ...payload });
+  if (typeof window.gtag === "function") {
+    window.gtag("event", "generate_lead", payload);
+  }
 }
 
 /**

@@ -96,6 +96,10 @@
 
       const waUrl = buildWhatsAppUrl(lines.join("\n"));
 
+      if (typeof trackGenerateLead === "function") {
+        trackGenerateLead("consultation_form", `${kebutuhan} | ${jenisLokasi}`);
+      }
+
       if (statusBox) {
         statusBox.hidden = false;
         statusBox.innerHTML = `Validasi berhasil. Anda akan diarahkan ke WhatsApp tim Solusi CCTV. Jika jendela tidak terbuka otomatis, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: 600;">klik di sini untuk membuka WhatsApp</a>.`;

@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261223a">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261223a">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261223g">
   <link rel="stylesheet" href="assets/css/responsive.css?v=20261223a">
-  <link rel="stylesheet" href="assets/css/consult.css?v=20261223e">
+  <link rel="stylesheet" href="assets/css/consult.css?v=20261223g">
 </head>
 <body data-page="tentang">
   <header class="site-header"></header>
@@ -41,31 +41,30 @@
       </div>
     </header>
 
-    <section class="section">
+    <section class="c-section">
       <div class="container split">
         <div class="stack">
-          <h2 class="title">Perencanaan &amp; Instalasi Sistem Keamanan</h2>
-          <p>Solusi CCTV membantu pelanggan rumah, kantor, toko, gudang, hingga kawasan industri menentukan arsitektur kamera, perekam, dan instalasi CCTV sesuai kondisi lapangan serta anggaran.</p>
+          <h2 class="c-title">Perencanaan &amp; Instalasi Sistem Keamanan</h2>
+          <p class="c-lead">Solusi CCTV membantu pelanggan rumah, kantor, toko, gudang, hingga kawasan industri menentukan arsitektur kamera, perekam, dan instalasi CCTV sesuai kondisi lapangan serta anggaran.</p>
           <div class="actions">
-            <a href="produk.html" class="btn btn--navy">Rencanakan Sistem <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="produk.html" class="btn btn--wa">Rencanakan Sistem</a>
             <a href="layanan.html" class="btn btn--outline">Lihat Layanan</a>
           </div>
         </div>
         <picture>
           <source srcset="assets/images/hero/about-team.webp" type="image/webp">
-          <img src="assets/images/hero/about-team.jpg" alt="Tim operator dan teknisi memantau layar pengawasan CCTV di ruang kontrol" width="1280" height="720" fetchpriority="high" decoding="async">
+          <img src="assets/images/hero/about-team.jpg" alt="Tim operator dan teknisi memantau layar pengawasan CCTV di ruang kontrol" width="1280" height="720" fetchpriority="high" decoding="async" style="border-radius: var(--radius-lg)">
         </picture>
       </div>
     </section>
 
-    <section class="section section--tint">
+    <section class="c-section c-section--tint">
       <div class="container">
         <div class="split" style="align-items: start">
           <div>
-            <h2 class="title">Visi</h2>
-            <p class="lead">Menjadi mitra sistem keamanan yang andal untuk berbagai skala lokasi.</p>
-            <h2 class="title" style="margin-top: 2rem">Misi</h2>
-            <ul class="bullet-list" style="margin-top: 0.75rem">
+            <h2 class="c-title" style="font-size: var(--fs-h2)">Visi &amp; Misi</h2>
+            <p class="c-lead" style="margin-bottom: 1.5rem">Menjadi mitra sistem keamanan yang andal untuk berbagai skala lokasi.</p>
+            <ul class="bullet-list">
               <li>Perangkat CCTV tepat guna sesuai risiko area.</li>
               <li>Rekomendasi teknis berbasis survei kondisi lokasi.</li>
               <li>Instalasi jalur kabel rapi dan terlindungi standar.</li>
@@ -73,8 +72,8 @@
             </ul>
           </div>
           <div>
-            <h2 class="title">Nilai Kerja</h2>
-            <ul class="rows" style="margin-top: 1rem">
+            <h2 class="c-title" style="font-size: var(--fs-h2)">Nilai Kerja</h2>
+            <ul class="rows" style="margin-top: 1.25rem">
               <li><strong>Profesionalisme</strong>Pengerjaan terstruktur sesuai standar teknis pengawasan.</li>
               <li><strong>Kepercayaan</strong>Transparan pada rekomendasi perangkat &amp; estimasi biaya.</li>
               <li><strong>Kualitas</strong>Andal, jernih, dan rapi di setiap titik pemasangan.</li>
@@ -108,24 +107,12 @@
       </div>
     </section>
 
-    <section class="band">
-      <video class="band-video" data-src="assets/videos/cctv-cta-tentang.mp4" poster="assets/images/hero/poster-cta-tentang.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-      <div class="container">
-        <div class="band-copy">
-          <h2>Siap Konsultasi Kebutuhan Keamanan Anda?</h2>
-          <p>Diskusikan pemasangan atau pembaruan sistem CCTV bersama tim teknis kami.</p>
-        </div>
-        <div class="actions">
-          <a href="kontak.html" data-wa-link="general" class="btn btn--primary">Konsultasi via WhatsApp <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-          <a href="kontak.html" class="btn btn--light">Isi Form Konsultasi</a>
-        </div>
-      </div>
-    </section>
+    <section data-cta="tentang" aria-label="Konsultasi sistem keamanan"></section>
   </main>
 
   <footer class="site-footer"></footer>
 
   <script src="assets/js/config.js?v=20261223f"></script>
-  <script src="assets/js/main.js?v=20261223f"></script>
+  <script src="assets/js/main.js?v=20261223g"></script>
 </body>
 </html>

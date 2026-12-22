@@ -953,7 +953,7 @@
   flex-direction: column;
   background: var(--white);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg, 14px);
   overflow: hidden;
   transition: border-color 240ms var(--ease-expo), transform 280ms var(--ease-expo), box-shadow 280ms var(--ease-expo);
 }
@@ -988,7 +988,7 @@
 .article-body { max-width: 72ch; }
 #article-detail-container .article-body { max-width: 78ch; margin-inline: auto; }
 .article-cta-plain { padding-top: 1.25rem; margin-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.9375rem; }
-.article-body img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-block: 1.25rem; border-radius: var(--radius); border: 1px solid var(--border); }
+.article-body img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-block: 1.25rem; border-radius: var(--radius-lg, 14px); border: 1px solid var(--border); }
 .filter-row { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-block: 1.5rem; }
 
 /* Infrastruktur Visual Showcase (Tentang Kami) & Kartu Visual Kontak */
@@ -1001,7 +1001,7 @@
 .infra-card {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg, 14px);
   border: 1px solid var(--border);
   background: #0B1623;
   color: var(--white);
@@ -1026,7 +1026,7 @@
 .contact-visual-card {
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg, 14px);
   background: var(--bg);
   margin-bottom: 1.5rem;
 }

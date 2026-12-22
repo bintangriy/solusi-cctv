@@ -304,7 +304,7 @@
 .wiz-checklist { margin-top: 0.625rem; display: grid; gap: 0.5rem; }
 .wiz-checklist li { display: flex; gap: 0.625rem; line-height: 1.5; }
 .wiz-checklist svg { flex-shrink: 0; margin-top: 0.2rem; color: var(--green); }
-.wiz-disclaimer { margin-top: 1.5rem; padding: 1rem 1.125rem; border-left: 4px solid var(--amber); border-radius: 0 var(--radius) var(--radius) 0; background: #FFF8EC; font-size: 0.9rem; line-height: 1.6; color: #4A3A17; }
+.wiz-disclaimer { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
 .wiz-result .actions { margin-top: 1.5rem; }
 
 /* ---------- Panduan teknis ---------- */

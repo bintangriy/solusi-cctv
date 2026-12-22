@@ -191,6 +191,25 @@
       cta: "Jadwalkan via WhatsApp",
       alt: ["Rencanakan Kebutuhan", "produk.html#perencana-sistem"],
       image: "assets/images/hero/cta-layanan"
+    },
+    tentang: {
+      eyebrow: "Konsultasi aktif",
+      title: "Siap merencanakan sistem keamanan bangunan Anda?",
+      text: "Diskusikan pemasangan baru atau pembaruan sistem CCTV bersama tim teknis kami.",
+      wa: () => WA_TEMPLATES.general,
+      cta: "Konsultasi via WhatsApp",
+      alt: ["Isi Form Konsultasi", "kontak.html"],
+      video: "assets/videos/cctv-cta-tentang.mp4",
+      poster: "assets/images/hero/poster-cta-tentang"
+    },
+    artikel: {
+      eyebrow: "Konsultasi teknis",
+      title: "Masih ragu menentukan spesifikasi CCTV?",
+      text: "Tim kami siap membantu memetakan titik kamera dan kapasitas penyimpanan yang paling efisien untuk properti Anda.",
+      wa: () => WA_TEMPLATES.general,
+      cta: "Tanya Tim Teknis",
+      alt: ["Buka Perencana Sistem", "produk.html#perencana-sistem"],
+      image: "assets/images/hero/cta-artikel"
     }
   };
 

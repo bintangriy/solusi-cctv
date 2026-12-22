@@ -75,6 +75,7 @@
 
       if (!valid) {
         if (statusBox) {
+          statusBox.className = "c-form-error";
           statusBox.hidden = false;
           statusBox.textContent = "Mohon lengkapi kolom wajib yang ditandai sebelum mengirim.";
         }
@@ -101,8 +102,9 @@
       }
 
       if (statusBox) {
+        statusBox.className = "c-success";
         statusBox.hidden = false;
-        statusBox.innerHTML = `Validasi berhasil. Anda akan diarahkan ke WhatsApp tim Solusi CCTV. Jika jendela tidak terbuka otomatis, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; font-weight: 600;">klik di sini untuk membuka WhatsApp</a>.`;
+        statusBox.innerHTML = `<p>Validasi berhasil. Anda akan diarahkan ke WhatsApp tim Solusi CCTV. Jika jendela tidak terbuka otomatis, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="link">klik di sini untuk membuka WhatsApp</a>.</p>`;
       }
 
       window.open(waUrl, "_blank", "noopener,noreferrer");

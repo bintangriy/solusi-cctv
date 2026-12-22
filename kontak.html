@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261223b">
-  <link rel="stylesheet" href="assets/css/components.css?v=20261223b">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261223g">
   <link rel="stylesheet" href="assets/css/responsive.css?v=20261223b">
-  <link rel="stylesheet" href="assets/css/consult.css?v=20261223e">
+  <link rel="stylesheet" href="assets/css/consult.css?v=20261223g">
 </head>
 <body data-page="kontak">
   <header class="site-header"></header>
@@ -66,29 +66,25 @@
           </ul>
         </section>
 
-        <section>
+        <section class="c-form-card">
           <h2 class="title--sub">Form Konsultasi</h2>
-          <div id="form-status" class="notice" role="status" style="margin-bottom: 1rem" hidden></div>
+          <p class="c-note">Isi data singkat di bawah ini, lalu kirim langsung ke WhatsApp tim teknis kami.</p>
+          <div id="form-status" class="c-form-error" role="status" hidden></div>
 
           <form id="consultation-form" novalidate>
             <div class="form-grid">
               <div class="form-group">
-                <label for="nama" class="form-label">Nama Lengkap *</label>
+                <label for="nama" class="form-label">Nama Lengkap <span class="req">*</span></label>
                 <input type="text" id="nama" name="nama" class="field-control" autocomplete="name" aria-describedby="nama-error" required>
                 <span id="nama-error" class="form-error"></span>
               </div>
               <div class="form-group">
-                <label for="whatsapp" class="form-label">Nomor WhatsApp *</label>
+                <label for="whatsapp" class="form-label">Nomor WhatsApp <span class="req">*</span></label>
                 <input type="tel" id="whatsapp" name="whatsapp" class="field-control" autocomplete="tel" placeholder="08..." aria-describedby="whatsapp-error" required>
                 <span id="whatsapp-error" class="form-error"></span>
               </div>
               <div class="form-group">
-                <label for="email" class="form-label">Email (opsional)</label>
-                <input type="email" id="email" name="email" class="field-control" autocomplete="email" aria-describedby="email-error">
-                <span id="email-error" class="form-error"></span>
-              </div>
-              <div class="form-group">
-                <label for="kebutuhan" class="form-label">Jenis Kebutuhan *</label>
+                <label for="kebutuhan" class="form-label">Jenis Kebutuhan <span class="req">*</span></label>
                 <select id="kebutuhan" name="kebutuhan" class="field-control" aria-describedby="kebutuhan-error" required>
                   <option value="">Pilih jenis kebutuhan</option>
                   <option value="Pembelian Unit CCTV">Pembelian Unit CCTV</option>
@@ -100,17 +96,7 @@
                 <span id="kebutuhan-error" class="form-error"></span>
               </div>
               <div class="form-group">
-                <label for="lokasi" class="form-label">Lokasi Pemasangan *</label>
-                <input type="text" id="lokasi" name="lokasi" class="field-control" placeholder="Kota atau area" aria-describedby="lokasi-error" required>
-                <span id="lokasi-error" class="form-error"></span>
-              </div>
-              <div class="form-group">
-                <label for="jumlah-kamera" class="form-label">Estimasi Jumlah Kamera *</label>
-                <input type="number" id="jumlah-kamera" name="jumlah-kamera" class="field-control" min="1" inputmode="numeric" aria-describedby="jumlah-kamera-error" required>
-                <span id="jumlah-kamera-error" class="form-error"></span>
-              </div>
-              <div class="form-group form-group--full">
-                <label for="jenis-lokasi" class="form-label">Jenis Lokasi *</label>
+                <label for="jenis-lokasi" class="form-label">Jenis Lokasi <span class="req">*</span></label>
                 <select id="jenis-lokasi" name="jenis-lokasi" class="field-control" aria-describedby="jenis-lokasi-error" required>
                   <option value="">Pilih jenis lokasi</option>
                   <option value="Rumah">Rumah</option>
@@ -123,15 +109,39 @@
                 </select>
                 <span id="jenis-lokasi-error" class="form-error"></span>
               </div>
-              <div class="form-group form-group--full">
-                <label for="pesan" class="form-label">Pesan Tambahan</label>
-                <textarea id="pesan" name="pesan" rows="4" class="field-control" placeholder="Kondisi area, jadwal survey, atau kebutuhan khusus"></textarea>
+              <div class="form-group">
+                <label for="lokasi" class="form-label">Lokasi Pemasangan <span class="req">*</span></label>
+                <input type="text" id="lokasi" name="lokasi" class="field-control" placeholder="Kota atau area" aria-describedby="lokasi-error" required>
+                <span id="lokasi-error" class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="jumlah-kamera" class="form-label">Estimasi Jumlah Kamera <span class="req">*</span></label>
+                <input type="number" id="jumlah-kamera" name="jumlah-kamera" class="field-control" min="1" inputmode="numeric" aria-describedby="jumlah-kamera-error" required>
+                <span id="jumlah-kamera-error" class="form-error"></span>
               </div>
             </div>
-            <p class="muted" style="font-size: 0.875rem; margin-bottom: 1rem;">
-              Dengan mengirim permintaan ini, Anda menyetujui penggunaan data untuk keperluan konsultasi sesuai <a href="kebijakan-privasi.html" class="link">Kebijakan Privasi</a> kami.
-            </p>
-            <button type="submit" class="btn btn--primary btn--block">Kirim lewat WhatsApp</button>
+
+            <details class="c-more">
+              <summary>Tambahkan email atau catatan khusus (opsional)</summary>
+              <div class="form-grid">
+                <div class="form-group form-group--full">
+                  <label for="email" class="form-label">Email <span class="opt">(opsional)</span></label>
+                  <input type="email" id="email" name="email" class="field-control" autocomplete="email" aria-describedby="email-error">
+                  <span id="email-error" class="form-error"></span>
+                </div>
+                <div class="form-group form-group--full">
+                  <label for="pesan" class="form-label">Pesan Tambahan <span class="opt">(opsional)</span></label>
+                  <textarea id="pesan" name="pesan" rows="3" class="field-control" placeholder="Kondisi area, jadwal survey, atau kebutuhan khusus"></textarea>
+                </div>
+              </div>
+            </details>
+
+            <div class="c-form-foot">
+              <p class="c-note">
+                Dengan mengirim permintaan ini, Anda menyetujui penggunaan data untuk keperluan konsultasi sesuai <a href="kebijakan-privasi.html" class="link">Kebijakan Privasi</a> kami.
+              </p>
+              <button type="submit" class="btn btn--wa btn--lg">Kirim lewat WhatsApp</button>
+            </div>
           </form>
         </section>
       </div>
@@ -141,7 +151,7 @@
   <footer class="site-footer"></footer>
 
   <script src="assets/js/config.js?v=20261223f"></script>
-  <script src="assets/js/main.js?v=20261223f"></script>
-  <script src="assets/js/contact.js?v=20261223f"></script>
+  <script src="assets/js/main.js?v=20261223g"></script>
+  <script src="assets/js/contact.js?v=20261223g"></script>
 </body>
 </html>

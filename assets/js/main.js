@@ -378,7 +378,7 @@
         <h1>${article.title}</h1>
         ${picHTML(article.image, article.title, 1200, 750, 'fetchpriority="high" decoding="async"')}
         ${article.content.map((p) => `<p>${p}</p>`).join("")}
-        <div class="notice">
+        <div class="article-cta-plain">
           <strong>Butuh rekomendasi sistem CCTV?</strong> Konsultasikan kebutuhan lokasi Anda bersama tim Solusi CCTV.
           <div class="actions" style="margin-top: 0.75rem">
             <a href="${buildWhatsAppUrl(WA_TEMPLATES.general)}" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Konsultasi via WhatsApp</a>

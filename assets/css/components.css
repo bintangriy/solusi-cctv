@@ -986,6 +986,8 @@
 .article-meta { font-size: 0.8125rem; color: var(--muted); }
 .article-excerpt { font-size: 0.875rem; color: var(--muted); margin-top: auto; padding-top: 0.35rem; }
 .article-body { max-width: 72ch; }
+#article-detail-container .article-body { max-width: 78ch; margin-inline: auto; }
+.article-cta-plain { padding-top: 1.25rem; margin-top: 0.5rem; border-top: 1px solid var(--border); font-size: 0.9375rem; }
 .article-body img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-block: 1.25rem; border-radius: var(--radius); border: 1px solid var(--border); }
 .filter-row { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-block: 1.5rem; }
 

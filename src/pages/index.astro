@@ -206,7 +206,6 @@ const equipment = [0, 1, 4, 7].map((i) => PRODUCTS_DATA[i]);
             <a href="/layanan" class="btn btn--outline">Lihat layanan</a>
           </div>
         </div>
-        <button type="button" class="film-toggle" hidden>Jeda video</button>
         <div class="scene-nav" role="group" aria-label="Foto layanan">
           <button aria-label="Foto sebelumnya">←</button><button aria-label="Foto berikutnya">→</button>
           <span aria-live="polite">
@@ -413,11 +412,8 @@ const equipment = [0, 1, 4, 7].map((i) => PRODUCTS_DATA[i]);
     });
 
     const film = document.querySelector<HTMLVideoElement>('.cover-film')!;
-    const toggle = document.querySelector<HTMLButtonElement>('.film-toggle')!;
     const nav = document.querySelector<HTMLElement>('.scene-nav')!;
-    const desktop = matchMedia(
-      '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
-    );
+    const desktop = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
     const network = (
       navigator as Navigator & {
         connection?: EventTarget & { saveData?: boolean; effectiveType?: string };
@@ -425,13 +421,13 @@ const equipment = [0, 1, 4, 7].map((i) => PRODUCTS_DATA[i]);
     ).connection;
 
     function showFilm(visible: boolean) {
-      film.hidden = toggle.hidden = !visible;
+      film.hidden = !visible;
       nav.hidden = visible;
       photos[current].hidden = visible;
     }
 
     function updateFilm() {
-      const slow = network?.saveData || ['slow-2g', '2g', '3g'].includes(network?.effectiveType || '');
+      const slow = network?.saveData || ['slow-2g', '2g'].includes(network?.effectiveType || '');
       if (!desktop.matches || slow) {
         showFilm(false);
         if (film.hasAttribute('src')) {
@@ -440,8 +436,11 @@ const equipment = [0, 1, 4, 7].map((i) => PRODUCTS_DATA[i]);
           film.load();
         }
       } else if (!film.hasAttribute('src')) {
+        film.hidden = false;
         film.muted = true;
+        film.preload = 'auto';
         film.src = '/assets/videos/cctv-hero.mp4';
+        film.load();
         film.play().catch(() => showFilm(false));
       }
     }
@@ -449,16 +448,8 @@ const equipment = [0, 1, 4, 7].map((i) => PRODUCTS_DATA[i]);
     film.addEventListener('playing', () => {
       if (!film.hasAttribute('src')) return;
       showFilm(true);
-      toggle.textContent = 'Jeda video';
-    });
-    film.addEventListener('pause', () => {
-      toggle.textContent = 'Putar video';
     });
     film.addEventListener('error', () => showFilm(false));
-    toggle.addEventListener('click', () => {
-      if (film.paused) film.play().catch(() => showFilm(false));
-      else film.pause();
-    });
     desktop.addEventListener('change', updateFilm);
     network?.addEventListener('change', updateFilm);
     updateFilm();

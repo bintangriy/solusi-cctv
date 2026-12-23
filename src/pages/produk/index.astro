@@ -1,0 +1,348 @@
+---
+import Photo from '../../components/Photo.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../../data/config';
+import { PRODUCTS_DATA } from '../../data/products';
+
+const generalWaUrl = buildWhatsAppUrl(WA_TEMPLATES.general);
+
+const locationOptions = [
+  { value: 'rumah', label: 'Rumah & Ruko', img: 'rumah' },
+  { value: 'perkantoran', label: 'Perkantoran', img: 'perkantoran' },
+  { value: 'retail', label: 'Retail & Toko', img: 'retail' },
+  { value: 'gudang', label: 'Gudang & Logistik', img: 'gudang' },
+  { value: 'gedung', label: 'Gedung Komersial', img: 'gedung' },
+  { value: 'industri', label: 'Industri & Pabrik', img: 'industri' },
+];
+
+const pointOptions = [
+  { value: '2–4 titik kamera', label: '2–4 titik', hint: 'Rumah, ruko kecil, atau satu area utama' },
+  { value: '5–8 titik kamera', label: '5–8 titik', hint: 'Toko, kantor kecil, rumah dua lantai' },
+  { value: '9–16 titik kamera', label: '9–16 titik', hint: 'Kantor, gudang, atau beberapa area' },
+  { value: 'Lebih dari 16 titik kamera', label: 'Lebih dari 16 titik', hint: 'Gedung, pabrik, atau kawasan luas' },
+  { value: 'Belum pasti, perlu dibantu survei', label: 'Belum tahu', hint: 'Tidak masalah, kami bantu hitung saat survei' },
+];
+
+const needOptions = [
+  {
+    value: 'Pemasangan sistem baru',
+    label: 'Pasang sistem baru',
+    hint: 'Lokasi belum punya CCTV atau ingin sistem sepenuhnya baru.',
+  },
+  {
+    value: 'Upgrade sistem CCTV lama',
+    label: 'Upgrade sistem lama',
+    hint: 'Sudah ada CCTV, ingin gambar lebih jelas atau titik tambahan.',
+  },
+  {
+    value: 'Maintenance & perbaikan',
+    label: 'Maintenance atau perbaikan',
+    hint: 'Kamera mati, rekaman bermasalah, atau perlu pengecekan berkala.',
+  },
+];
+
+const techGuides = [
+  {
+    img: 'dinding',
+    title: 'Kamera indoor',
+    desc: 'Dome atau turret ringkas untuk plafon ruang kerja, lobi, kasir, dan interior rumah.',
+    fit: 'Cocok: rumah, toko, kantor',
+  },
+  {
+    img: 'perimeter',
+    title: 'Kamera outdoor',
+    desc: 'Bullet tahan hujan dan debu (IP67) dengan night vision untuk pagar, parkir, dan gerbang.',
+    fit: 'Cocok: perimeter, gudang',
+  },
+  {
+    img: 'jaringan',
+    title: 'IP camera PoE & NVR',
+    desc: 'Satu kabel LAN untuk daya dan data, dengan rekaman terpusat berkapasitas besar.',
+    fit: 'Cocok: kantor, gedung',
+  },
+  {
+    img: 'kamera-putar',
+    title: 'PTZ & wireless',
+    desc: 'PTZ untuk area luas dengan zoom optik; wireless untuk titik yang sulit ditarik kabel.',
+    fit: 'Cocok: pabrik, area luas',
+  },
+];
+
+const productCategories = [...new Set(PRODUCTS_DATA.map((product) => product.category))];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Perencanaan Sistem & Konsultasi CCTV',
+  url: `${COMPANY_CONFIG.domain}/produk`,
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Solusi & Perencanaan', item: `${COMPANY_CONFIG.domain}/produk` },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title="Rencanakan Kebutuhan CCTV dalam 4 Langkah | Solusi CCTV"
+  description="Rencanakan sistem CCTV sesuai jenis lokasi dan jumlah titik kamera. Pendampingan konsultasi, survei lokasi, instalasi, hingga maintenance oleh Solusi CCTV."
+  page="produk"
+  canonicalPath="/produk"
+  jsonLd={jsonLd}
+>
+  <main id="konten">
+    <PageHero
+      section="Rencanakan CCTV"
+      title="Rencanakan"
+      accent="sistem CCTV Anda"
+      lead="Jawab tiga pertanyaan untuk mendapatkan rekomendasi awal. Kirim hasilnya ke tim kami lewat WhatsApp."
+      action={{ href: '#katalog', label: 'Lihat katalog perangkat' }}
+      image="/assets/images/services/denah.webp"
+      headingId="h-produk-hero"
+    />
+
+    <section class="c-section c-section--tint" id="perencana-sistem" aria-labelledby="h-planner">
+      <div class="container">
+        <h2 class="sr-only" id="h-planner">Perencana kebutuhan CCTV</h2>
+        <div class="wiz" id="wizard">
+          <div class="wiz-card">
+            <ol class="wiz-steps" id="wiz-steps" aria-label="Langkah perencanaan"></ol>
+            <div class="wiz-bar" aria-hidden="true"><span id="wiz-bar"></span></div>
+
+            <form id="wiz-form" novalidate>
+              <fieldset class="wiz-panel" data-step="1">
+                <legend>Di mana CCTV akan dipasang?</legend>
+                <p class="wiz-hint">Pilih jenis lokasi yang paling mendekati.</p>
+                <div class="wiz-opts wiz-opts--loc">
+                  {
+                    locationOptions.map((loc) => (
+                      <label class="wiz-opt">
+                        <input type="radio" name="location" value={loc.value} />
+                        <span class="wiz-opt-box">
+                          <span class="thumb">
+                            <picture><Photo src={'/assets/images/locations/'+loc.img+'.webp'} sizes="220px" /></picture>
+                          </span>
+                          <span class="lbl">{loc.label}</span>
+                        </span>
+                        <span class="wiz-opt-check">
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <fieldset class="wiz-panel" data-step="2" hidden>
+                <legend>Berapa titik kamera yang Anda perkirakan?</legend>
+                <p class="wiz-hint">Perkiraan kasar saja sudah cukup. Jumlah pasti ditentukan saat survei.</p>
+                <div class="wiz-opts wiz-opts--pts">
+                  {
+                    pointOptions.map((pt) => (
+                      <label class="wiz-opt">
+                        <input type="radio" name="points" value={pt.value} />
+                        <span class="wiz-opt-box">
+                          <span>
+                            <b>{pt.label}</b>
+                            <small>{pt.hint}</small>
+                          </span>
+                        </span>
+                        <span class="wiz-opt-check">
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <fieldset class="wiz-panel" data-step="3" hidden>
+                <legend>Layanan apa yang Anda butuhkan?</legend>
+                <p class="wiz-hint">Pilih yang paling sesuai dengan kondisi Anda saat ini.</p>
+                <div class="wiz-opts wiz-opts--need">
+                  {
+                    needOptions.map((nd) => (
+                      <label class="wiz-opt">
+                        <input type="radio" name="need" value={nd.value} />
+                        <span class="wiz-opt-box">
+                          <span>
+                            <b>{nd.label}</b>
+                            <small>{nd.hint}</small>
+                          </span>
+                        </span>
+                        <span class="wiz-opt-check">
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+
+              <section class="wiz-panel wiz-result" data-step="4" id="wiz-result" aria-labelledby="h-wiz-result" hidden />
+
+              <div class="wiz-nav" id="wiz-nav">
+                <button type="button" class="btn btn--back" id="wiz-back" hidden>&larr; Kembali</button>
+                <button type="button" class="btn btn--navy" id="wiz-next" style="margin-left:auto">Lanjut </button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="wiz-summary" aria-labelledby="h-wiz-sum">
+            <h3 id="h-wiz-sum">Ringkasan pilihan Anda</h3>
+            <dl id="wiz-sum" aria-live="polite"></dl>
+            <p class="wiz-summary-note">
+              Hasil perencana ini adalah perkiraan awal. Jenis perangkat, jumlah kamera, dan biaya akhir ditentukan
+              setelah konsultasi dan survei lokasi.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-section catalog-inline-section" id="katalog" aria-labelledby="h-katalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Katalog perangkat</p>
+            <h2 class="title" id="h-katalog">Referensi perangkat CCTV</h2>
+            <p class="lead">Gunakan pencarian dan kategori untuk mempersempit referensi. Harga dan ketersediaan dibahas sesuai lokasi.</p>
+          </div>
+          <span class="catalog-count" id="catalog-count" role="status">{PRODUCTS_DATA.length} perangkat</span>
+        </div>
+        <div class="catalog-controls catalog-controls--refresh">
+          <label class="sr-only" for="catalog-search">Cari perangkat</label>
+          <input class="field-control" id="catalog-search" type="search" placeholder="Cari kamera, NVR, atau paket..." />
+          <label class="sr-only" for="catalog-category">Filter kategori</label>
+          <select class="field-control" id="catalog-category">
+            <option value="">Semua kategori</option>
+            {productCategories.map((category) => <option value={category}>{category}</option>)}
+          </select>
+          <a href="#perencana-sistem" class="btn btn--outline">Butuh rekomendasi?</a>
+        </div>
+        <div class="product-grid catalog-inline-grid" id="catalog-grid">
+          {PRODUCTS_DATA.map((product) => <ProductCard product={product} />)}
+        </div>
+        <div class="empty-state" id="catalog-empty" hidden>
+          <p>Tidak ada perangkat yang cocok dengan pencarian ini.</p>
+          <button type="button" class="btn btn--outline" id="catalog-reset">Reset filter</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-section" id="panduan-teknis" aria-labelledby="h-tech">
+      <div class="container">
+        <div class="c-head">
+          <h2 class="c-title" id="h-tech">Jenis kamera yang umum dipakai, dan di mana tempatnya.</h2>
+          <p class="c-lead">
+            Sekadar gambaran agar diskusi dengan teknisi lebih mudah. Pilihan perangkat final mengikuti hasil survei
+            lokasi Anda.
+          </p>
+        </div>
+        <div class="c-tech">
+          {
+            techGuides.map((item) => (
+              <article class="c-tech-item">
+                <div class="m">
+                  <picture><Photo src={'/assets/images/products/'+item.img+'.webp'} sizes="(max-width: 700px) 100vw, 28vw" /></picture>
+                </div>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                  <p class="fit">{item.fit}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <div class="c-tech-foot">
+          <p class="c-note">Tidak yakin jenis mana yang cocok untuk lokasi Anda?</p>
+          <a
+            href={generalWaUrl}
+            data-wa-link="general"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            Tanyakan ke tim teknis
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand variant="planner" ariaLabel="Lanjutkan konsultasi" />
+  </main>
+
+  <script src="../../scripts/planner.ts"></script>
+  <script>
+    const search = document.getElementById('catalog-search') as HTMLInputElement | null;
+    const category = document.getElementById('catalog-category') as HTMLSelectElement | null;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#catalog-grid .product-card'));
+    const count = document.getElementById('catalog-count');
+    const empty = document.getElementById('catalog-empty');
+    const reset = document.getElementById('catalog-reset');
+    const filterCatalog = () => {
+      const query = (search?.value || '').trim().toLowerCase();
+      const selected = category?.value || '';
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchesQuery = !query || (card.textContent || '').toLowerCase().includes(query);
+        const matchesCategory = !selected || card.dataset.productCategory === selected;
+        const show = matchesQuery && matchesCategory;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (count) count.textContent = `${visible} perangkat`;
+      if (empty) empty.hidden = visible !== 0;
+    };
+    search?.addEventListener('input', filterCatalog);
+    category?.addEventListener('change', filterCatalog);
+    reset?.addEventListener('click', () => {
+      if (search) search.value = '';
+      if (category) category.value = '';
+      filterCatalog();
+    });
+  </script>
+</BaseLayout>
+

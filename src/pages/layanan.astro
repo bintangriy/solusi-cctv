@@ -1,0 +1,229 @@
+---
+import Photo from '../components/Photo.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../data/config';
+
+const services = [
+  {
+    id: 'survey',
+    flip: false,
+    img: 'services/denah',
+    w: 1200,
+    h: 750,
+    title: 'Survei & Konsultasi Lokasi',
+    what: 'Teknisi datang memeriksa bangunan Anda, memetakan titik kamera, memilih lensa, dan memperkirakan jalur kabel sebelum ada yang dipasang.',
+    problem:
+      'Memasang CCTV tanpa survei sering berujung pada kamera berlebih di satu area, blind spot di area lain, dan biaya tambahan yang tidak terduga.',
+    deliverables: [
+      'Pemetaan titik kamera sesuai area kritis',
+      'Rekomendasi jenis kamera dan perekam',
+      'Perkiraan jalur kabel dan kebutuhan pekerjaan',
+      'Dasar penawaran yang lebih akurat',
+    ],
+    waParam: 'Survey dan Konsultasi Lokasi',
+    ctaLabel: 'Jadwalkan Survei',
+  },
+  {
+    id: 'instalasi',
+    flip: true,
+    img: 'services/instalasi',
+    w: 975,
+    h: 1300,
+    imgStyle: 'object-position:50% 30%',
+    title: 'Instalasi CCTV',
+    what: 'Pemasangan kamera indoor dan outdoor, penarikan serta perapian kabel, dan pemasangan perekam sesuai titik hasil survei.',
+    problem:
+      'Instalasi asal-asalan membuat kabel berantakan, sudut pandang meleset, dan kamera cepat rusak terkena cuaca.',
+    deliverables: [
+      'Kamera terpasang pada titik yang sudah direncanakan',
+      'Kabel terlindungi dan tertata rapi',
+      'Uji sudut pandang tiap kamera',
+      'Sistem siap dipakai saat serah terima',
+    ],
+    waParam: 'Instalasi CCTV',
+    ctaLabel: 'Minta Jadwal Instalasi',
+  },
+  {
+    id: 'konfigurasi',
+    flip: false,
+    img: 'services/koneksi',
+    w: 1280,
+    h: 720,
+    title: 'Konfigurasi DVR/NVR',
+    what: 'Pengaturan perekam: inisialisasi harddisk, jadwal perekaman, kapasitas simpan, dan akun pengguna.',
+    problem:
+      'Perekam yang dibiarkan pada pengaturan bawaan bisa menimpa rekaman penting terlalu cepat atau berhenti merekam tanpa disadari.',
+    deliverables: [
+      'Harddisk terinisialisasi dan terdeteksi',
+      'Jadwal dan mode perekaman sesuai kebutuhan',
+      'Akun dan hak akses terpisah',
+      'Playback yang sudah diuji',
+    ],
+    waParam: 'Konfigurasi DVR/NVR',
+    ctaLabel: 'Konsultasi Konfigurasi',
+  },
+  {
+    id: 'smartphone',
+    flip: true,
+    img: 'services/monitor',
+    w: 1200,
+    h: 750,
+    title: 'Integrasi Smartphone',
+    what: 'Menghubungkan DVR/NVR atau IP camera ke internet agar Anda bisa melihat live view dan playback dari HP.',
+    problem:
+      'Tanpa integrasi, Anda harus berada di lokasi untuk memeriksa rekaman. Pengaturan jaringan yang keliru juga membuat akses putus-putus.',
+    deliverables: [
+      'Koneksi jaringan dan aplikasi aktif di HP Anda',
+      'Uji tayang langsung dan playback',
+      'Panduan singkat cara menggunakan aplikasi',
+    ],
+    waParam: 'Integrasi CCTV dengan Smartphone',
+    ctaLabel: 'Tanya Integrasi HP',
+  },
+  {
+    id: 'maintenance',
+    flip: false,
+    img: 'services/rak',
+    w: 1200,
+    h: 750,
+    title: 'Maintenance & Perbaikan',
+    what: 'Pemeriksaan berkala dan penanganan gangguan pada kamera, kabel, power supply, atau harddisk.',
+    problem:
+      'CCTV yang tampak menyala belum tentu merekam. Lensa kotor, konektor longgar, atau harddisk rusak baru ketahuan saat rekaman dibutuhkan.',
+    deliverables: [
+      'Diagnosa kondisi perangkat',
+      'Pembersihan lensa dan pemeriksaan konektor',
+      'Pengecekan kesehatan harddisk',
+      'Penggantian komponen bila diperlukan',
+    ],
+    waParam: 'Maintenance dan Troubleshooting',
+    ctaLabel: 'Laporkan Kendala',
+  },
+  {
+    id: 'upgrade',
+    flip: true,
+    img: 'articles/titik',
+    w: 1000,
+    h: 667,
+    title: 'Upgrade Sistem CCTV Lama',
+    what: 'Meningkatkan resolusi kamera, menambah titik pantau, atau migrasi dari DVR ke NVR dengan memanfaatkan jalur yang ada bila memungkinkan.',
+    problem:
+      'Sistem lama sering menghasilkan gambar buram dan sulit diakses dari HP, tetapi mengganti semuanya belum tentu perlu.',
+    deliverables: [
+      'Audit perangkat dan jalur kabel yang ada',
+      'Rekomendasi bagian yang perlu diganti',
+      'Instalasi bertahap agar pengawasan tetap berjalan',
+    ],
+    waParam: 'Upgrade Sistem CCTV',
+    ctaLabel: 'Konsultasi Upgrade',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Jasa Instalasi & Maintenance CCTV',
+    provider: { '@type': 'Organization', name: COMPANY_CONFIG.name, url: `${COMPANY_CONFIG.domain}/` },
+    url: `${COMPANY_CONFIG.domain}/layanan`,
+    serviceType: [
+      'Instalasi CCTV',
+      'Survei Lokasi',
+      'Konfigurasi DVR/NVR',
+      'Integrasi Smartphone',
+      'Maintenance CCTV',
+      'Upgrade Sistem CCTV',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Layanan', item: `${COMPANY_CONFIG.domain}/layanan` },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Layanan Instalasi & Maintenance CCTV | Solusi CCTV"
+  description="Jasa instalasi CCTV, survei lokasi, konfigurasi DVR/NVR, integrasi smartphone, maintenance, dan upgrade sistem keamanan oleh Solusi CCTV."
+  page="layanan"
+  canonicalPath="/layanan"
+  jsonLd={jsonLd}
+>
+  <main id="konten">
+    <PageHero
+      section="Layanan"
+      title="Instalasi dan"
+      accent="perawatan CCTV"
+      lead="Kami membantu Anda menentukan titik kamera, memasang perangkat, dan merawat sistem CCTV yang sudah ada."
+      action={{ href: '/kontak', label: 'Jadwalkan survei' }}
+      image="/assets/images/hero/kamera-kota.webp"
+      headingId="h-layanan"
+    />
+
+    <nav class="c-jump" aria-label="Loncat ke layanan">
+      <div class="container c-jump-list">
+        <a href="#survey">Survei &amp; Konsultasi</a>
+        <a href="#instalasi">Instalasi</a>
+        <a href="#konfigurasi">Konfigurasi</a>
+        <a href="#smartphone">Smartphone</a>
+        <a href="#maintenance">Maintenance</a>
+        <a href="#upgrade">Upgrade</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      {
+        services.map((svc) => (
+          <article
+            class={`c-svc${svc.flip ? ' c-svc--flip' : ''}`}
+            id={svc.id}
+            aria-labelledby={`h-${svc.id}`}
+          >
+            <div class="c-svc-media">
+              <picture><Photo src={'/assets/images/'+svc.img+'.webp'} /></picture>
+            </div>
+            <div>
+              <h2 id={`h-${svc.id}`}>{svc.title}</h2>
+              <p class="c-svc-what">{svc.what}</p>
+              <div class="c-svc-block">
+                <h3>Masalah yang diselesaikan</h3>
+                <p>{svc.problem}</p>
+              </div>
+              <div class="c-svc-block">
+                <h3>Yang Anda terima</h3>
+                <ul>
+                  {svc.deliverables.map((d) => (
+                    <li>
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="actions">
+                <a
+                  href={buildWhatsAppUrl(WA_TEMPLATES.service(svc.waParam))}
+                  data-wa-link="service"
+                  data-wa-param={svc.waParam}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--wa"
+                >
+                  {svc.ctaLabel}
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <CtaBand variant="services" ariaLabel="Jadwalkan layanan" />
+  </main>
+</BaseLayout>
+

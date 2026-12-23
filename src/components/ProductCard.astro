@@ -1,0 +1,49 @@
+---
+import { WA_TEMPLATES, buildWhatsAppUrl } from '../data/config';
+import { type Product } from '../data/products';
+
+interface Props {
+  product: Product;
+  heading?: 'h2' | 'h3';
+}
+
+const { product, heading = 'h3' } = Astro.props;
+const HeadingTag = heading;
+const detailHref = `/produk/${product.id}`;
+const specs = Object.entries(product.specs).slice(0, 3);
+const waUrl = buildWhatsAppUrl(WA_TEMPLATES.product(product.name));
+---
+
+<article class="product-card" data-product-category={product.category} data-product-brand={product.brand}>
+  <div class="product-body">
+    <p class="product-brand">{product.brand} &middot; {product.category}</p>
+    <HeadingTag class="product-name">
+      <a href={detailHref}>{product.name}</a>
+    </HeadingTag>
+    <p class="product-desc">{product.shortDesc}</p>
+    <dl class="spec-mini">
+      {
+        specs.map(([key, value]) => (
+          <div>
+            <dt>{key}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="product-actions">
+      <a href={detailHref} class="btn btn--outline btn--sm">Lihat Detail</a>
+      <a
+        href={waUrl}
+        data-wa-link="product"
+        data-wa-param={product.name}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary btn--sm"
+      >
+        Konsultasikan
+      </a>
+    </div>
+  </div>
+</article>
+

@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { photos, photoSet } from '../data/photos';
+
+interface Props extends HTMLAttributes<'img'> {
+  src: string;
+}
+const { src, sizes = '(max-width: 760px) 100vw, 50vw', loading = 'lazy', ...attrs } = Astro.props;
+const photo = photos[src];
+---
+<img src={src} srcset={photoSet(src)} sizes={sizes} loading={loading}
+  width={photo.width} height={photo.height} alt={photo.alt} decoding="async" {...attrs} />

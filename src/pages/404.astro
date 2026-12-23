@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan | Solusi CCTV"
+  description="Halaman yang Anda cari tidak tersedia. Kembali ke Beranda atau mulai rencanakan kebutuhan sistem CCTV Anda."
+  page="beranda"
+  canonicalPath="/404"
+>
+  <main class="section">
+    <div class="container">
+      <div class="empty-state">
+        <h1 class="title--sub">Halaman tidak ditemukan (404)</h1>
+        <p>Tautan yang Anda buka mungkin telah berpindah atau tidak tersedia.</p>
+        <div class="actions" style="justify-content: center; margin-top: 1.25rem">
+          <a href="/" class="btn btn--navy">Kembali ke Beranda</a>
+          <a href="/produk" class="btn btn--wa">Rencanakan Kebutuhan CCTV</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+

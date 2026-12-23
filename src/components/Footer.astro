@@ -1,0 +1,70 @@
+---
+import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../data/config';
+
+const generalWaUrl = buildWhatsAppUrl(WA_TEMPLATES.general);
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <a href="/" class="brand" aria-label={COMPANY_CONFIG.name}>
+          <img src="/assets/images/logo/logo.svg" alt="" width="34" height="34" />
+          <span>{COMPANY_CONFIG.name}</span>
+        </a>
+        <p class="f-about">
+          Konsultasi, perencanaan, instalasi, dan perawatan sistem CCTV untuk rumah, kantor, toko, gudang, dan industri.
+        </p>
+        <a href="/kontak" class="footer-link">Hubungi tim kami <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <h2>Layanan</h2>
+        <ul class="f-links">
+          <li><a href="/produk#perencana-sistem">Perencana CCTV</a></li>
+          <li><a href="/layanan#survey">Survei &amp; Konsultasi</a></li>
+          <li><a href="/layanan#instalasi">Instalasi CCTV</a></li>
+          <li><a href="/layanan#maintenance">Perawatan CCTV</a></li>
+          <li><a href="/layanan#upgrade">Upgrade Sistem</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Perusahaan</h2>
+        <ul class="f-links">
+          <li><a href="/#lokasi">Solusi lokasi</a></li>
+          <li><a href="/produk#katalog">Perangkat CCTV</a></li>
+          <li><a href="/tentang-kami">Tentang Kami</a></li>
+          <li><a href="/artikel">Artikel</a></li>
+          <li><a href="/kontak">Kontak</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Kontak</h2>
+        <ul class="f-contact">
+          <li>
+            <b>WhatsApp</b>
+            <a href={generalWaUrl} data-wa-link="general" target="_blank" rel="noopener noreferrer">
+              {import.meta.env.PUBLIC_WHATSAPP_NUMBER ? '+' + COMPANY_CONFIG.whatsapp.replace(/\D/g, '') : 'Chat via WhatsApp ↗'}
+            </a>
+          </li>
+          <li>
+            <b>Email</b>
+            <a href={`mailto:${COMPANY_CONFIG.email}`}>{COMPANY_CONFIG.email}</a>
+          </li>
+          {!COMPANY_CONFIG.address.includes('Placeholder') && (
+            <li><b>Alamat</b><span>{COMPANY_CONFIG.address}</span></li>
+          )}
+          <li>
+            <b>Jam operasional</b>
+            <span>{COMPANY_CONFIG.operatingHours}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>&copy; <span data-year>{currentYear}</span> {COMPANY_CONFIG.name}</span>
+      <a href="/kebijakan-privasi">Kebijakan Privasi</a>
+    </div>
+  </div>
+</footer>
+

@@ -1,0 +1,248 @@
+---
+import Photo from '../components/Photo.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../data/config';
+
+const generalWaUrl = buildWhatsAppUrl(WA_TEMPLATES.general);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Kontak & Konsultasi CCTV',
+  url: `${COMPANY_CONFIG.domain}/kontak`,
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Kontak', item: `${COMPANY_CONFIG.domain}/kontak` },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title="Kontak & Konsultasi CCTV | Solusi CCTV"
+  description="Hubungi tim Solusi CCTV lewat WhatsApp atau form konsultasi untuk survei lokasi, rekomendasi jumlah kamera, serta penawaran jasa instalasi CCTV."
+  page="kontak"
+  canonicalPath="/kontak"
+  jsonLd={jsonLd}
+>
+  <main id="konten">
+    <PageHero
+      section="Kontak"
+      title="Konsultasi"
+      accent="dengan tim kami"
+      lead="Diskusikan lokasi pemasangan, jadwal survei, atau penawaran biaya CCTV."
+      image="/assets/images/hero/konsultasi.webp"
+    />
+
+    <div class="section">
+      <div class="container contact-grid">
+        <section>
+          <div class="contact-visual-card">
+            <div class="contact-visual-media">
+              <picture><Photo src="/assets/images/services/denah.webp" /></picture>
+            </div>
+            <div class="contact-visual-body">
+              <strong>Pendampingan dari Pemetaan hingga Instalasi</strong>
+              Sampaikan denah atau kondisi lokasi Anda untuk mendapatkan rekomendasi titik pantau dan komposisi
+              perangkat yang tepat.
+            </div>
+          </div>
+
+          <h2 class="title--sub">Informasi Kontak</h2>
+          <ul class="rows">
+            <li>
+              <strong>WhatsApp</strong>
+              <a
+                href={generalWaUrl}
+                class="link"
+                data-wa-link="general"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {COMPANY_CONFIG.whatsappDisplay}
+              </a>
+            </li>
+            <li>
+              <strong>Email</strong>
+              <a href={`mailto:${COMPANY_CONFIG.email}`} class="link">
+                {COMPANY_CONFIG.email}
+              </a>
+            </li>
+            <li>
+              <strong>Alamat kantor</strong>
+              <span>{COMPANY_CONFIG.address}</span>
+            </li>
+            <li>
+              <strong>Jam operasional</strong>
+              <span>{COMPANY_CONFIG.operatingHours}</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="c-form-card">
+          <h2 class="title--sub">Form Konsultasi</h2>
+          <p class="c-note">Isi data singkat di bawah ini, lalu kirim langsung ke WhatsApp tim teknis kami.</p>
+          <div id="form-status" class="c-form-error" role="status" hidden></div>
+
+          <form id="consultation-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nama" class="form-label">
+                  Nama Lengkap <span class="req">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="nama"
+                  name="nama"
+                  class="field-control"
+                  autocomplete="name"
+                  aria-describedby="nama-error"
+                  required
+                />
+                <span id="nama-error" class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="whatsapp" class="form-label">
+                  Nomor WhatsApp <span class="req">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="whatsapp"
+                  name="whatsapp"
+                  class="field-control"
+                  autocomplete="tel"
+                  placeholder="08..."
+                  aria-describedby="whatsapp-error"
+                  required
+                />
+                <span id="whatsapp-error" class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="kebutuhan" class="form-label">
+                  Jenis Kebutuhan <span class="req">*</span>
+                </label>
+                <select
+                  id="kebutuhan"
+                  name="kebutuhan"
+                  class="field-control"
+                  aria-describedby="kebutuhan-error"
+                  required
+                >
+                  <option value="">Pilih jenis kebutuhan</option>
+                  <option value="Pembelian Unit CCTV">Pembelian Unit CCTV</option>
+                  <option value="Instalasi CCTV">Instalasi CCTV</option>
+                  <option value="Pembelian dan Instalasi">Pembelian dan Instalasi</option>
+                  <option value="Maintenance">Maintenance</option>
+                  <option value="Konsultasi Sistem Keamanan">Konsultasi Sistem Keamanan</option>
+                </select>
+                <span id="kebutuhan-error" class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="jenis-lokasi" class="form-label">
+                  Jenis Lokasi <span class="req">*</span>
+                </label>
+                <select
+                  id="jenis-lokasi"
+                  name="jenis-lokasi"
+                  class="field-control"
+                  aria-describedby="jenis-lokasi-error"
+                  required
+                >
+                  <option value="">Pilih jenis lokasi</option>
+                  <option value="Rumah">Rumah</option>
+                  <option value="Kantor">Kantor</option>
+                  <option value="Toko">Toko</option>
+                  <option value="Gudang">Gudang</option>
+                  <option value="Gedung">Gedung</option>
+                  <option value="Industri">Industri</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+                <span id="jenis-lokasi-error" class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="lokasi" class="form-label">
+                  Lokasi Pemasangan <span class="req">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="lokasi"
+                  name="lokasi"
+                  class="field-control"
+                  placeholder="Kota atau area"
+                  aria-describedby="lokasi-error"
+                  required
+                />
+                <span id="lokasi-error" class="form-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="jumlah-kamera" class="form-label">
+                  Estimasi Jumlah Kamera <span class="req">*</span>
+                </label>
+                <input
+                  type="number"
+                  id="jumlah-kamera"
+                  name="jumlah-kamera"
+                  class="field-control"
+                  min="1"
+                  inputmode="numeric"
+                  aria-describedby="jumlah-kamera-error"
+                  required
+                />
+                <span id="jumlah-kamera-error" class="form-error"></span>
+              </div>
+            </div>
+
+            <details class="c-more">
+              <summary>Tambahkan email atau catatan khusus (opsional)</summary>
+              <div class="form-grid">
+                <div class="form-group form-group--full">
+                  <label for="email" class="form-label">
+                    Email <span class="opt">(opsional)</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="field-control"
+                    autocomplete="email"
+                    aria-describedby="email-error"
+                  />
+                  <span id="email-error" class="form-error"></span>
+                </div>
+                <div class="form-group form-group--full">
+                  <label for="pesan" class="form-label">
+                    Pesan Tambahan <span class="opt">(opsional)</span>
+                  </label>
+                  <textarea
+                    id="pesan"
+                    name="pesan"
+                    rows="3"
+                    class="field-control"
+                    placeholder="Kondisi area, jadwal survey, atau kebutuhan khusus"
+                  ></textarea>
+                </div>
+              </div>
+            </details>
+
+            <div class="c-form-foot">
+              <p class="c-note">
+                Dengan mengirim permintaan ini, Anda menyetujui penggunaan data untuk keperluan konsultasi sesuai{' '}
+                <a href="/kebijakan-privasi" class="link">
+                  Kebijakan Privasi
+                </a>{' '}
+                kami.
+              </p>
+              <button type="submit" class="btn btn--wa btn--lg">Kirim lewat WhatsApp</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../scripts/contact.ts"></script>
+</BaseLayout>
+

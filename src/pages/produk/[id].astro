@@ -1,0 +1,201 @@
+---
+import Photo from '../../components/Photo.astro';
+import { photos, photoSet } from '../../data/photos';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../../data/config';
+import { PRODUCTS_DATA, getRelatedProducts, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  return PRODUCTS_DATA.map((product) => ({
+    params: { id: product.id },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const related = getRelatedProducts(product, 4);
+const modelText = product.model || 'dikonfirmasi saat konsultasi';
+const waUrl = buildWhatsAppUrl(WA_TEMPLATES.product(product.name));
+const locations = product.locations.map(name => '/assets/images/locations/' + name + '.webp');
+const mainImage = locations[0];
+const specEntries = Object.entries(product.specs);
+const installation = /daya|koneksi|konektivitas|cuaca|material|port|jaringan|kabel|tegangan|antarmuka|dimensi|kompatibilitas/i;
+const specGroups = [
+  { title: 'Teknis & performa', entries: specEntries.filter(([key]) => !installation.test(key)) },
+  { title: 'Instalasi & konektivitas', entries: specEntries.filter(([key]) => installation.test(key)) },
+].filter((group) => group.entries.length > 0);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${product.name} | ${COMPANY_CONFIG.name}`,
+  description: product.shortDesc,
+  url: `${COMPANY_CONFIG.domain}/produk/${product.id}`,
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Solusi & Perangkat', item: `${COMPANY_CONFIG.domain}/produk` },
+      { '@type': 'ListItem', position: 3, name: product.name, item: `${COMPANY_CONFIG.domain}/produk/${product.id}` },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title={`${product.name} | Solusi CCTV`}
+  description={product.shortDesc}
+  page="produk"
+  canonicalPath={`/produk/${product.id}`}
+  ogType="product"
+  ogImage={mainImage}
+  jsonLd={jsonLd}
+>
+  <main class="section" style="padding-top: 1.5rem">
+    <div class="container" id="product-detail-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a><span aria-hidden="true">/</span>
+        <a href="/produk">Solusi &amp; Perangkat</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{product.name}</span>
+      </nav>
+
+      <div class="detail-grid">
+        <div>
+          <p class="label">Contoh area pantau</p>
+          <div class="gallery-main">
+            <Photo id="gallery-main" src={mainImage} loading="eager" fetchpriority="high" />
+          </div>
+          <div class="gallery-thumbs">
+            {locations.map((src, i) => (
+              <button type="button" data-src={src} data-set={photoSet(src)} data-alt={photos[src].alt}
+                aria-pressed={i === 0 ? 'true' : 'false'} aria-label={photos[src].alt}>
+                <Photo src={src} alt="" sizes="76px" />
+              </button>
+            ))}
+          </div>
+          <p class="gallery-note">Foto menunjukkan contoh lokasi. Model dan foto unit dapat dikonfirmasi saat konsultasi.</p>
+        </div>
+
+        <div class="stack">
+          <div>
+            <p class="product-brand">{product.brand}</p>
+            <h1>{product.name}</h1>
+            <p class="product-model">
+              Model: {modelText}<br />Kategori: {product.category}
+            </p>
+          </div>
+          <p class="muted">{product.placementNote}</p>
+          <p>{product.shortDesc}</p>
+          <ul class="bullet-list">
+            {product.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <div class="actions">
+            <a
+              href={waUrl}
+              data-wa-link="product"
+              data-wa-param={product.name}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary"
+            >
+              Konsultasikan Solusi Ini
+            </a>
+            <a href="#spesifikasi" class="btn btn--outline">Spesifikasi teknis</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="detail-section" id="spesifikasi">
+        <div class="detail-section-head">
+          <div>
+            <p class="eyebrow">Data teknis</p>
+            <h2 class="title--sub">Spesifikasi Teknis</h2>
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="spec-expand">Buka semua</button>
+        </div>
+        <div class="specs-accordion" id="specs-accordion">
+          {specGroups.map((group, index) => (
+            <details open={index === 0 ? true : undefined}>
+              <summary><span>{group.title}</span><span class="specs-chevron" aria-hidden="true">⌄</span></summary>
+              <table class="specs-table">
+                <tbody>
+                  {group.entries.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+                </tbody>
+              </table>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="detail-section article-body">
+        <h2 class="title--sub">Deskripsi &amp; Rekomendasi Penempatan</h2>
+        <p>{product.fullDesc}</p>
+        <h3 class="title--sub" style="margin-top: 1.5rem">Cocok digunakan untuk</h3>
+        <ul class="bullet-list">
+          {product.recommendations.map((r) => <li>{r}</li>)}
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="title--sub">Rekomendasi Perangkat Lainnya</h2>
+        <div class="product-grid">
+          {related.map((p) => <ProductCard product={p} />)}
+        </div>
+      </section>
+
+      <section class="detail-section">
+        <h2 class="title--sub">Minta penawaran untuk {product.name}</h2>
+        <p>
+          Harga, ketersediaan stok, dan paket instalasi disesuaikan dengan kondisi lokasi serta jumlah titik kamera Anda.
+        </p>
+        <div class="actions" style="margin-top: 1rem">
+          <a
+            href={waUrl}
+            data-wa-link="product"
+            data-wa-param={product.name}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary"
+          >
+            Konsultasi via WhatsApp
+          </a>
+          <a href="/kontak" class="btn btn--outline">Isi form konsultasi</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const main = document.getElementById('gallery-main') as HTMLImageElement | null;
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.gallery-thumbs button');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!main) return;
+        if (button.dataset.set) main.srcset = button.dataset.set;
+        if (button.dataset.src) main.src = button.dataset.src;
+        if (button.dataset.alt) main.alt = button.dataset.alt;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      });
+    });
+    const specRoot = document.getElementById('specs-accordion');
+    const specExpand = document.getElementById('spec-expand');
+    const syncLabel = () => {
+      if (specExpand) specExpand.textContent = specRoot?.querySelector('details:not([open])') ? 'Buka semua' : 'Tutup semua';
+    };
+    specRoot?.querySelectorAll('details').forEach(detail => detail.addEventListener('toggle', syncLabel));
+    syncLabel();
+    specExpand?.addEventListener('click', () => {
+      const details = Array.from(specRoot?.querySelectorAll('details') || []);
+      const openAll = details.some((detail) => !detail.open);
+      details.forEach((detail) => { detail.open = openAll; });
+      specExpand.textContent = openAll ? 'Tutup semua' : 'Buka semua';
+    });
+  </script>
+</BaseLayout>
+

@@ -1,0 +1,466 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../data/config';
+import { PRODUCTS_DATA } from '../data/products';
+
+const areas = [
+  {
+    key: 'rumah',
+    title: 'Rumah & Ruko',
+    desc: 'Pagar, garasi, teras, dan area keluarga dengan pantauan dari HP.',
+    img: 'rumah',
+  },
+  {
+    key: 'perkantoran',
+    title: 'Perkantoran',
+    desc: 'Lobi, koridor, dan ruang kerja dengan perekaman stabil 24 jam.',
+    img: 'perkantoran',
+  },
+  {
+    key: 'retail',
+    title: 'Retail & Toko',
+    desc: 'Kasir, etalase, dan pintu masuk agar transaksi dan arus pengunjung terpantau.',
+    img: 'retail',
+  },
+  {
+    key: 'gudang',
+    title: 'Gudang & Logistik',
+    desc: 'Lorong rak dan area bongkar muat dengan jangkauan malam yang cukup.',
+    img: 'gudang',
+  },
+  {
+    key: 'gedung',
+    title: 'Gedung Komersial',
+    desc: 'Banyak titik kamera di beberapa lantai, dikelola dari satu ruang kontrol.',
+    img: 'gedung',
+  },
+  {
+    key: 'industri',
+    title: 'Industri & Pabrik',
+    desc: 'Perimeter luas dan area produksi dengan perangkat tahan debu dan cuaca.',
+    img: 'industri',
+  },
+];
+
+const steps = [
+  {
+    num: 1,
+    title: 'Konsultasi awal',
+    desc: 'Anda menceritakan lokasi, kekhawatiran, dan tujuan pengawasan lewat WhatsApp.',
+  },
+  {
+    num: 2,
+    title: 'Survei & asesmen',
+    desc: 'Teknisi memeriksa area, akses masuk, pencahayaan, dan titik rawan blind spot.',
+  },
+  {
+    num: 3,
+    title: 'Perencanaan & penawaran',
+    desc: 'Komposisi kamera, perekam, dan jalur kabel disusun, lalu dituangkan dalam penawaran.',
+  },
+  {
+    num: 4,
+    title: 'Instalasi & konfigurasi',
+    desc: 'Kamera dipasang, kabel dirapikan, perekam dan akses HP dikonfigurasi.',
+  },
+  {
+    num: 5,
+    title: 'Serah terima & perawatan',
+    desc: 'Setiap titik diuji, panduan pemakaian diberikan, perawatan berkala dapat dijadwalkan.',
+  },
+];
+
+const faqs = [
+  {
+    q: "Berapa biaya pasang CCTV?",
+    paragraphs: [
+      "Biaya bergantung pada jumlah titik kamera, jenis kamera (indoor, outdoor, PTZ), kapasitas penyimpanan, panjang jalur kabel, dan kondisi bangunan. Karena itu kami tidak memberi harga tanpa mengetahui lokasinya.",
+      "Setelah konsultasi dan survei, Anda menerima rekomendasi dan penawaran yang menjelaskan komponen biayanya.",
+    ],
+  },
+  {
+    q: "Berapa jumlah kamera yang sebaiknya dipasang?",
+    paragraphs: [
+      "Mulailah dari area yang paling penting: pintu masuk, pagar, garasi atau area parkir, kasir, dan jalur keluar-masuk barang. Jumlah akhirnya ditentukan setelah titik rawan dan blind spot dipetakan.",
+    ],
+    plannerLink: true,
+  },
+  {
+    q: "Berapa lama proses pemasangan?",
+    paragraphs: [
+      "Waktunya bergantung pada jumlah titik, panjang jalur kabel, dan akses ke lokasi. Pemasangan skala kecil umumnya lebih singkat daripada gedung atau gudang yang dikerjakan bertahap.",
+      "Estimasi jadwal yang pasti kami sampaikan setelah survei lokasi.",
+    ],
+  },
+  {
+    q: "Apakah CCTV bisa dipantau dari smartphone?",
+    paragraphs: [
+      "Bisa. DVR/NVR dan IP camera dapat dihubungkan ke internet sehingga rekaman langsung dan playback bisa dibuka lewat aplikasi di HP. Kami membantu proses koneksi, aktivasi aplikasi, dan memberi panduan penggunaannya.",
+      "Kebutuhan jaringan internet di lokasi akan dicek saat konsultasi.",
+    ],
+  },
+  {
+    q: "Apakah ada layanan perawatan setelah instalasi?",
+    paragraphs: [
+      "Ada. Layanan maintenance mencakup pemeriksaan kamera, kabel, konektor, power supply, dan kondisi harddisk perekam, serta penanganan gangguan. Perawatan dapat dijadwalkan berkala sesuai kebutuhan lokasi.",
+    ],
+  },
+  {
+    q: "Bisakah CCTV lama saya di-upgrade tanpa membongkar semuanya?",
+    paragraphs: [
+      "Sering kali bisa. Jalur kabel dan sebagian perangkat eksisting kadang dapat dimanfaatkan, misalnya meningkatkan resolusi kamera, menambah titik, atau migrasi ke NVR. Kelayakannya kami pastikan lewat pemeriksaan sistem lama Anda terlebih dahulu.",
+    ],
+  },
+  {
+    q: "Apa yang perlu disiapkan sebelum konsultasi?",
+    paragraphs: [
+      "Cukup jenis bangunan, kota atau area, perkiraan jumlah titik, dan tujuan pengawasan Anda. Denah atau foto area akan sangat membantu, tetapi tidak wajib.",
+    ],
+  },
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: COMPANY_CONFIG.name,
+    url: `${COMPANY_CONFIG.domain}/`,
+    logo: `${COMPANY_CONFIG.domain}/assets/images/logo/logo.svg`,
+    email: COMPANY_CONFIG.email,
+    description:
+      "Perencanaan sistem CCTV, pemilihan perangkat, serta jasa survei, instalasi, dan maintenance untuk rumah, kantor, gudang, dan industri.",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: [
+          ...f.paragraphs,
+          ...(f.plannerLink
+            ? [
+                "Anda bisa memakai perencana kebutuhan untuk mendapat perkiraan awal.",
+              ]
+            : []),
+        ].join(" "),
+      },
+    })),
+  },
+];
+
+const scenes = [
+  ['hero/fasad', 'Instalasi CCTV'],
+  ['services/denah', 'Survei lokasi'],
+  ['services/monitor', 'Pemantauan'],
+];
+const equipment = [0, 1, 4, 7].map((i) => PRODUCTS_DATA[i]);
+---
+
+<BaseLayout
+  title="Solusi CCTV: Konsultasi, Survei & Instalasi Profesional"
+  description="Perencanaan sistem CCTV, pemilihan kamera indoor hingga PTZ, serta jasa survei, instalasi rapi, dan maintenance untuk rumah, kantor, gudang, dan industri."
+  page="beranda"
+  canonicalPath="/"
+  preloadImage="/assets/images/hero/fasad.webp"
+  jsonLd={jsonLd}
+>
+  <main id="konten">
+    <section class="cover" aria-labelledby="h-hero">
+      {
+        scenes.map(([img], i) => (
+          <Photo
+            class="scene"
+            sizes="100vw"
+            src={'/assets/images/' + img + '.webp'}
+            hidden={i !== 0}
+            loading={i ? 'lazy' : 'eager'}
+            fetchpriority={i ? 'low' : 'high'}
+          />
+        ))
+      }
+      <video
+        class="cover-film"
+        muted
+        playsinline
+        loop
+        autoplay
+        preload="none"
+        aria-hidden="true"
+        poster="/assets/images/hero/fasad-640.webp"
+        hidden
+      />
+      <div class="container">
+        <div class="cover-copy">
+          <p class="label">Jasa instalasi &amp; perawatan CCTV</p>
+          <h1 id="h-hero">Solusi CCTV<br />yang tepat untuk<br /><em>setiap lokasi.</em></h1>
+          <p>Dari penentuan titik pantau hingga instalasi dan perawatan CCTV untuk rumah, kantor, dan industri.</p>
+          <div class="actions">
+            <a href="/produk#perencana-sistem" class="btn btn--primary">
+              Rencanakan CCTV <span aria-hidden="true">→</span>
+            </a>
+            <a href="/layanan" class="btn btn--outline">Lihat layanan</a>
+          </div>
+        </div>
+        <button type="button" class="film-toggle" hidden>Jeda video</button>
+        <div class="scene-nav" role="group" aria-label="Foto layanan">
+          <button aria-label="Foto sebelumnya">←</button><button aria-label="Foto berikutnya">→</button>
+          <span aria-live="polite">
+            {scenes.map(([, title], i) => <span hidden={i !== 0}>0{i + 1} / 03　 {title}</span>)}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-section container" id="lokasi" aria-labelledby="h-lokasi">
+      <p class="label">Solusi berdasarkan lokasi</p>
+      <h2 class="c-title" id="h-lokasi">Di mana Anda ingin memasang CCTV?</h2>
+      <div class="locations">
+        <div class="places">
+          {
+            areas.map((area, i) => (
+              <button aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={area.key}>
+                <small>0{i + 1}</small>
+                {area.title}
+                <span aria-hidden="true">↗</span>
+              </button>
+            ))
+          }
+        </div>
+        {
+          areas.map((area, i) => (
+            <div class="place" id={area.key} hidden={i !== 0}>
+              <Photo src={'/assets/images/locations/' + area.img + '.webp'} loading="lazy" />
+              <p>{area.desc}</p>
+              <div class="actions">
+                <a class="link" href={'/produk?solusi=' + area.key + '#perencana-sistem'}>
+                  Rencanakan untuk {area.title} →
+                </a>
+                <a
+                  href={buildWhatsAppUrl(WA_TEMPLATES.scenario(area.title))}
+                  data-wa-link="scenario"
+                  data-wa-param={area.title}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Konsultasi WhatsApp ↗
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="c-section c-section--tint" id="alur">
+      <div class="container spread">
+        <div>
+          <p class="label">Alur layanan</p>
+          <h2 class="c-title">Dari survei hingga sistem siap dipakai</h2>
+          <Photo src="/assets/images/services/instalasi.webp" />
+        </div>
+        <div>
+          <ol class="stages">
+            {
+              steps.map((step) => (
+                <li>
+                  <small>0{step.num}</small>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.desc}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+          <a href="/layanan" class="link">Lihat detail layanan →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-section" id="kepercayaan" aria-labelledby="h-trust">
+      <div class="container c-trust">
+        <div>
+          <div class="c-trust-media">
+            <Photo src="/assets/images/services/monitor.webp" />
+          </div>
+        </div>
+        <div>
+          <p class="label">Standar kerja</p>
+          <h2 class="c-title" id="h-trust">
+            Keputusan berdasarkan kondisi lokasi, bukan tebakan.
+          </h2>
+          <ul class="c-trust-list">
+            <li>
+              <div>
+                <strong>Survei sebelum penawaran</strong>
+                <span>
+                  Jumlah dan posisi kamera ditentukan dari kondisi nyata
+                  bangunan, bukan perkiraan dari jauh.
+                </span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Rekomendasi yang bisa Anda tanyakan</strong>
+                <span>
+                  Komposisi perangkat, kapasitas rekaman, dan lingkup pekerjaan
+                  dijelaskan sebelum Anda memutuskan.
+                </span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Instalasi rapi dan terkonfigurasi</strong>
+                <span>
+                  Kabel dilindungi, perekam diatur, dan akses dari smartphone
+                  disiapkan sampai bisa dipakai.
+                </span>
+              </div>
+            </li>
+            <li>
+              <div>
+                <strong>Uji fungsi dan dukungan lanjutan</strong>
+                <span>
+                  Setiap titik kamera diuji saat serah terima, dengan opsi
+                  perawatan berkala setelahnya.
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-section c-section--tint" id="perangkat" aria-labelledby="h-perangkat">
+      <div class="container">
+        <p class="label">Contoh perangkat</p>
+        <h2 class="c-title" id="h-perangkat">Perangkat dipilih mengikuti kebutuhan lokasi</h2>
+        <div class="equipment" style="margin-top:2.25rem">
+          {
+            equipment.map((item) => (
+              <a href={`/produk/${item.id}`}>
+                <p class="product-brand">{item.brand} &middot; {item.category}</p>
+                <h3>{item.name}</h3>
+                <p>{item.shortDesc}</p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="c-section container questions" id="faq" aria-labelledby="h-faq">
+      <p class="label">Pertanyaan umum</p>
+      <h2 class="c-title" id="h-faq">Hal yang sering ditanyakan sebelum memasang CCTV.</h2>
+      <div class="faq">
+        {
+          faqs.map((item, idx) => (
+            <details open={idx === 0 ? true : undefined}>
+              <summary>{item.q}</summary>
+              <div class="faq-body">
+                {item.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+                {item.plannerLink && (
+                  <p>
+                    Anda bisa memakai{' '}
+                    <a href="/produk#perencana-sistem" class="link">
+                      perencana kebutuhan
+                    </a>{' '}
+                    untuk mendapat perkiraan awal.
+                  </p>
+                )}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <CtaBand variant="home" ariaLabel="Mulai konsultasi" />
+  </main>
+
+  <script>
+    const places = [...document.querySelectorAll<HTMLButtonElement>('.places button')];
+    const panels = [...document.querySelectorAll<HTMLElement>('.place')];
+    places.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('aria-controls');
+        places.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        panels.forEach((p) => {
+          p.hidden = p.id !== targetId;
+        });
+      });
+    });
+
+    const photos = [...document.querySelectorAll<HTMLImageElement>('.cover .scene')];
+    const captions = [...document.querySelectorAll<HTMLElement>('.scene-nav > span > span')];
+    const navButtons = [...document.querySelectorAll<HTMLButtonElement>('.scene-nav button')];
+    let current = 0;
+
+    navButtons.forEach((button, i) => {
+      button.addEventListener('click', () => {
+        current = (current + (i ? 1 : -1) + photos.length) % photos.length;
+        photos.forEach((img, n) => {
+          img.hidden = captions[n].hidden = current !== n;
+        });
+      });
+    });
+
+    const film = document.querySelector<HTMLVideoElement>('.cover-film')!;
+    const toggle = document.querySelector<HTMLButtonElement>('.film-toggle')!;
+    const nav = document.querySelector<HTMLElement>('.scene-nav')!;
+    const desktop = matchMedia(
+      '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    );
+    const network = (
+      navigator as Navigator & {
+        connection?: EventTarget & { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+
+    function showFilm(visible: boolean) {
+      film.hidden = toggle.hidden = !visible;
+      nav.hidden = visible;
+      photos[current].hidden = visible;
+    }
+
+    function updateFilm() {
+      const slow = network?.saveData || ['slow-2g', '2g', '3g'].includes(network?.effectiveType || '');
+      if (!desktop.matches || slow) {
+        showFilm(false);
+        if (film.hasAttribute('src')) {
+          film.pause();
+          film.removeAttribute('src');
+          film.load();
+        }
+      } else if (!film.hasAttribute('src')) {
+        film.muted = true;
+        film.src = '/assets/videos/cctv-hero.mp4';
+        film.play().catch(() => showFilm(false));
+      }
+    }
+
+    film.addEventListener('playing', () => {
+      if (!film.hasAttribute('src')) return;
+      showFilm(true);
+      toggle.textContent = 'Jeda video';
+    });
+    film.addEventListener('pause', () => {
+      toggle.textContent = 'Putar video';
+    });
+    film.addEventListener('error', () => showFilm(false));
+    toggle.addEventListener('click', () => {
+      if (film.paused) film.play().catch(() => showFilm(false));
+      else film.pause();
+    });
+    desktop.addEventListener('change', updateFilm);
+    network?.addEventListener('change', updateFilm);
+    updateFilm();
+  </script>
+</BaseLayout>

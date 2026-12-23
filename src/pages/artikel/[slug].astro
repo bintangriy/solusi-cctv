@@ -1,0 +1,102 @@
+---
+import Photo from '../../components/Photo.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../../data/config';
+import { ARTICLES_DATA, type Article } from '../../data/articles';
+
+export function getStaticPaths() {
+  return ARTICLES_DATA.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: Article;
+}
+
+const { article } = Astro.props;
+const related = ARTICLES_DATA.filter((a) => a.slug !== article.slug).slice(0, 3);
+const waUrl = buildWhatsAppUrl(WA_TEMPLATES.general);
+const canonicalPath = `/artikel/${article.slug}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.summary,
+  image: `${COMPANY_CONFIG.domain}${article.image}`,
+  url: `${COMPANY_CONFIG.domain}${canonicalPath}`,
+  publisher: {
+    '@type': 'Organization',
+    name: COMPANY_CONFIG.name,
+    url: `${COMPANY_CONFIG.domain}/`,
+  },
+};
+---
+
+<BaseLayout
+  title={`${article.title} | Solusi CCTV`}
+  description={article.summary}
+  page="artikel"
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={article.image}
+  jsonLd={jsonLd}
+>
+  <main class="section" style="padding-top: 1.5rem">
+    <div class="container" id="article-detail-container">
+      <article class="article-body stack">
+        <p class="article-meta">
+          {article.category}, {article.date}
+          {article.isDraft ? ' (contoh artikel / draft)' : ''}
+        </p>
+        <h1>{article.title}</h1>
+        <picture><Photo src={article.image} loading="eager" fetchpriority="high" sizes="(max-width: 900px) 100vw, 840px" /></picture>
+        {article.content.map((p) => <p>{p}</p>)}
+        <div class="article-cta-plain">
+          <strong>Butuh rekomendasi sistem CCTV?</strong> Konsultasikan kebutuhan lokasi Anda bersama tim Solusi CCTV.
+          <div class="actions" style="margin-top: 0.75rem">
+            <a
+              href={waUrl}
+              data-wa-link="general"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary btn--sm"
+            >
+              Konsultasi via WhatsApp
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <section class="detail-section">
+        <h2 class="title--sub">Artikel Lainnya</h2>
+        <div class="article-grid">
+          {
+            related.map((item) => {
+              const href = `/artikel/${item.slug}`;
+              return (
+                <article class="article-card">
+                  <a href={href} class="article-card-media" tabindex="-1" aria-hidden="true">
+                    <picture><Photo src={item.image} /></picture>
+                  </a>
+                  <div class="article-card-body">
+                    <p class="article-meta">{item.category}</p>
+                    <h3>
+                      <a href={href} class="link">
+                        {item.title}
+                      </a>
+                    </h3>
+                    <p class="article-excerpt">{item.summary}</p>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+

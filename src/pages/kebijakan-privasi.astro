@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { COMPANY_CONFIG } from '../data/config';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Kebijakan Privasi',
+  url: `${COMPANY_CONFIG.domain}/kebijakan-privasi`,
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Kebijakan Privasi', item: `${COMPANY_CONFIG.domain}/kebijakan-privasi` },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title="Kebijakan Privasi | Solusi CCTV"
+  description="Kebijakan privasi pengelolaan data formulir konsultasi dan komunikasi pelanggan di website Solusi CCTV (solusi-cctv.com)."
+  page="privasi"
+  canonicalPath="/kebijakan-privasi"
+  jsonLd={jsonLd}
+>
+  <main id="konten">
+    <PageHero
+      section="Kebijakan Privasi"
+      title="Kebijakan"
+      accent="Privasi"
+      lead="Pelajari cara kami menggunakan dan melindungi data yang Anda kirim saat berkonsultasi."
+      image="/assets/images/products/jaringan.webp"
+    />
+
+    <div class="section">
+      <div class="container article-body stack">
+        <section class="stack">
+          <h2 class="title--sub">1. Informasi yang Dikumpulkan</h2>
+          <p>
+            Saat Anda mengisi formulir konsultasi di halaman Kontak atau menghubungi kami melalui WhatsApp, kami dapat
+            menerima informasi berupa nama lengkap, nomor WhatsApp, alamat email (opsional), jenis kebutuhan, lokasi
+            pemasangan, jenis lokasi, serta perkiraan jumlah titik kamera.
+          </p>
+        </section>
+
+        <section class="stack">
+          <h2 class="title--sub">2. Penggunaan Informasi</h2>
+          <p>
+            Data yang Anda berikan digunakan semata-mata untuk menanggapi pertanyaan, menyusun rekomendasi perangkat
+            CCTV, menjadwalkan survei lokasi apabila diperlukan, serta mengirimkan penawaran jasa instalasi atau
+            pemeliharaan.
+          </p>
+        </section>
+
+        <section class="stack">
+          <h2 class="title--sub">3. Penyimpanan &amp; Kerahasiaan Data</h2>
+          <p>
+            Pada versi website statis saat ini, formulir konsultasi tidak menyimpan data secara otomatis ke basis data
+            website, melainkan merangkai pesan untuk dikirimkan langsung melalui aplikasi WhatsApp atas persetujuan Anda.
+            Kami tidak menjual atau membagikan data kontak Anda kepada pihak ketiga di luar keperluan pelayanan teknis.
+          </p>
+        </section>
+
+        <section class="stack">
+          <h2 class="title--sub">4. Kontak Terkait Privasi</h2>
+          <p>
+            Apabila Anda memiliki pertanyaan mengenai kebijakan privasi ini atau ingin memperbarui informasi kontak yang
+            pernah disampaikan, silakan hubungi kami melalui{' '}
+            <a href="/kontak" class="link">
+              halaman Kontak
+            </a>{' '}
+            atau email{' '}
+            <a href={`mailto:${COMPANY_CONFIG.email}`} class="link">
+              {COMPANY_CONFIG.email}
+            </a>
+            .
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+

@@ -1,0 +1,112 @@
+---
+import Photo from '../components/Photo.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { COMPANY_CONFIG } from '../data/config';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Tentang Solusi CCTV',
+  url: `${COMPANY_CONFIG.domain}/tentang-kami`,
+  breadcrumb: {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
+      { '@type': 'ListItem', position: 2, name: 'Tentang Kami', item: `${COMPANY_CONFIG.domain}/tentang-kami` },
+    ],
+  },
+};
+---
+
+<BaseLayout
+  title="Tentang Kami | Solusi CCTV"
+  description="Profil perusahaan, visi, misi, dan nilai kerja Solusi CCTV sebagai penyedia perangkat CCTV dan layanan instalasi sistem keamanan."
+  page="tentang"
+  canonicalPath="/tentang-kami"
+  jsonLd={jsonLd}
+>
+  <main id="konten">
+    <PageHero
+      section="Tentang Kami"
+      title="Tentang"
+      accent="Solusi CCTV"
+      lead="Kami merancang, memasang, dan merawat sistem CCTV untuk rumah dan tempat usaha sesuai kondisi di lapangan."
+      action={{ href: '/layanan', label: 'Kenali layanan kami' }}
+      image="/assets/images/hero/gedung.webp"
+    />
+
+    <section class="c-section">
+      <div class="container split">
+        <div class="stack">
+          <h2 class="c-title">Perencanaan &amp; Instalasi Sistem Keamanan</h2>
+          <p class="c-lead">
+            Solusi CCTV membantu pelanggan rumah, kantor, toko, gudang, hingga kawasan industri menentukan arsitektur
+            kamera, perekam, dan instalasi CCTV sesuai kondisi lapangan serta anggaran.
+          </p>
+          <div class="actions">
+            <a href="/produk" class="btn btn--wa">Rencanakan Sistem</a>
+          </div>
+        </div>
+        <picture><Photo src="/assets/images/services/ruang-kerja.webp" /></picture>
+      </div>
+    </section>
+
+    <section class="c-section c-section--tint">
+      <div class="container">
+        <div class="split" style="align-items: start">
+          <div>
+            <h2 class="c-title" style="font-size: var(--fs-h2)">Visi &amp; Misi</h2>
+            <p class="c-lead" style="margin-bottom: 1.5rem">
+              Menjadi mitra sistem keamanan yang andal untuk berbagai skala lokasi.
+            </p>
+            <ul class="bullet-list">
+              <li>Perangkat CCTV tepat guna sesuai risiko area.</li>
+              <li>Rekomendasi teknis berbasis survei kondisi lokasi.</li>
+              <li>Instalasi jalur kabel rapi dan terlindungi standar.</li>
+              <li>Dukungan teknis &amp; pemeliharaan berkelanjutan.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="c-title" style="font-size: var(--fs-h2)">Nilai Kerja</h2>
+            <ul class="rows" style="margin-top: 1.25rem">
+              <li>
+                <strong>Profesionalisme</strong>Pengerjaan terstruktur sesuai standar teknis pengawasan.
+              </li>
+              <li>
+                <strong>Kepercayaan</strong>Transparan pada rekomendasi perangkat &amp; estimasi biaya.
+              </li>
+              <li>
+                <strong>Kualitas</strong>Andal, jernih, dan rapi di setiap titik pemasangan.
+              </li>
+              <li>
+                <strong>Responsivitas</strong>Sigap mendampingi dari konsultasi hingga maintenance.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="about-infra-grid">
+          <figure class="infra-card" style="margin: 0">
+            <picture><Photo src="/assets/images/products/kamera-putar.webp" /></picture>
+            <figcaption class="infra-card-caption">
+              <h3>Pengawasan Perimeter &amp; Area Terbuka</h3>
+              <p>Unit weatherproof IP67 dan penempatan titik strategis untuk visibilitas siang-malam.</p>
+            </figcaption>
+          </figure>
+          <figure class="infra-card" style="margin: 0">
+            <picture><Photo src="/assets/images/services/rak.webp" /></picture>
+            <figcaption class="infra-card-caption">
+              <h3>Infrastruktur Jaringan &amp; Perekaman Terpusat</h3>
+              <p>Manajemen PoE, NVR multi-channel, dan penyimpanan surveillance 24/7 yang stabil.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <CtaBand variant="tentang" ariaLabel="Konsultasi sistem keamanan" />
+  </main>
+</BaseLayout>
+

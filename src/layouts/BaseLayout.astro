@@ -1,0 +1,81 @@
+---
+import { photoSet } from '../data/photos';
+import '@fontsource-variable/manrope/index.css';
+import '../styles/style.css';
+import '../styles/components.css';
+import '../styles/responsive.css';
+import '../styles/consult.css';
+import '../styles/editorial.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import { COMPANY_CONFIG, type PageKey } from '../data/config';
+
+interface Props {
+  title: string;
+  description: string;
+  page: PageKey;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article' | 'product';
+  ogImage?: string;
+  preloadImage?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  page,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  ogImage = '/assets/images/hero/fasad.webp',
+  preloadImage,
+  jsonLd,
+} = Astro.props;
+
+const baseDomain = COMPANY_CONFIG.domain.replace(/\/$/, '');
+const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const canonicalUrl = `${baseDomain}${cleanPath}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${baseDomain}${ogImage}`;
+const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:site_name" content={COMPANY_CONFIG.name} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+
+    {preloadImage && <link rel="preload" as="image" href={preloadImage} imagesrcset={photoSet(preloadImage)} imagesizes="100vw" type="image/webp" />}
+    {
+      jsonLdItems.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body
+    data-page={page}
+    data-ga4-id={COMPANY_CONFIG.ga4MeasurementId}
+    data-wa-number={COMPANY_CONFIG.whatsapp}
+  >
+    <Header activePage={page} />
+    <slot />
+    <Footer />
+    <FloatingWhatsApp />
+    <script src="../scripts/client.ts"></script>
+  </body>
+</html>
+

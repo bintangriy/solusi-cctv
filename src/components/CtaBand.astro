@@ -1,0 +1,41 @@
+---
+import Photo from './Photo.astro';
+import { CTA_VARIANTS, buildWhatsAppUrl, type CtaVariantKey } from '../data/config';
+
+interface Props {
+  variant: CtaVariantKey;
+  ariaLabel: string;
+}
+
+const { variant, ariaLabel } = Astro.props;
+const item = CTA_VARIANTS[variant];
+const waUrl = buildWhatsAppUrl(item.waMessage);
+---
+
+<section class="invitation" aria-label={ariaLabel}>
+  <Photo class="invitation-photo" src="/assets/images/products/kamera-putar.webp" alt="" />
+  <div class="container">
+    <div class="band-copy">
+      <span class="label">{item.eyebrow}</span>
+      <h2>{item.title}</h2>
+      <p>{item.text}</p>
+    </div>
+    <div class="actions">
+      <a
+        href={waUrl}
+        data-wa-link={variant}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--primary"
+      >
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 11.5a9 9 0 0 1-13.4 7.9L3 21l1.5-4.9A9 9 0 1 1 21 11.5Z"/>
+          <path d="M8 7.5c0 4.6 3.9 8.5 8.5 8.5M8 7.5l1.5 3L9 11m7.5 5-3-1.5-.5.5" stroke-linecap="round"/>
+        </svg>
+        {item.cta}
+      </a>
+      <a href={item.altHref} class="btn btn--outline">{item.altLabel}</a>
+    </div>
+  </div>
+</section>
+

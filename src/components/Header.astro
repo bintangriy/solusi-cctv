@@ -1,0 +1,58 @@
+---
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
+import { COMPANY_CONFIG, NAV_LINKS, WA_TEMPLATES, buildWhatsAppUrl, type PageKey } from '../data/config';
+
+interface Props {
+  activePage: PageKey;
+}
+
+const { activePage } = Astro.props;
+const generalWaUrl = buildWhatsAppUrl(WA_TEMPLATES.general);
+---
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="/" class="brand" aria-label={COMPANY_CONFIG.name}>
+      <img src="/assets/images/logo/navbar.svg" alt="" width="34" height="34" />
+      <span>{COMPANY_CONFIG.name}</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-label="Menu navigasi"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+      </button>
+      <ul class="nav-menu" id="nav-menu">
+        {
+          NAV_LINKS.map(({ key, href, label }) => (
+            <li>
+              <a href={href} class="nav-link" aria-current={key === activePage ? 'page' : undefined}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a
+        href={generalWaUrl}
+        data-wa-link="general"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn--wa btn--sm" aria-label="Konsultasi WhatsApp"
+      >
+        <span>Konsultasi<span class="long"> via WhatsApp</span></span>
+      </a>
+    </div>
+  </div>
+</header>
+

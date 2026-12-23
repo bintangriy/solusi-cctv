@@ -1,0 +1,31 @@
+---
+import Photo from './Photo.astro';
+
+interface Props {
+  section: string;
+  title: string;
+  accent?: string;
+  lead: string;
+  image: string;
+  headingId?: string;
+  action?: { href: string; label: string };
+}
+
+const { section, title, accent, lead, image, headingId = 'page-title', action } = Astro.props;
+---
+
+<header class="opening" aria-labelledby={headingId}>
+  <Photo class="opening-photo" src={image} loading="lazy" fetchpriority="high"
+    sizes="(max-width: 700px) 100vw, 55vw" />
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="opening-path">
+      <a href="/">Beranda</a>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+      <span aria-current="page">{section}</span>
+    </nav>
+    <h1 id={headingId}>{title}{accent && <span> {accent}</span>}</h1>
+    <p>{lead}</p>
+    {action && <a class="opening-action" href={action.href}>{action.label} <span aria-hidden="true">→</span></a>}
+  </div>
+</header>
+

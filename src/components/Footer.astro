@@ -7,64 +7,212 @@ const currentYear = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container">
-    <div class="f-grid">
-      <div>
+    <div class="vk-footer-grid">
+      <div class="vk-footer-brand">
         <a href="/" class="brand" aria-label={COMPANY_CONFIG.name}>
-          <img src="/assets/images/logo/logo.svg" alt="" width="34" height="34" />
+          <img src="/assets/images/logo/logo.svg" alt="" width="30" height="30" />
           <span>{COMPANY_CONFIG.name}</span>
         </a>
         <p class="f-about">
-          Konsultasi, perencanaan, instalasi, dan perawatan sistem CCTV untuk rumah, kantor, toko, gudang, dan industri.
+          Perencanaan, survei lokasi, instalasi rapi, dan perawatan sistem CCTV untuk rumah, kantor, toko, gudang, dan industri.
         </p>
-        <a href="/kontak/" class="footer-link">Hubungi tim kami <span aria-hidden="true">↗</span></a>
       </div>
+
       <div>
         <h2>Layanan</h2>
         <ul class="f-links">
           <li><a href="/produk/#perencana-sistem">Perencana CCTV</a></li>
           <li><a href="/layanan/#survey">Survei &amp; Konsultasi</a></li>
           <li><a href="/layanan/#instalasi">Instalasi CCTV</a></li>
+          <li><a href="/layanan/#konfigurasi">Konfigurasi DVR/NVR</a></li>
           <li><a href="/layanan/#maintenance">Perawatan CCTV</a></li>
           <li><a href="/layanan/#upgrade">Upgrade Sistem</a></li>
         </ul>
       </div>
+
       <div>
-        <h2>Perusahaan</h2>
+        <h2>Jelajahi</h2>
         <ul class="f-links">
           <li><a href="/#lokasi">Solusi lokasi</a></li>
-          <li><a href="/produk/#katalog">Perangkat CCTV</a></li>
+          <li><a href="/produk/#panduan-teknis">Panduan Memilih Kamera</a></li>
           <li><a href="/tentang-kami/">Tentang Kami</a></li>
-          <li><a href="/artikel/">Artikel</a></li>
+          <li><a href="/artikel/">Artikel &amp; Panduan</a></li>
           <li><a href="/kontak/">Kontak</a></li>
         </ul>
       </div>
+
       <div>
-        <h2>Kontak</h2>
+        <h2>Panduan</h2>
+        <ul class="f-links">
+          <li><a href="/artikel/cara-memilih-cctv-untuk-rumah/">Memilih CCTV Rumah</a></li>
+          <li><a href="/artikel/perbedaan-cctv-analog-dan-ip-camera/">Analog vs IP Camera</a></li>
+          <li><a href="/artikel/perbedaan-dvr-dan-nvr/">Perbedaan DVR &amp; NVR</a></li>
+          <li><a href="/#faq">Pertanyaan Umum</a></li>
+        </ul>
+      </div>
+
+      <div class="vk-footer-contact">
+        <h2>Hubungi Tim Teknis</h2>
         <ul class="f-contact">
           <li>
             <b>WhatsApp</b>
             <a href={generalWaUrl} data-wa-link="general" target="_blank" rel="noopener noreferrer">
-              {import.meta.env.PUBLIC_WHATSAPP_NUMBER ? '+' + COMPANY_CONFIG.whatsapp.replace(/\D/g, '') : 'Chat via WhatsApp ↗'}
+              {COMPANY_CONFIG.whatsappDisplay}
             </a>
           </li>
           <li>
             <b>Email</b>
             <a href={`mailto:${COMPANY_CONFIG.email}`}>{COMPANY_CONFIG.email}</a>
           </li>
-          {!COMPANY_CONFIG.address.includes('Placeholder') && (
-            <li><b>Alamat</b><span>{COMPANY_CONFIG.address}</span></li>
-          )}
           <li>
             <b>Jam operasional</b>
             <span>{COMPANY_CONFIG.operatingHours}</span>
           </li>
         </ul>
+        <a
+          href={generalWaUrl}
+          data-wa-link="general"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--primary btn--sm vk-footer-cta"
+        >
+          Konsultasi WhatsApp
+        </a>
       </div>
     </div>
+
     <div class="f-bottom">
-      <span>&copy; <span data-year>{currentYear}</span> {COMPANY_CONFIG.name}</span>
-      <a href="/kebijakan-privasi/">Kebijakan Privasi</a>
+      <span>&copy; <span data-year>{currentYear}</span> {COMPANY_CONFIG.name}. Seluruh hak cipta dilindungi.</span>
+      <div class="f-bottom-links">
+        <a href="/kebijakan-privasi/">Kebijakan Privasi</a>
+        <a href="#top" class="to-top">
+          Kembali ke atas
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5m-6 6 6-6 6 6" />
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 </footer>
 
+<style>
+  .site-footer {
+    background: var(--vk-white);
+    color: var(--vk-text);
+    border-top: 1px solid #e3eaef;
+    padding-top: clamp(3rem, 5.5vw, 4.75rem);
+  }
+  .vk-footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 0.95fr 1fr 1.25fr;
+    gap: clamp(1.75rem, 3vw, 2.75rem);
+    align-items: start;
+  }
+  .site-footer .brand {
+    color: var(--vk-ink);
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .f-about {
+    margin-top: 0.9rem;
+    max-width: 28ch;
+    color: var(--vk-muted);
+    font-size: 0.875rem;
+    line-height: 1.62;
+  }
+  .site-footer h2 {
+    margin: 0 0 0.95rem;
+    font-size: 0.84375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--vk-ink);
+  }
+  .f-links {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .f-links a {
+    display: inline-block;
+    padding-block: 0.28rem;
+    font-size: 0.875rem;
+    color: var(--vk-muted);
+  }
+  .f-links a:hover {
+    color: var(--vk-accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .f-contact {
+    display: grid;
+    gap: 0.65rem;
+    margin-bottom: 1.15rem;
+  }
+  .f-contact li {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--vk-muted);
+  }
+  .f-contact b {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #52626f;
+    margin-bottom: 0.05rem;
+  }
+  .f-contact a {
+    padding: 0;
+    color: var(--vk-ink);
+    font-weight: 600;
+  }
+  .f-contact a:hover {
+    color: var(--vk-accent-ink);
+    text-decoration: underline;
+  }
+  .vk-footer-cta {
+    width: auto;
+    min-height: 42px;
+    padding-inline: 1.35rem;
+  }
+  .f-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+    padding-block: 1.35rem 2rem;
+    border-top: 1px solid #e3eaef;
+    font-size: 0.8125rem;
+    color: var(--vk-muted);
+  }
+  .f-bottom-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .f-bottom a { color: var(--vk-muted); }
+  .f-bottom a:hover { color: var(--vk-ink); text-decoration: underline; }
+  .to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--vk-ink);
+  }
+
+  @media (max-width: 1120px) {
+    .vk-footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .vk-footer-brand { grid-column: 1 / -1; }
+    .f-about { max-width: 52ch; }
+  }
+  @media (max-width: 700px) {
+    .vk-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
+    .vk-footer-contact { grid-column: 1 / -1; }
+    .vk-footer-cta { width: 100%; }
+    .f-links a { display: flex; align-items: center; min-height: 40px; }
+    .f-bottom { flex-direction: column; align-items: flex-start; padding-bottom: 2.5rem; }
+  }
+</style>

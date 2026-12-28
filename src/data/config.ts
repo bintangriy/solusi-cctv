@@ -1,3 +1,14 @@
+// Only use photographs and broad location names cleared for public display.
+export interface InstallationProject {
+  photo: string;
+  alt: string;
+  building: string;
+  area: string;
+  cameras: number;
+  equipment: string;
+  solution: string;
+}
+
 export interface Testimonial {
   quote: string;
   name: string;
@@ -14,6 +25,7 @@ export const COMPANY_CONFIG = {
   email: 'info@solusi-cctv.com',
   address: 'Jl. Contoh Perkantoran No. 12, Jakarta (Placeholder Alamat Perusahaan)',
   operatingHours: 'Senin - Sabtu, 08.30 - 17.30 WIB',
+  projects: [] as InstallationProject[],
   testimonials: [] as Testimonial[],
   social: {
     instagram: 'https://instagram.com/solicicctv.placeholder',
@@ -30,10 +42,6 @@ export function buildWhatsAppUrl(message: string, whatsappNumber = COMPANY_CONFI
 export const WA_TEMPLATES = {
   general:
     'Halo tim Solusi CCTV, saya ingin konsultasi kebutuhan sistem CCTV. Mohon informasi rekomendasi perangkat, perkiraan titik kamera, dan jasa instalasinya.',
-  product: (productName: string, locationType?: string) => {
-    const loc = locationType ? ` untuk lokasi ${locationType}` : '';
-    return `Halo tim Solusi CCTV, saya ingin konsultasi mengenai solusi ${productName}${loc}. Mohon informasi rekomendasi penempatan, perkiraan titik kamera, ketersediaan, dan penawaran instalasinya.`;
-  },
   scenario: (scenarioName: string) =>
     `Halo tim Solusi CCTV, saya ingin konsultasi solusi CCTV untuk lokasi ${scenarioName}. Mohon rekomendasi titik pantau, jenis kamera yang sesuai, dan estimasi jasa instalasinya.`,
   planner: ({
@@ -41,13 +49,15 @@ export const WA_TEMPLATES = {
     points,
     need,
     system,
+    recorder,
   }: {
     location: string;
     points: string;
     need: string;
     system: string;
+    recorder: string;
   }) =>
-    `Halo tim Solusi CCTV, saya ingin konsultasi perencanaan sistem CCTV:\n- Jenis Lokasi: ${location}\n- Perkiraan Jumlah Titik: ${points}\n- Kebutuhan: ${need}\n- Rekomendasi Awal: ${system}\n\nMohon informasi jadwal survei lokasi dan estimasi penawarannya.`,
+    `Halo tim Solusi CCTV, saya ingin konsultasi perencanaan sistem CCTV:\n- Jenis Lokasi: ${location}\n- Perkiraan Jumlah Titik: ${points}\n- Kebutuhan: ${need}\n- Rekomendasi Awal: ${system}\n- Perekam: ${recorder}\n\nMohon informasi jadwal survei lokasi dan estimasi penawarannya.`,
   service: (serviceName: string) =>
     `Halo tim Solusi CCTV, saya tertarik dengan layanan ${serviceName}. Mohon informasi mengenai proses kerja, survei lokasi, dan estimasi biayanya.`,
   quote:

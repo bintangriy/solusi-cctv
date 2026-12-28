@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan memilih CCTV · Pratinjau interaktif</title>
+<style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2')}
+*{box-sizing:border-box}
+:root{font-family:Manrope,system-ui,sans-serif;color:#09131b;background:#eaeff3;--blue:#00658c;--line:#d5dde4;--muted:#465867}
+body{margin:0;min-height:100svh;display:grid;align-content:center}
+main{width:min(1208px,100% - clamp(40px,9vw,112px));margin:auto;padding:clamp(44px,6vw,84px) 0}
+button,a{color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #0076a3;outline-offset:4px}
+svg{flex:none;width:21px;height:21px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none}
+.symbols{display:none}
+header{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.kicker{display:flex;align-items:center;gap:9px;color:var(--blue);font-size:14px;font-weight:700;margin:0 0 12px}
+h1,h2,p,dl,dd,figure{margin:0}
+h1,h2{font-weight:650;letter-spacing:-.04em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,3vw,43px)}
+.locations{display:flex;align-items:center;gap:4px;padding:4px;border-radius:40px;background:white}
+.locations button,.mode button{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:650;min-height:44px;border-radius:30px;transition:background .2s,color .2s}
+.locations button{padding:0 clamp(14px,1.4vw,20px);color:#33424e}
+.locations button:hover{background:#eaeff3}
+.locations button[aria-pressed=true]{background:#14374b;color:white}
+.locations svg{width:19px}
+.demo{display:grid;grid-template-columns:57.5% 1fr;grid-template-rows:minmax(500px,auto);overflow:hidden;border-radius:22px;background:white}
+.viewer{position:relative;isolation:isolate;overflow:hidden;min-height:100%;width:100%;background:#132933;color:#fff;align-self:center;aspect-ratio:1.48}
+.viewer img,.viewer::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.viewer img{transform-origin:0 0;transition:transform 680ms cubic-bezier(.22,1,.36,1),opacity .25s;opacity:0}
+.viewer img.current{opacity:1}
+.viewer [data-photo=gudang]{object-position:74% 50%}
+.viewer [data-photo=industri]{object-position:32% 50%}
+.viewer.detail img.current{transform:scale(3) translate(calc(-1 * var(--left)),calc(-1 * var(--top)))}
+.viewer::after{content:"";background:linear-gradient(180deg,#06141e69,transparent 24%,transparent 67%,#04101eb3)}
+.tag,.mode{position:absolute;z-index:2;display:flex;align-items:center;background:rgba(4,20,31,.78);backdrop-filter:blur(16px);border-radius:40px}
+.tag{top:22px;left:24px;gap:8px;padding:8px 14px;font-size:13px;font-weight:600}
+.tag svg{width:16px;height:16px}
+.mode{bottom:24px;left:50%;transform:translateX(-50%);padding:4px;gap:2px;white-space:nowrap;border:1px solid #ffffff4d}
+.mode button{min-height:42px;padding:0 18px}
+.mode button:hover{background:#ffffff22}
+.mode button[aria-pressed=true]{background:white;color:#0a1b25}
+.mode button svg{width:19px;height:19px}
+.viewer button:focus-visible{outline-color:#94ecff}
+.focus{position:absolute;z-index:1;left:var(--left);top:var(--top);width:calc(100% / 3);height:calc(100% / 3);background:#1599d222;box-shadow:0 0 0 1px #fff7 inset,0 0 0 1500px #04162027;display:grid;place-items:center;transition:opacity .2s}
+.focus[hidden]{display:none}
+.focus:hover{background:#1599d245}
+.focus i{position:absolute;height:20px;width:20px;border:solid #a1ecff;border-width:3px 0 0 3px;filter:drop-shadow(0 1px 3px #05132391)}
+.focus i:nth-child(1){left:0;top:0}
+.focus i:nth-child(2){right:0;top:0;transform:rotate(90deg)}
+.focus i:nth-child(3){right:0;bottom:0;transform:rotate(180deg)}
+.focus i:nth-child(4){left:0;bottom:0;transform:rotate(270deg)}
+.focus span{background:#fff;display:grid;place-items:center;width:42px;height:42px;box-shadow:0 0 0 7px #9eeafe69,0 2px 10px #09131b44;color:#14374b;border-radius:50%;transition:transform .2s}
+.focus:hover span{transform:scale(1.1)}
+article{align-self:center;padding:clamp(28px,3.6vw,52px)}
+h2{font-size:clamp(26px,2.28vw,33px)}
+#why{color:var(--muted);font-size:16px;line-height:1.65;margin-top:14px;text-wrap:pretty}
+dl{margin:24px 0 20px;padding:24px 0;display:grid;gap:20px;border-block:1px solid var(--line)}
+dl div{padding-left:34px;position:relative}
+dt{font-size:13px;color:var(--muted);font-weight:500}
+dt svg{position:absolute;top:1px;left:0;width:22px;height:22px;color:var(--blue)}
+dd{margin-top:4px;font-weight:650;font-size:16px;line-height:1.45;text-wrap:pretty}
+a{display:inline-flex;align-items:center;text-decoration:none;gap:10px;color:var(--blue);font-size:15px;font-weight:700;min-height:36px}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+a svg{transition:transform .2s}
+a:hover svg{transform:translateX(4px)}
+.note{display:flex;gap:8px;align-items:flex-start;margin-top:18px;color:var(--muted);font-size:13px;line-height:1.6}
+.note svg{width:16px;height:16px;margin-top:2px}
+@media (min-width:901px) and (max-width:1160px){
+ header{gap:22px;margin-bottom:28px}
+ h1{font-size:clamp(30px,3vw,36px)}
+ .locations button{padding:0 12px;font-size:13px}
+ .demo{grid-template-columns:54% 1fr;grid-template-rows:minmax(432px,auto)}
+ article{padding:28px}
+ #why,dd{font-size:15px}
+ dl{gap:16px;margin:18px 0 14px;padding:18px 0}
+}
+@media(max-width:900px){
+ body{align-content:start}
+ main{max-width:670px}
+ header{margin-bottom:22px}
+ .demo{display:block}
+ .viewer{aspect-ratio:1.55;min-height:0}
+ .locations{width:100%;gap:0}
+ .locations button{flex:1;padding:0}
+}
+@media(max-width:560px){
+ main{width:calc(100% - 36px);padding:34px 0}
+ h1{font-size:clamp(28px,7.6vw,34px)}
+ .kicker{font-size:13px;margin-bottom:9px}
+ header{gap:21px;margin-bottom:18px}
+ .demo{border-radius:16px}
+ .locations button{flex-direction:column;gap:4px;font-size:12px;min-height:56px;border-radius:12px}
+ .locations{border-radius:16px}
+ .viewer{aspect-ratio:1.32}
+ .tag{top:12px;left:13px;font-size:11px;padding:6px 10px;gap:6px}
+ .mode{bottom:12px;max-width:96%;padding:3px}
+ .mode button{font-size:12px;min-height:38px;padding:0 12px;gap:6px}
+ .mode button svg{width:16px}
+ .focus span{width:32px;height:32px;box-shadow:0 0 0 4px #9eeafe69}
+ .focus svg{width:17px}
+ .focus i{width:14px;height:14px;border-width:2px 0 0 2px}
+ article{padding:23px 20px 16px}
+ h2{font-size:24px}
+ #why,dd{font-size:14px}
+ #why{margin-top:10px}
+ dl{margin:17px 0 12px;padding:17px 0;gap:14px}
+ dt,.note{font-size:12px}
+ a{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="lens" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m0 8v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3m0-8V5a2 2 0 0 0-2-2h-3"/><circle cx="12" cy="12" r="4.5"/></symbol>
+ <symbol id="wide" viewBox="0 0 24 24"><path d="M3 5q9 3 18 0v14q-9-3-18 0z"/><path d="M7 12h10M9 10l-2 2 2 2m6-4 2 2-2 2"/></symbol>
+ <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6m-3-3v6"/></symbol>
+</svg>
+<main>
+<header>
+ <div>
+  <p class="kicker"><svg aria-hidden="true"><use href="#lens"/></svg>Panduan memilih CCTV</p>
+  <h1>Coba sudut pandang kamera</h1>
+ </div>
+ <div class="locations" role="group" aria-label="Lokasi">
+  <button data-place="retail" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11v10h16V11M5 3h14l3 6a3.3 3.3 0 0 1-6.6 0 3.4 3.4 0 0 1-6.8 0A3.3 3.3 0 0 1 2 9ZM9 21v-6h6v6"/></svg>Toko</button>
+  <button data-place="rumah" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-6v-7H9v7H3Z"/></svg>Rumah</button>
+  <button data-place="gudang" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-4 10 4v14H2ZM6 21V10h12v11M6 14h12M6 17h12"/></svg>Gudang</button>
+  <button data-place="industri" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21V10l7-4v5l6-4v5h5v9zM17 12l.7-9h2.6l.7 9M7 16v1m4-1v1m4-1v1"/></svg>Pabrik</button>
+ </div>
+</header>
+<div class="demo">
+ <figure class="viewer" aria-label="Simulasi sudut pandang">
+  <img class="current" data-photo="retail" src="../../public/assets/images/locations/retail.webp" alt="Meja pajang dan rak pakaian di toko">
+  <img data-photo="rumah" src="../../public/assets/images/locations/rumah.webp" alt="Jalan setapak menuju pintu depan rumah">
+  <img data-photo="gudang" src="../../public/assets/images/locations/gudang.webp" alt="Deretan rak penyimpanan di gudang">
+  <img data-photo="industri" src="../../public/assets/images/locations/industri.webp" alt="Mesin dan jalur kerja di area produksi">
+  <div class="tag"><svg aria-hidden="true"><use href="#lens"/></svg>Simulasi</div>
+  <button class="focus" aria-label="Lihat detail area yang ditandai"><i></i><i></i><i></i><i></i><span><svg aria-hidden="true"><use href="#zoom"/></svg></span></button>
+  <div role="group" aria-label="Sudut pandang" class="mode">
+   <button aria-pressed="true"><svg aria-hidden="true"><use href="#wide"/></svg>Area luas</button>
+   <button aria-pressed="false"><svg aria-hidden="true"><use href="#zoom"/></svg>Fokus detail</button>
+  </div>
+ </figure>
+ <article aria-live="polite" aria-atomic="true">
+  <h2 id="title"></h2>
+  <p id="why"></p>
+  <dl>
+   <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 3 15 4-2 7-15-4ZM17 9l5 .3-1.5 6L15.8 13M8 12l-1.5 5 10 2.5M17 16v6"/></svg>Pilihan kamera</dt><dd id="camera"></dd></div>
+   <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Posisi pemasangan</dt><dd id="position"></dd></div>
+  </dl>
+  <a id="plan"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+ </article>
+</div>
+<p class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>Simulasi ini memakai potongan foto. Cakupan dan ketajaman rekaman bergantung pada lensa, jarak, dan kondisi lokasi.</p>
+</main>
+<script>
+const cases = {
+ retail: {
+  label: 'toko', center:[69,50],
+  views:[
+   ['Pantau seluruh area toko','Meja pajang dan rak pakaian terlihat bersamaan. Coba perbesar rak untuk melihat bagian toko yang keluar dari bingkai.','Dome atau turret dengan lensa lebar','Di sudut plafon, menghadap lorong utama'],
+   ['Amati satu rak pakaian','Aktivitas di depan rak lebih mudah diamati. Meja di sebelah kiri kini berada di luar bingkai.','Kamera dengan lensa yang bisa diatur','Di seberang rak, menghadap pakaian']
+  ]},
+ rumah: {
+  label:'rumah', center:[49,56],
+  views:[
+   ['Pantau halaman depan','Anda bisa melihat jalur menuju teras dan kedua sisi pintu sekaligus. Tamu di depan pintu tampak lebih kecil.','Kamera luar ruang berlensa lebar','Di bawah atap, menghadap jalur masuk'],
+   ['Fokus pada pintu depan','Pintu memenuhi bingkai sehingga tamu terlihat lebih besar. Sebagian jalur masuk kini di luar pandangan.','Kamera luar ruang bersudut sempit','Di teras, menghadap tamu yang datang']
+  ]},
+ gudang: {
+  label:'gudang', center:[68,24],
+  views:[
+   ['Pantau deretan rak','Beberapa rak masuk dalam satu bingkai. Anda bisa melihat perpindahan barang, tetapi tanda pada tiap rak tampak kecil.','Kamera tetap dengan lensa lebar','Di ujung lorong, menghadap deretan rak'],
+   ['Fokus pada label rak','Label rak H tampak lebih besar. Sebagian besar rak di sebelah kiri tidak lagi masuk dalam bingkai.','Kamera dengan lensa yang bisa diatur','Di seberang rak, menghadap langsung ke label']
+  ]},
+ industri: {
+  label:'pabrik', center:[32,61],
+  views:[
+   ['Pantau area produksi','Mesin dan jalur di sebelah kanan terlihat bersamaan. Detail pada masing-masing mesin tampak kecil.','Kamera tetap dengan lensa lebar','Di atas jalur kerja, menghadap area produksi'],
+   ['Amati satu mesin','Bagian mesin tampak lebih besar. Jalur di sisi kanan kini berada di luar bingkai.','Kamera dengan lensa yang bisa diatur','Di sisi mesin, tanpa penghalang']
+  ]}
+};
+const get=s=>document.querySelector(s);
+const places=[...document.querySelectorAll('[data-place]')];
+const modes=[...document.querySelectorAll('.mode button')];
+const viewer=get('.viewer');
+let place=places.find(b=>b.dataset.place===new URLSearchParams(location.search).get('solusi'))?.dataset.place || 'retail';
+let detail=0;
+function render(){
+ const item=cases[place];
+ const [title,why,camera,position]=item.views[detail];
+ places.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.place===place)));
+ modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===detail)));
+ for(const img of viewer.querySelectorAll('img')){
+   const active=img.dataset.photo===place;
+   img.classList.toggle('current',active);
+   img.setAttribute('aria-hidden',String(!active));
+ }
+ viewer.style.setProperty('--left',item.center[0]-100/6+'%');
+ viewer.style.setProperty('--top',item.center[1]-100/6+'%');
+ viewer.classList.toggle('detail',Boolean(detail));
+ get('.focus').hidden=Boolean(detail);
+ get('#title').textContent=title;
+ get('#why').textContent=why;
+ get('#camera').textContent=camera;
+ get('#position').textContent=position;
+ get('#plan span').textContent='Rencanakan CCTV untuk '+item.label;
+ get('#plan').href='http://127.0.0.1:4321/produk/?solusi='+place+'#perencana-sistem';
+}
+places.forEach(button=>button.onclick=()=>{
+ if (place===button.dataset.place) return;
+ place=button.dataset.place;
+ detail=0;
+ render();
+});
+modes.forEach((button,i)=>button.onclick=()=>{detail=i;render()});
+get('.focus').onclick=()=>{detail=1;render();modes[1].focus({preventScroll:true})};
+render();
+</script>
+</body>
+</html>

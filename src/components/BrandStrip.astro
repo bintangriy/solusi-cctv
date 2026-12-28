@@ -1,0 +1,85 @@
+---
+const brands = [
+  { name: 'Hikvision', file: 'hikvision.png', width: 154, height: 20 },
+  { name: 'Dahua', file: 'dahua.png', width: 112, height: 34 },
+  { name: 'Ezviz', file: 'ezviz.svg', width: 126, height: 32 },
+  { name: 'HiLook', file: 'hilook.svg', width: 101, height: 41 },
+  { name: 'Imou', file: 'imou.png', width: 102, height: 24 },
+];
+---
+
+<section class="vk-brands" aria-label="Merek perangkat yang didukung">
+  <div class="container vk-brands-inner">
+    <p class="vk-brands-label">Merek perangkat yang kami tangani</p>
+    <div class="vk-brands-row">
+      {brands.map(({ name, file, width, height }) => (
+        <span>
+          <img src={'/assets/images/brands/' + file} alt={name} width={width} height={height} />
+        </span>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .vk-brands {
+    background: var(--vk-white);
+    border-bottom: 1px solid #e6edf2;
+    padding-block: clamp(1.5rem, 2.6vw, 2.25rem);
+  }
+  .vk-brands-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+  }
+  .vk-brands-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--vk-muted);
+    white-space: nowrap;
+    padding-right: 2rem;
+    border-right: 1px solid var(--vk-border);
+  }
+  .vk-brands-row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem clamp(1.25rem, 3vw, 2.75rem);
+  }
+  .vk-brands-row span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 0.25rem;
+  }
+  .vk-brands-row img {
+    height: 26px;
+    width: auto;
+    max-width: 136px;
+    object-fit: contain;
+    filter: grayscale(1) contrast(0.82);
+    opacity: 0.78;
+    transition: filter 220ms ease, opacity 220ms ease;
+  }
+  .vk-brands-row img[alt="Hikvision"] { height: 20px; }
+  .vk-brands-row img[alt="HiLook"] { height: 32px; }
+  .vk-brands-row img[alt="Imou"] { height: 22px; }
+  @media (max-width: 960px) {
+    .vk-brands-inner { flex-direction: column; align-items: stretch; gap: 1rem; }
+    .vk-brands-label { border-right: 0; padding-right: 0; text-align: center; }
+    .vk-brands-row { flex-wrap: wrap; justify-content: center; gap: 0.75rem 2rem; }
+  }
+  @media (max-width: 520px) {
+    .vk-brands-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.35rem 1.25rem;
+    }
+    .vk-brands-row span { grid-column: span 2; }
+    .vk-brands-row span:nth-last-child(2) { grid-column: 2 / span 2; }
+    .vk-brands-row img { max-height: 24px; max-width: 100%; }
+  }
+</style>

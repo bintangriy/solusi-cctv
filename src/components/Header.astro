@@ -1,8 +1,6 @@
 ---
-import '@fontsource/ibm-plex-sans/latin-500.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
-import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
-import { COMPANY_CONFIG, NAV_LINKS, WA_TEMPLATES, buildWhatsAppUrl, type PageKey } from '../data/config';
+import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl, type PageKey } from '../data/config';
+import { ARTICLES_DATA } from '../data/articles';
 
 interface Props {
   activePage: PageKey;
@@ -10,14 +8,36 @@ interface Props {
 
 const { activePage } = Astro.props;
 const generalWaUrl = buildWhatsAppUrl(WA_TEMPLATES.general);
+
+const locationTiles = [
+  { title: 'Rumah & Ruko', desc: 'Pagar, teras & garasi', href: '/produk/?solusi=rumah#perencana-sistem', icon: 'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3v-10.5Z' },
+  { title: 'Perkantoran', desc: 'Lobi, koridor & arsip', href: '/produk/?solusi=perkantoran#perencana-sistem', icon: 'M4 21V4h10v17m0-11h6v11M8 8h2m-2 4h2m-2 4h2m6-2h2m-2 4h2M2 21h20' },
+  { title: 'Retail & Toko', desc: 'Kasir & pintu masuk', href: '/produk/?solusi=retail#perencana-sistem', icon: 'M4 11v10h16V11M2 11l2-7h16l2 7a3.3 3.3 0 0 1-6.6 0 3.4 3.4 0 0 1-6.8 0A3.3 3.3 0 0 1 2 11Z' },
+  { title: 'Gudang & Logistik', desc: 'Bongkar muat & rak', href: '/produk/?solusi=gudang#perencana-sistem', icon: 'M2 21V8l10-5 10 5v13h-4V12H6v9H2Zm4-5h12m-12 3h12' },
+  { title: 'Gedung Komersial', desc: 'Parkir & multi-lantai', href: '/produk/?solusi=gedung#perencana-sistem', icon: 'M3 21h18M5 21V9h6v12m0-12V3h8v18m-5-13h2m-2 4h2m-2 4h2' },
+  { title: 'Industri & Pabrik', desc: 'Gerbang & jalur produksi', href: '/produk/?solusi=industri#perencana-sistem', icon: 'M3 21V5h4l1 8 6-4v4l7-4v12H3Zm4-4h2m3 0h2' },
+];
+
+const serviceTiles = [
+  { title: 'Survei & Konsultasi', desc: 'Pemetaan titik & jalur kabel', href: '/layanan/#survey', icon: 'M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3Zm0 0v15m6-12v15' },
+  { title: 'Instalasi CCTV', desc: 'Pemasangan rapi & pelindung kabel', href: '/layanan/#instalasi', icon: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5 2-3Z' },
+  { title: 'Konfigurasi DVR/NVR', desc: 'Harddisk, jadwal & hak akses', href: '/layanan/#konfigurasi', icon: 'M4 6h16v5H4V6Zm0 7h16v5H4v-5Zm4-4.5h.01M8 15.5h.01' },
+  { title: 'Integrasi Smartphone', desc: 'Live view & playback dari HP', href: '/layanan/#smartphone', icon: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm5 14h.01' },
+  { title: 'Maintenance & Perbaikan', desc: 'Cek rutin & penanganan gangguan', href: '/layanan/#maintenance', icon: 'M12 3 4 7v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7l-8-4Zm-2.5 9.2 1.8 1.8 3.7-4' },
+  { title: 'Upgrade Sistem Lama', desc: 'Tingkatkan resolusi & jalur lama', href: '/layanan/#upgrade', icon: 'M12 19V5m-6 6 6-6 6 6' },
+];
+
+const featuredArticle = ARTICLES_DATA[0];
+const otherArticles = ARTICLES_DATA.slice(1);
 ---
 
-<header class="site-header">
+<header class="site-header" data-mega-header>
   <div class="container navbar">
     <a href="/" class="brand" aria-label={COMPANY_CONFIG.name}>
-      <img src="/assets/images/logo/navbar.svg" alt="" width="34" height="34" />
+      <img src="/assets/images/logo/logo.svg" alt="" width="30" height="30" />
       <span>{COMPANY_CONFIG.name}</span>
     </a>
+
     <nav class="nav" aria-label="Navigasi utama">
       <button
         type="button"
@@ -26,33 +46,966 @@ const generalWaUrl = buildWhatsAppUrl(WA_TEMPLATES.general);
         aria-expanded="false"
         aria-controls="nav-menu"
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M3 6h18M3 12h18M3 18h18" />
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 7h18M3 12h18M3 17h18" />
+          <path d="M5 5l14 14M19 5 5 19" />
         </svg>
       </button>
+
       <ul class="nav-menu" id="nav-menu">
-        {
-          NAV_LINKS.map(({ key, href, label }) => (
-            <li>
-              <a href={href} class="nav-link" aria-current={key === activePage ? 'page' : undefined}>
-                {label}
-              </a>
-            </li>
-          ))
-        }
+        <li>
+          <a href="/" class="nav-link" aria-current={activePage === 'beranda' ? 'page' : undefined}>
+            Beranda
+          </a>
+        </li>
+
+        <li class="nav-item--has-menu" data-nav-item="produk">
+          <div class="nav-split">
+            <a
+              href="/produk/"
+              class="nav-link"
+              aria-current={activePage === 'produk' ? 'page' : undefined}
+              data-mega-link="produk"
+            >
+              Rencanakan CCTV
+            </a>
+            <button
+              type="button"
+              class="nav-chevron-btn"
+              aria-expanded="false"
+              aria-controls="mega-produk"
+              aria-label="Buka submenu Rencanakan CCTV"
+              data-mega-trigger="produk"
+            >
+              <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+          <div class="mobile-sub" data-mobile-sub="produk">
+            <div>
+              <a href="/produk/#perencana-sistem">Perencana 4 Langkah</a>
+              <a href="/produk/#panduan-teknis">Panduan Memilih Kamera</a>
+              <a href="/produk/?solusi=rumah#perencana-sistem">Solusi Rumah &amp; Ruko</a>
+              <a href="/produk/?solusi=gudang#perencana-sistem">Solusi Gudang &amp; Pabrik</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav-item--has-menu" data-nav-item="layanan">
+          <div class="nav-split">
+            <a
+              href="/layanan/"
+              class="nav-link"
+              aria-current={activePage === 'layanan' ? 'page' : undefined}
+              data-mega-link="layanan"
+            >
+              Layanan
+            </a>
+            <button
+              type="button"
+              class="nav-chevron-btn"
+              aria-expanded="false"
+              aria-controls="mega-layanan"
+              aria-label="Buka submenu Layanan"
+              data-mega-trigger="layanan"
+            >
+              <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+          <div class="mobile-sub" data-mobile-sub="layanan">
+            <div>
+              <a href="/layanan/">Semua Layanan</a>
+              {serviceTiles.map((s) => <a href={s.href}>{s.title}</a>)}
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <a href="/tentang-kami/" class="nav-link" aria-current={activePage === 'tentang' ? 'page' : undefined}>
+            Tentang Kami
+          </a>
+        </li>
+
+        <li class="nav-item--has-menu" data-nav-item="artikel">
+          <div class="nav-split">
+            <a
+              href="/artikel/"
+              class="nav-link"
+              aria-current={activePage === 'artikel' ? 'page' : undefined}
+              data-mega-link="artikel"
+            >
+              Artikel
+            </a>
+            <button
+              type="button"
+              class="nav-chevron-btn"
+              aria-expanded="false"
+              aria-controls="mega-artikel"
+              aria-label="Buka submenu Artikel"
+              data-mega-trigger="artikel"
+            >
+              <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+          <div class="mobile-sub" data-mobile-sub="artikel">
+            <div>
+              <a href="/artikel/">Semua Artikel &amp; Panduan</a>
+              {ARTICLES_DATA.map((a) => <a href={`/artikel/${a.slug}/`}>{a.title}</a>)}
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <a href="/kontak/" class="nav-link" aria-current={activePage === 'kontak' ? 'page' : undefined}>
+            Kontak
+          </a>
+        </li>
       </ul>
     </nav>
+
     <div class="nav-actions">
+      <a href="/produk/#perencana-sistem" class="btn btn--outline btn--sm nav-plan">
+        Rencanakan
+      </a>
       <a
         href={generalWaUrl}
         data-wa-link="general"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn--wa btn--sm" aria-label="Konsultasi WhatsApp"
+        class="btn btn--primary btn--sm nav-cta"
+        aria-label="Konsultasi WhatsApp"
       >
-        <span>Konsultasi<span class="long"> via WhatsApp</span></span>
+        Konsultasi
       </a>
     </div>
   </div>
+
+  <!-- Verkada-style Desktop Mega-Menu Surface -->
+  <div class="vk-mega-surface" id="vk-mega-surface" aria-hidden="true">
+    <div class="container vk-mega-container">
+      <!-- PANEL 1: Rencanakan CCTV -->
+      <div class="vk-mega-panel" id="mega-produk" data-mega-panel="produk" hidden>
+        <div class="vk-mega-sidebar">
+          <p class="vk-mega-group">Perencanaan</p>
+          <a href="/produk/#perencana-sistem" class="vk-mega-cat is-current">Perencana CCTV</a>
+          <a href="/produk/#panduan-teknis" class="vk-mega-cat">Panduan Memilih Kamera</a>
+          <a href="/#lokasi" class="vk-mega-cat">Solusi Lokasi</a>
+          <a href="/kontak/" class="vk-mega-all">Jadwalkan survei →</a>
+        </div>
+
+        <div class="vk-mega-content">
+          <div class="vk-mega-subpanel is-current">
+            <a href="/produk/#perencana-sistem" class="vk-mega-overview">
+              <div>
+                <strong>Perencana 4 Langkah</strong>
+                <p>Pilih lokasi dan perkiraan titik untuk rekomendasi sistem awal.</p>
+              </div>
+              <div class="vk-overview-preview">
+                <img src="/assets/images/services/denah-640.webp" alt="" width="240" height="150" loading="lazy" />
+              </div>
+            </a>
+            <div class="vk-mega-tiles">
+              {locationTiles.map((item) => (
+                <a href={item.href} class="vk-mega-tile">
+                  <span>
+                    <strong>{item.title}</strong>
+                    <small>{item.desc}</small>
+                  </span>
+                  <span class="vk-tile-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d={item.icon} />
+                    </svg>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- PANEL 2: Layanan -->
+      <div class="vk-mega-panel" id="mega-layanan" data-mega-panel="layanan" hidden>
+        <div class="vk-mega-sidebar">
+          <p class="vk-mega-group">Jasa Teknis</p>
+          <a href="/layanan/" class="vk-mega-cat is-current">Semua Layanan</a>
+          <a href="/#alur" class="vk-mega-cat">Alur 5 Tahap Kerja</a>
+
+          <p class="vk-mega-group">Aksi Cepat</p>
+          <a href="/kontak/" class="vk-mega-cat">Jadwalkan Survei</a>
+          <a
+            href={generalWaUrl}
+            data-wa-link="general"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="vk-mega-all"
+          >
+            Chat WhatsApp ↗
+          </a>
+        </div>
+
+        <div class="vk-mega-content">
+          <div class="vk-mega-subpanel is-current">
+            <a href="/layanan/" class="vk-mega-overview">
+              <div>
+                <strong>Layanan Menyeluruh</strong>
+                <p>Dari survei titik kamera, instalasi rapi, hingga perawatan berkala.</p>
+              </div>
+              <div class="vk-overview-preview">
+                <img src="/assets/images/services/instalasi-640.webp" alt="" width="240" height="150" loading="lazy" />
+              </div>
+            </a>
+            <div class="vk-mega-tiles">
+              {serviceTiles.map((item) => (
+                <a href={item.href} class="vk-mega-tile">
+                  <span>
+                    <strong>{item.title}</strong>
+                    <small>{item.desc}</small>
+                  </span>
+                  <span class="vk-tile-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d={item.icon} />
+                    </svg>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: Artikel & Panduan -->
+      <div class="vk-mega-panel" id="mega-artikel" data-mega-panel="artikel" hidden>
+        <div class="vk-mega-sidebar">
+          <p class="vk-mega-group">Sumber Belajar</p>
+          <a href="/artikel/" class="vk-mega-cat is-current">Semua Panduan</a>
+          <a href="/#faq" class="vk-mega-cat">Pertanyaan Umum (FAQ)</a>
+          <a href="/produk/#panduan-teknis" class="vk-mega-cat">Panduan Jenis Kamera</a>
+          <a href="/kebijakan-privasi/" class="vk-mega-all">Kebijakan Privasi →</a>
+        </div>
+
+        <div class="vk-mega-content">
+          <div class="vk-mega-subpanel is-current">
+            <a href={`/artikel/${featuredArticle.slug}/`} class="vk-mega-overview">
+              <div>
+                <strong>{featuredArticle.category}</strong>
+                <p>{featuredArticle.title}</p>
+              </div>
+              <div class="vk-overview-preview">
+                <img src={featuredArticle.image.replace('.webp', '-640.webp')} alt="" width="240" height="150" loading="lazy" />
+              </div>
+            </a>
+            <div class="vk-mega-tiles vk-mega-tiles--2col">
+              {otherArticles.map((article) => (
+                <a href={`/artikel/${article.slug}/`} class="vk-mega-tile">
+                  <span>
+                    <strong>{article.title}</strong>
+                    <small>{article.category} &middot; {article.date}</small>
+                  </span>
+                  <span class="vk-tile-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vk-mega-backdrop" id="vk-mega-backdrop" aria-hidden="true"></div>
 </header>
 
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--vk-white);
+    border-bottom: 1px solid #e6edf2;
+    box-shadow: none;
+  }
+  .site-header.is-scrolled {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 4px 20px rgba(9, 19, 27, 0.06);
+  }
+  .site-header.has-mega-open {
+    background: var(--vk-white);
+    box-shadow: none;
+  }
+  .navbar {
+    position: relative;
+    z-index: 102;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: var(--header-h);
+    background: inherit;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--vk-ink);
+    flex-shrink: 0;
+  }
+  .brand span { display: inline; }
+  .nav { margin-inline: auto; }
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.85rem, 1.8vw, 1.85rem);
+  }
+  .nav-split {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    height: var(--header-h);
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    height: var(--header-h);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #253440;
+    transition: color 180ms ease;
+  }
+  .nav-chevron-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #253440;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current="page"],
+  .nav-item--has-menu.is-open-menu .nav-link,
+  .nav-item--has-menu.is-open-menu .nav-chevron-btn {
+    color: var(--vk-accent-ink);
+  }
+  .nav-link[aria-current="page"] {
+    font-weight: 650;
+  }
+  .nav-link::after,
+  .nav-split::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--vk-accent);
+    transform: scaleX(0);
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-split .nav-link::after { display: none; }
+  .nav-link:is(:hover, [aria-current="page"], :focus-visible)::after,
+  .nav-split:has(.nav-link:is(:hover, [aria-current="page"], :focus-visible))::after,
+  .nav-item--has-menu.is-open-menu .nav-split::after {
+    transform: scaleX(1);
+  }
+  .site-header.has-mega-open .nav-menu > li:not(.is-open-menu) .nav-link[aria-current="page"] {
+    color: #253440;
+  }
+  .site-header.has-mega-open .nav-menu > li:not(.is-open-menu) .nav-link[aria-current="page"]::after,
+  .site-header.has-mega-open .nav-menu > li:not(.is-open-menu) .nav-split::after {
+    transform: scaleX(0);
+  }
+  .nav-chevron {
+    opacity: 0.55;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
+  .nav-chevron-btn[aria-expanded="true"] .nav-chevron {
+    transform: rotate(180deg);
+    opacity: 1;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+  }
+  .nav-actions .btn {
+    min-height: 40px;
+    padding: 0.45rem 1.2rem;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .nav-plan { border-color: #9baab6; }
+  .nav-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--vk-ink);
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+  }
+  .nav-toggle[aria-expanded="true"] path:first-child,
+  .nav-toggle[aria-expanded="false"] path:last-child { display: none; }
+
+  /* Mobile accordion hidden on desktop */
+  .mobile-sub { display: none; }
+
+  /* ---------- Verkada Full-Width Mega-Dropdown (Desktop) ---------- */
+  .vk-mega-surface {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 101;
+    background: var(--vk-white);
+    border-top: 1px solid #eef2f6;
+    border-bottom: 1px solid #dce4ea;
+    box-shadow: 0 28px 56px -18px rgba(9, 19, 27, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 440ms;
+  }
+  .site-header.has-mega-open .vk-mega-surface {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition:
+      opacity 440ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 540ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  .vk-mega-backdrop {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99;
+    background: rgba(9, 19, 27, 0.24);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 440ms ease, visibility 0s linear 440ms;
+  }
+  .site-header.has-mega-open .vk-mega-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 460ms ease, visibility 0s linear 0s;
+  }
+
+  .vk-mega-container {
+    padding-block: 2rem 2.35rem;
+  }
+  .vk-mega-panel {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 2.25rem;
+    align-items: start;
+  }
+  .vk-mega-panel.is-entering .vk-mega-sidebar > * {
+    animation: vkSlideRight 560ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .vk-mega-panel.is-entering .vk-mega-sidebar > :nth-child(1) { animation-delay: 40ms; }
+  .vk-mega-panel.is-entering .vk-mega-sidebar > :nth-child(2) { animation-delay: 95ms; }
+  .vk-mega-panel.is-entering .vk-mega-sidebar > :nth-child(3) { animation-delay: 150ms; }
+  .vk-mega-panel.is-entering .vk-mega-sidebar > :nth-child(4) { animation-delay: 205ms; }
+  .vk-mega-panel.is-entering .vk-mega-sidebar > :nth-child(5) { animation-delay: 260ms; }
+  .vk-mega-panel.is-entering .vk-mega-sidebar > :nth-child(6) { animation-delay: 315ms; }
+  .vk-mega-panel.is-entering .vk-mega-sidebar > :nth-child(7) { animation-delay: 370ms; }
+
+  .vk-mega-panel.is-entering .vk-mega-subpanel.is-current .vk-mega-overview,
+  .vk-mega-subpanel.is-entering .vk-mega-overview {
+    animation: vkSlideRight 640ms cubic-bezier(0.22, 1, 0.36, 1) 100ms backwards;
+  }
+  .vk-mega-panel.is-entering .vk-mega-subpanel.is-current .vk-mega-tile,
+  .vk-mega-subpanel.is-entering .vk-mega-tile {
+    animation: vkSlideRight 640ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .vk-mega-panel.is-entering .vk-mega-subpanel.is-current .vk-mega-tile:nth-child(1),
+  .vk-mega-subpanel.is-entering .vk-mega-tile:nth-child(1) { animation-delay: 150ms; }
+  .vk-mega-panel.is-entering .vk-mega-subpanel.is-current .vk-mega-tile:nth-child(2),
+  .vk-mega-subpanel.is-entering .vk-mega-tile:nth-child(2) { animation-delay: 215ms; }
+  .vk-mega-panel.is-entering .vk-mega-subpanel.is-current .vk-mega-tile:nth-child(3),
+  .vk-mega-subpanel.is-entering .vk-mega-tile:nth-child(3) { animation-delay: 280ms; }
+  .vk-mega-panel.is-entering .vk-mega-subpanel.is-current .vk-mega-tile:nth-child(4),
+  .vk-mega-subpanel.is-entering .vk-mega-tile:nth-child(4) { animation-delay: 345ms; }
+  .vk-mega-panel.is-entering .vk-mega-subpanel.is-current .vk-mega-tile:nth-child(5),
+  .vk-mega-subpanel.is-entering .vk-mega-tile:nth-child(5) { animation-delay: 410ms; }
+  .vk-mega-panel.is-entering .vk-mega-subpanel.is-current .vk-mega-tile:nth-child(6),
+  .vk-mega-subpanel.is-entering .vk-mega-tile:nth-child(6) { animation-delay: 475ms; }
+
+  /* Left rail (Verkada sidebar with subtle vertical divider) */
+  .vk-mega-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-right: 1.75rem;
+    border-right: 1px solid #e6edf2;
+    min-height: 230px;
+  }
+  .vk-mega-group {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--vk-muted);
+    margin: 1rem 0 0.45rem;
+  }
+  .vk-mega-group:first-child { margin-top: 0; }
+  .vk-mega-cat {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.42rem 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font-size: 0.96875rem;
+    font-weight: 650;
+    color: var(--vk-ink);
+    letter-spacing: -0.015em;
+    transition: color 160ms ease, transform 180ms ease;
+  }
+  .vk-mega-cat:hover,
+  .vk-mega-cat.is-current {
+    color: var(--vk-accent-ink);
+  }
+  .vk-mega-cat:hover { transform: translateX(2px); }
+  .vk-mega-all {
+    margin-top: auto;
+    padding-top: 1.1rem;
+    font-size: 0.84375rem;
+    font-weight: 650;
+    color: var(--vk-accent-ink);
+  }
+  .vk-mega-all:hover {
+    color: var(--vk-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Right content area: Featured Overview Card + Soft Tile Grid */
+  .vk-mega-subpanel {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: stretch;
+  }
+  .vk-mega-overview {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem;
+    border-radius: 12px;
+    background: #f4f7fa;
+    border: 1px solid transparent;
+    transition: background-color 200ms ease, border-color 200ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .vk-mega-overview:hover {
+    background: #ebf1f6;
+    border-color: #d3dfe8;
+    transform: translateY(-2px);
+  }
+  .vk-mega-overview strong {
+    display: block;
+    font-size: 0.96875rem;
+    font-weight: 650;
+    color: var(--vk-ink);
+    margin-bottom: 0.3rem;
+  }
+  .vk-mega-overview p {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--vk-muted);
+  }
+  .vk-overview-preview {
+    overflow: hidden;
+    border-radius: 8px;
+    aspect-ratio: 16 / 10;
+    background: var(--vk-white);
+    box-shadow: 0 6px 18px rgba(9, 19, 27, 0.08);
+  }
+  .vk-overview-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .vk-mega-overview:hover .vk-overview-preview img { transform: scale(1.04); }
+
+  .vk-mega-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    align-content: start;
+  }
+  .vk-mega-tiles--2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vk-mega-tile {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.05rem 1.1rem;
+    border-radius: 12px;
+    background: #f4f7fa;
+    border: 1px solid transparent;
+    min-height: 82px;
+    transition: background-color 200ms ease, border-color 200ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .vk-mega-tile:hover {
+    background: #ebf1f6;
+    border-color: #d3dfe8;
+    transform: translateY(-2px);
+  }
+  .vk-mega-tile strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 650;
+    line-height: 1.28;
+    color: var(--vk-ink);
+  }
+  .vk-mega-tile:hover strong { color: var(--vk-accent-ink); }
+  .vk-mega-tile small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.78125rem;
+    line-height: 1.4;
+    color: var(--vk-muted);
+  }
+  .vk-tile-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: var(--vk-white);
+    color: #465866;
+    box-shadow: 0 2px 6px rgba(9, 19, 27, 0.06);
+    transition: color 180ms ease, background-color 180ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .vk-mega-tile:hover .vk-tile-icon {
+    color: var(--vk-accent-ink);
+    transform: scale(1.06);
+  }
+
+  @keyframes vkSlideRight {
+    from {
+      opacity: 0;
+      transform: translate3d(calc(var(--nav-dir, -1) * 24px), 0, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .vk-mega-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vk-mega-subpanel { grid-template-columns: 210px minmax(0, 1fr); }
+  }
+  @media (max-width: 1120px) {
+    .nav-plan { display: none; }
+    .nav-menu { gap: 1.05rem; }
+  }
+  @media (max-width: 900px) {
+    .vk-mega-surface,
+    .vk-mega-backdrop { display: none !important; }
+    .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+    .nav { margin: 0; order: 3; }
+    .nav-actions { margin-left: auto; }
+    .nav-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 0.5rem var(--pad) 1.5rem;
+      background: var(--vk-white);
+      border-bottom: 1px solid var(--vk-border);
+      box-shadow: 0 20px 36px rgba(9, 19, 27, 0.12);
+      max-height: calc(100svh - var(--header-h));
+      overflow-y: auto;
+    }
+    .nav-menu.is-open {
+      display: flex;
+    }
+    .nav-menu.is-open > li {
+      animation: vkSlideRight 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .nav-menu.is-open > li:nth-child(1) { animation-delay: 40ms; }
+    .nav-menu.is-open > li:nth-child(2) { animation-delay: 90ms; }
+    .nav-menu.is-open > li:nth-child(3) { animation-delay: 140ms; }
+    .nav-menu.is-open > li:nth-child(4) { animation-delay: 190ms; }
+    .nav-menu.is-open > li:nth-child(5) { animation-delay: 240ms; }
+    .nav-menu.is-open > li:nth-child(6) { animation-delay: 290ms; }
+    .nav-split {
+      display: flex;
+      width: 100%;
+      height: 50px;
+      border-bottom: 1px solid #eef2f5;
+    }
+    .nav-split::after { display: none; }
+    .nav-split .nav-link {
+      flex: 1;
+      height: 100%;
+      border-bottom: 0;
+    }
+    .nav-chevron-btn {
+      width: 44px;
+      height: 44px;
+      margin-right: -8px;
+    }
+    .nav-link {
+      width: 100%;
+      justify-content: space-between;
+      height: 50px;
+      padding-inline: 0.25rem;
+      border-bottom: 1px solid #eef2f5;
+      font-size: 0.96875rem;
+    }
+    .nav-link::after { display: none; }
+    .mobile-sub {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 380ms ease;
+    }
+    .mobile-sub.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .mobile-sub > div {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding-left: 0.85rem;
+      background: #f7f9fb;
+      border-radius: 10px;
+      margin-block: 0;
+    }
+    .mobile-sub.is-open > div {
+      margin-block: 0.35rem 0.6rem;
+      padding: 0.35rem 0.85rem;
+    }
+    .mobile-sub.is-open a {
+      animation: vkSlideRight 480ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .mobile-sub.is-open a:nth-child(1) { animation-delay: 45ms; }
+    .mobile-sub.is-open a:nth-child(2) { animation-delay: 95ms; }
+    .mobile-sub.is-open a:nth-child(3) { animation-delay: 145ms; }
+    .mobile-sub.is-open a:nth-child(4) { animation-delay: 195ms; }
+    .mobile-sub.is-open a:nth-child(5) { animation-delay: 245ms; }
+    .mobile-sub.is-open a:nth-child(6) { animation-delay: 295ms; }
+    .mobile-sub.is-open a:nth-child(7) { animation-delay: 345ms; }
+    .mobile-sub a {
+      display: flex;
+      align-items: center;
+      min-height: 42px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--vk-text);
+      border-bottom: 1px solid #e9eff4;
+    }
+    .mobile-sub a:last-child { border-bottom: 0; }
+    .mobile-sub a:hover { color: var(--vk-accent-ink); }
+  }
+  @media (max-width: 520px) {
+    .brand { font-size: 1.08rem; }
+    .brand img { width: 26px; height: 26px; }
+    .nav-actions .nav-cta { min-height: 38px; padding: 0.4rem 1rem; font-size: 0.84rem; display: inline-flex; }
+  }
+  @media (max-width: 360px) {
+    .navbar { gap: .4rem; padding-inline: .75rem; }
+    .nav-actions .nav-cta { display: inline-flex; padding-inline: 0.8rem; font-size: 0.8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vk-mega-surface,
+    .vk-mega-backdrop,
+    .vk-mega-panel,
+    .vk-mega-panel *,
+    .vk-mega-subpanel,
+    .vk-mega-tile,
+    .vk-mega-overview,
+    .nav-menu > li,
+    .mobile-sub,
+    .mobile-sub a {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-mega-header]');
+  if (header) {
+    const surface = header.querySelector<HTMLElement>('#vk-mega-surface');
+    const backdrop = header.querySelector<HTMLElement>('#vk-mega-backdrop');
+    const items = Array.from(header.querySelectorAll<HTMLElement>('[data-nav-item]'));
+    const triggers = Array.from(header.querySelectorAll<HTMLButtonElement>('[data-mega-trigger]'));
+    const megaLinks = Array.from(header.querySelectorAll<HTMLAnchorElement>('[data-mega-link]'));
+    const panels = Array.from(header.querySelectorAll<HTMLElement>('[data-mega-panel]'));
+    const mobileSubs = Array.from(header.querySelectorAll<HTMLElement>('[data-mobile-sub]'));
+    const isDesktop = () => window.matchMedia('(min-width: 901px)').matches;
+
+    let activeKey: string | null = null;
+    let closeTimer: number | undefined;
+
+    function cancelClose() {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = undefined;
+      }
+    }
+
+    const menuOrder = ['produk', 'layanan', 'artikel'];
+
+    function openDesktopMenu(key: string) {
+      cancelClose();
+      const changed = activeKey !== key;
+      const prevIdx = activeKey ? menuOrder.indexOf(activeKey) : -1;
+      const nextIdx = menuOrder.indexOf(key);
+      const navDir = prevIdx >= 0 && nextIdx > prevIdx ? 1 : -1;
+      activeKey = key;
+      header!.classList.add('has-mega-open');
+      surface?.setAttribute('aria-hidden', 'false');
+
+      items.forEach((item) => {
+        item.classList.toggle('is-open-menu', item.dataset.navItem === key);
+      });
+      triggers.forEach((btn) => {
+        btn.setAttribute('aria-expanded', String(btn.dataset.megaTrigger === key));
+      });
+      panels.forEach((panel) => {
+        const match = panel.dataset.megaPanel === key;
+        panel.hidden = !match;
+        if (changed) {
+          panel.classList.remove('is-entering');
+          if (match) {
+            panel.style.setProperty('--nav-dir', String(navDir));
+            void panel.offsetWidth;
+            panel.classList.add('is-entering');
+          }
+        }
+      });
+    }
+
+    function closeDesktopMenu() {
+      cancelClose();
+      if (!activeKey) return;
+      activeKey = null;
+      header!.classList.remove('has-mega-open');
+      surface?.setAttribute('aria-hidden', 'true');
+      items.forEach((item) => item.classList.remove('is-open-menu'));
+      triggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+    }
+
+    function scheduleClose() {
+      cancelClose();
+      closeTimer = window.setTimeout(closeDesktopMenu, 180);
+    }
+
+    // Hovering any dropdown nav item opens the mega-menu; clicking the <a> navigates directly to the main page
+    items.forEach((item) => {
+      const key = item.dataset.navItem!;
+      item.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse' || !isDesktop()) return;
+        openDesktopMenu(key);
+      });
+    });
+
+    // Keyboard ArrowDown on the main link also opens the dropdown cleanly
+    megaLinks.forEach((link) => {
+      const key = link.dataset.megaLink!;
+      link.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown' && isDesktop()) {
+          event.preventDefault();
+          openDesktopMenu(key);
+          const firstFocus = header.querySelector<HTMLElement>(`#mega-${key} a, #mega-${key} button`);
+          firstFocus?.focus();
+        }
+      });
+    });
+
+    // Chevron button toggles dropdown on desktop/touch and accordion on mobile
+    triggers.forEach((btn) => {
+      const key = btn.dataset.megaTrigger!;
+
+      btn.addEventListener('click', () => {
+        if (isDesktop()) {
+          if (activeKey === key) closeDesktopMenu();
+          else openDesktopMenu(key);
+          return;
+        }
+        const sub = mobileSubs.find((el) => el.dataset.mobileSub === key);
+        const willOpen = !sub?.classList.contains('is-open');
+        mobileSubs.forEach((el) => el.classList.toggle('is-open', el === sub && willOpen));
+        triggers.forEach((t) => t.setAttribute('aria-expanded', String(t === btn && willOpen)));
+      });
+    });
+
+    // Keep open while hovering navbar or dropdown surface
+    header.querySelectorAll<HTMLElement>('.nav-menu > li:not(.nav-item--has-menu)').forEach((plainItem) => {
+      plainItem.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse' && isDesktop()) scheduleClose();
+      });
+    });
+
+    surface?.addEventListener('pointerenter', cancelClose);
+    header.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'mouse' && isDesktop()) scheduleClose();
+    });
+    backdrop?.addEventListener('click', closeDesktopMenu);
+
+    // Close on Escape, outside click, resize, or navigating a link inside the dropdown
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && activeKey) {
+        const trigger = triggers.find((t) => t.dataset.megaTrigger === activeKey);
+        closeDesktopMenu();
+        trigger?.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (activeKey && !header.contains(event.target as Node)) closeDesktopMenu();
+    });
+    surface?.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement | null)?.closest('a')) closeDesktopMenu();
+    });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', () => {
+      closeDesktopMenu();
+      mobileSubs.forEach((el) => el.classList.remove('is-open'));
+    });
+  }
+</script>

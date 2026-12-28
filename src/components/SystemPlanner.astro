@@ -1,0 +1,163 @@
+---
+import PlannerPreview from './PlannerPreview.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { SOLUTIONS } from '../data/products';
+
+const questions = [
+  {
+    name: 'location', label: 'Lokasi',
+    title: 'Di mana CCTV akan dipasang?',
+    hint: 'Pilih jenis lokasi yang paling sesuai.',
+    options: Object.entries(SOLUTIONS).map(([value, label]) => ({ value, label })),
+  },
+  {
+    name: 'points', label: 'Kamera',
+    title: 'Berapa titik kamera yang dibutuhkan?',
+    hint: 'Pilih perkiraan awal. Teknisi akan memastikannya saat survei.',
+    options: [
+      { value: '2–4 titik kamera', label: '2–4 titik', hint: 'Beberapa akses masuk' },
+      { value: '5–8 titik kamera', label: '5–8 titik', hint: 'Beberapa ruangan' },
+      { value: '9–16 titik kamera', label: '9–16 titik', hint: 'Area dalam dan luar' },
+      { value: 'Lebih dari 16 titik kamera', label: 'Lebih dari 16 titik', hint: 'Beberapa lantai atau gedung' },
+      { value: 'Belum pasti, perlu dibantu survei', label: 'Belum tahu', hint: 'Tentukan bersama teknisi saat survei' },
+    ],
+  },
+  {
+    name: 'need', label: 'Layanan',
+    title: 'Layanan apa yang dibutuhkan?',
+    hint: 'Pilih sesuai kondisi CCTV saat ini.',
+    options: [
+      { value: 'Pemasangan sistem baru', label: 'Pasang sistem baru', hint: 'Rancang dan pasang CCTV dari awal.', icon: 'M4 12h16M12 4v16' },
+      { value: 'Upgrade sistem CCTV lama', label: 'Upgrade sistem lama', hint: 'Tambah kamera atau tingkatkan kualitas gambar.', icon: 'M4 17l6-6 4 4 7-9m-7 0h7v7' },
+      { value: 'Maintenance & perbaikan', label: 'Perawatan atau perbaikan', hint: 'Cek kamera, kabel, dan hasil rekaman.', icon: 'M21 7a6 6 0 0 1-7.8 6L6 20.2A2.3 2.3 0 0 1 2.8 17l7.2-7.2A6 6 0 0 1 17 2l-4 4 4 4 4-4Z' },
+    ],
+  },
+];
+
+const summary = [
+  { key: 'location', title: 'Lokasi', icon: 'M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z' },
+  { key: 'points', title: 'Jumlah kamera', icon: 'M2 3l15 4-2 7L1 10ZM16 9l6 .3-1.6 5.7-5-2.5M8 12l-1.5 5 9.5 2.5M16 16v6' },
+  { key: 'need', title: 'Layanan', icon: 'M21 7a6 6 0 0 1-7.8 6L6 20.2A2.3 2.3 0 0 1 2.8 17l7.2-7.2A6 6 0 0 1 17 2l-4 4 4 4 4-4Z' },
+  { key: 'recorder', title: 'Perekam', icon: 'M3 12l2.8-7h12.4L21 12M5 12h14a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Zm2 3.5h.1m3 0h.1' },
+];
+---
+
+<section id="perencana-sistem" aria-labelledby="h-planner">
+  <div class="container" id="wizard">
+    <h2 class="sr-only" id="h-planner">Perencana kebutuhan CCTV</h2>
+    <ol id="wiz-steps" aria-label="Langkah perencanaan">
+      {[...questions.map(q => q.label), 'Ringkasan'].map((label, index) => (
+        <li aria-current={index === 0 ? 'step' : undefined}>
+          <button type="button" data-goto={index + 1} disabled>
+            <span class="step-icon">
+              <span>{index + 1}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12l4 4L19 6" />
+              </svg>
+            </span>
+            {label}
+          </button>
+        </li>
+      ))}
+    </ol>
+
+    <form id="wiz-form" data-current="1">
+      {questions.map((question, index) => (
+        <fieldset class="plan-question" data-step={index + 1} hidden={index !== 0}>
+          <legend tabindex="-1">
+            {index > 0 && (
+              <span class="plan-status">
+                <svg width="18" height="18" viewBox="0 0 24 24" stroke-width="1.7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                  <path d={summary[0].icon} />
+                </svg>
+                <span data-context></span>
+              </span>
+            )}
+            {question.title}
+          </legend>
+          <p class="plan-hint">{question.hint}</p>
+          <div class={`plan-choices choices-${question.name}`}>
+            {question.options.map(option => (
+              <label>
+                <input type="radio" name={question.name} value={option.value} data-label={option.label} />
+                <span class="plan-option">
+                  {!('hint' in option) && (
+                    <img src={`/assets/images/planner/${option.value}-640.webp`} width="640" height="427" loading="lazy" alt="" />
+                  )}
+                  {'icon' in option && (
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d={option.icon} />
+                    </svg>
+                  )}
+                  <span>
+                    <b>{option.label}</b>
+                    {'hint' in option && <small>{option.hint}</small>}
+                  </span>
+                  <span class="plan-radio" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <div class="plan-nav" id="wiz-nav">
+        <button type="button" class="plan-link" id="wiz-back" hidden>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12H4m7 7-7-7 7-7" />
+          </svg>
+          Kembali
+        </button>
+        <button type="button" class="btn btn--navy" id="wiz-next" disabled>
+          <span>Lanjut</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <div data-step="4" id="wiz-result" class="plan-intro" hidden>
+        <p class="plan-status">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2 3.5 5v6c0 5 3.6 8.5 8.5 11 4.9-2.5 8.5-6 8.5-11V5ZM8.5 11.5l2.3 2.3 4.8-5" />
+          </svg>
+          Rekomendasi awal
+        </p>
+        <h3 id="h-wiz-result" tabindex="-1"></h3>
+        <p id="wiz-detail"></p>
+      </div>
+      <PlannerPreview />
+      <div class="plan-details" hidden>
+        <dl>
+          {summary.map(row => (
+            <div>
+              <dt>
+                <svg width="22" height="22" viewBox="0 0 24 24" stroke-width="1.65" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                  <path d={row.icon} />
+                </svg>
+                {row.title}
+              </dt>
+              <dd data-summary={row.key}></dd>
+            </div>
+          ))}
+        </dl>
+        <div class="plan-actions">
+          <a class="btn btn--navy btn--lg" data-wa-link="planner" target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon /> Bahas via WhatsApp
+          </a>
+          <button type="button" id="wiz-edit" class="plan-link" data-goto="1">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m4 15 12-12a2.1 2.1 0 0 1 3 0l2 2a2.1 2.1 0 0 1 0 3L9 20l-6 1ZM14 5l5 5M14 21h7" />
+            </svg>
+            Ubah pilihan
+          </button>
+        </div>
+        <p class="plan-note">Teknisi akan memastikan titik kamera dan biaya saat survei lokasi.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<script src="../scripts/planner.ts"></script>

@@ -36,6 +36,17 @@ function initNavigation(): void {
     toggle.setAttribute('aria-expanded', String(open));
   };
 
+  const header = toggle.closest('header')!;
+  const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 16);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  document.addEventListener('click', (event) => {
+    if (!toggle.closest('nav')?.contains(event.target as Node)) setOpen(false);
+  });
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget as Node)) setOpen(false);
+  });
+  matchMedia('(max-width: 900px)').addEventListener('change', () => setOpen(false));
   toggle.addEventListener('click', () => setOpen(!menu.classList.contains('is-open')));
   menu.addEventListener('click', (event) => {
     const target = event.target as HTMLElement | null;
@@ -72,13 +83,3 @@ initSeoEnvironment();
 initNavigation();
 initLeadTracking();
 initCurrentYear();
-
-// Pada layar sempit CTA tetap tersedia di navbar saat pengguna melewati hero.
-const cover = document.querySelector('.cover');
-if (cover && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(([entry]) => {
-    document.body.classList.toggle('cover-visible', entry.intersectionRatio >= 0.98);
-  }, {rootMargin: '0px', threshold: 0.98});
-  observer.observe(cover);
-}
-

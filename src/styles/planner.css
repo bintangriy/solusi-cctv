@@ -2,7 +2,6 @@
 .planner-page { --jump-h: 3.5rem; --sticky-h: calc(var(--header-h) + var(--jump-h)); }
 .planner-page > section[id] { scroll-margin-top: var(--sticky-h); }
 .planner-page :is(#wizard, button, input, .plan-actions a) { scroll-margin-top: calc(var(--sticky-h) + 1rem); }
-.planner-page .opening .container { padding-block: clamp(2rem, 3.4vw, 3.45rem); }
 .planner-page .opening h1 span { display: block; }
 .planner-page .opening p { max-width: min(90%, 33rem); }
 .planner-page .opening-action { background: white; color: var(--vk-ink); border-color: white; }

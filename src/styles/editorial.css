@@ -46,6 +46,7 @@
   --radius-pill: 9999px;
   --pad: clamp(20px, 4.5vw, 56px);
   --space: clamp(3.75rem, 6.5vw, 6.25rem);
+  --subhero-h: clamp(380px, 29vw, 430px);
 
   /* Typography scale */
   --fs-xs: 0.8125rem;
@@ -193,7 +194,15 @@ h3, h4 { letter-spacing: -0.02em; }
   );
 }
 .opening .container {
-  padding-block: clamp(2.75rem, 5vw, 4.75rem);
+  width: 100%;
+  padding-block: clamp(2.5rem, 4vw, 3.5rem);
+}
+@media (min-width: 769px) {
+  .opening {
+    display: flex;
+    align-items: center;
+    min-height: var(--subhero-h);
+  }
 }
 .opening .container > :is(h1, p) { max-width: min(56%, 40rem); }
 .opening-path {

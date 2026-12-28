@@ -1,0 +1,332 @@
+/* Verkada Global Services (/services/) faithful monochrome layout for /layanan/.
+   Zero blue accents below PageHero: pure white, mist gray, soft neutral cards, obsidian ink, and slate charcoal. */
+
+/* ---------- 1. Value Proposition Split Band ---------- */
+.vk-svc-intro {
+  background: var(--vk-white);
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+.vk-svc-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.vk-svc-intro-copy h2 {
+  font-size: clamp(1.85rem, 3.1vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+}
+.vk-svc-intro-copy p {
+  margin-top: 1.25rem;
+  font-size: 1.03125rem;
+  line-height: 1.68;
+  color: var(--vk-text);
+  max-width: 48ch;
+}
+.vk-svc-intro-media {
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--vk-mist);
+  aspect-ratio: 16 / 10;
+}
+.vk-svc-intro-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 3. Three Ways to Work With Us (Mist Band) ---------- */
+.vk-svc-tiers {
+  background: var(--vk-mist);
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+}
+.vk-svc-tiers-head {
+  text-align: center;
+  max-width: 44rem;
+  margin-inline: auto;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+.vk-svc-tiers-head h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.vk-svc-tiers-head p {
+  margin-top: 0.75rem;
+  font-size: 1.03125rem;
+  color: var(--vk-muted);
+  line-height: 1.6;
+}
+.vk-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.vk-tier-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--vk-white);
+  border-radius: 10px;
+  padding: clamp(1.75rem, 2.6vw, 2.35rem);
+}
+.vk-tier-kicker {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vk-muted);
+  margin-bottom: 0.65rem;
+}
+.vk-tier-card h3 {
+  font-size: clamp(1.4rem, 1.9vw, 1.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  color: var(--vk-ink);
+}
+.vk-tier-sub {
+  margin-top: 1.1rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--vk-ink);
+}
+.vk-tier-desc {
+  margin-top: 0.45rem;
+  margin-bottom: 1.65rem;
+  font-size: 0.9375rem;
+  line-height: 1.64;
+  color: var(--vk-text);
+}
+.vk-tier-fit {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--vk-border);
+  margin-bottom: 1.35rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--vk-text);
+}
+.vk-tier-fit strong {
+  color: var(--vk-ink);
+  font-weight: 700;
+}
+.vk-tier-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--vk-ink);
+  min-height: 36px;
+}
+.vk-tier-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.vk-tier-plus {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--vk-ink);
+  color: var(--vk-white);
+  font-size: 0.95rem;
+  line-height: 1;
+  font-weight: 700;
+  transition: transform 180ms ease;
+}
+.vk-tier-action:hover .vk-tier-plus {
+  transform: scale(1.06);
+}
+
+/* ---------- 4. 6 Service Stories Grid (Exact Verkada Customer Stories Pattern) ---------- */
+.vk-svc-catalog {
+  background: var(--vk-white);
+  padding-block: clamp(4rem, 7vw, 6.25rem) clamp(3rem, 5vw, 4.5rem);
+}
+.vk-svc-catalog-head {
+  margin-bottom: clamp(2rem, 3.5vw, 2.75rem);
+}
+.vk-svc-catalog-head h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--vk-ink);
+}
+.vk-svc-catalog-head p {
+  margin-top: 0.65rem;
+  font-size: 1.03125rem;
+  color: var(--vk-muted);
+  line-height: 1.6;
+  max-width: 56ch;
+}
+.vk-story-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+.vk-story-card {
+  display: flex;
+  flex-direction: column;
+  background: #f7f8fa;
+  border-radius: 10px;
+  padding: 1.65rem;
+  scroll-margin-top: calc(var(--header-h) + 2rem);
+}
+.vk-story-media {
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--vk-mist);
+  aspect-ratio: 16 / 10;
+}
+.vk-story-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vk-story-card h3 {
+  margin-top: 1.5rem;
+  font-size: clamp(1.22rem, 1.55vw, 1.375rem);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  color: var(--vk-ink);
+}
+.vk-story-card p {
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--vk-muted);
+}
+.vk-story-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  color: var(--vk-ink);
+  min-height: 36px;
+}
+.vk-story-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- 5. Clean FAQs (Monochrome Verkada Pattern) ---------- */
+.vk-svc-faq {
+  background: var(--vk-white);
+  padding-block: clamp(2rem, 4vw, 3.25rem) clamp(4.25rem, 7vw, 6.25rem);
+}
+.vk-svc-faq-inner {
+  max-width: 960px;
+  margin-inline: auto;
+}
+.vk-svc-faq-inner h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.75rem;
+}
+.vk-faq-item {
+  border-bottom: 1px solid var(--vk-border);
+}
+.vk-faq-item:first-of-type {
+  border-top: 1px solid var(--vk-border);
+}
+.vk-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 1.35rem;
+  cursor: pointer;
+  font-size: 1.03125rem;
+  font-weight: 650;
+  color: var(--vk-ink);
+  list-style: none;
+}
+.vk-faq-item summary::-webkit-details-marker { display: none; }
+.vk-faq-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--vk-ink);
+  color: var(--vk-white);
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 700;
+  transition: background-color 180ms ease;
+}
+.vk-faq-icon::before { content: "+"; }
+.vk-faq-item[open] .vk-faq-icon {
+  background: var(--vk-slate-dark);
+}
+.vk-faq-item[open] .vk-faq-icon::before { content: "−"; }
+.vk-faq-item p {
+  padding-bottom: 1.45rem;
+  padding-right: 2.5rem;
+  font-size: 0.96875rem;
+  line-height: 1.68;
+  color: var(--vk-text);
+  max-width: 72ch;
+}
+
+/* ---------- 6. Neutral Charcoal Closing Band Override (No Blue) ---------- */
+[data-page="layanan"] .vk-cta-band {
+  background: var(--vk-slate-dark);
+}
+[data-page="layanan"] .vk-cta-eyebrow {
+  color: #b8c4ce;
+}
+[data-page="layanan"] .vk-cta-copy p {
+  color: #d6dde3;
+}
+[data-page="layanan"] .vk-cta-secondary {
+  color: var(--vk-white);
+}
+[data-page="layanan"] .vk-cta-display-link:hover {
+  color: #e4eaef;
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .vk-tier-grid,
+  .vk-story-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .vk-svc-intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .vk-svc-intro-copy h2 {
+    max-width: none;
+  }
+}
+@media (max-width: 680px) {
+  .vk-tier-grid,
+  .vk-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vk-faq-item p {
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vk-story-media img {
+    transition: transform 420ms ease-out;
+  }
+  .vk-story-card:hover .vk-story-media img {
+    transform: scale(1.03);
+  }
+}

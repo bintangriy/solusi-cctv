@@ -1,7 +1,7 @@
 # Reference Analysis — Verkada → Solusi CCTV
 
 ## 1. Sumber Referensi
-- **Referensi utama:** `https://www.verkada.com/` (beranda desktop 1440 px & mobile 390 px) dan `https://www.verkada.com/security-cameras/` (halaman kategori produk desktop 1440 px).
+- **Referensi utama:** `https://www.verkada.com/` (beranda desktop 1440 px & mobile 390 px), `https://www.verkada.com/security-cameras/` (halaman kategori produk desktop 1440 px), dan `https://www.verkada.com/services/` (halaman layanan profesional desktop 1440 px).
 - **Metode inspeksi:** Screenshot multi-section pada viewport 1440×900/920 dan 390×844 serta ekstraksi sampel warna aktual dari hasil render Chrome lokal.
 
 ## 2. Anatomi Layout & Ritme Permukaan Verkada
@@ -40,3 +40,10 @@ Verkada mengandalkan kontras permukaan yang sangat terstruktur (alternating ligh
 - Semua grid turun secara mulus (`3 col → 2 col → 1 col`), sementara carousel lokasi dan pill tab mendukung horizontal scroll alami tanpa memicu horizontal overflow halaman.
 - Hero mobile memisahkan bingkai foto atas dan panel teks gelap bawah sehingga headline dan tombol tidak pernah menimpa wajah/objek kamera.
 - Seluruh target sentuh minimal `44×44 px`.
+
+## 4. Adaptasi Halaman Layanan (`verkada.com/services/` → `/layanan/`)
+- **Hero Terpadu (`PageHero`):** Menggunakan hero dark-teal `.opening` yang seragam ukuran dan tampilannya (`--subhero-h`, `418 px` di desktop `1440 px`) dengan seluruh halaman dalam lainnya (`/produk/`, `/tentang-kami/`, `/artikel/`, `/kontak/`, `/kebijakan-privasi/`).
+- **Value Proposition Split Band:** Teks nilai kerja di kiri dan foto kamera di kanan pada kanvas putih bersih.
+- **Tiga Cara Bekerja Sama (`#EAEFF3` Mist):** 3 kartu putih bersudut `10 px` sejajar tinggi dengan kicker abu, judul obsidian, uraian ringkas, garis pemisah menuju baris `Cocok untuk:`, dan tautan monokrom obsidian berikon bulat `+` / `›`.
+- **Ruang Lingkup 6 Layanan (`#FFFFFF` + Kartu `#F7F8FA`):** Grid 3 kolom bersih bergaya *Customer stories* Verkada tanpa aksen biru (foto 16:10, judul obsidian, 1 paragraf ringkas, tautan CTA WhatsApp `›`).
+- **FAQs Layanan & Closing Charcoal CTA Band:** Daftar pertanyaan berpemisah hairline (`max-width: 960 px`) dengan ikon toggle bulat `+`/`−` monokrom, ditutup band `<CtaBand variant="services" />` berlatar charcoal `#2C3E4C`.

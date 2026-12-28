@@ -7,12 +7,12 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'Kebijakan Privasi',
-  url: `${COMPANY_CONFIG.domain}/kebijakan-privasi`,
+  url: `${COMPANY_CONFIG.domain}/kebijakan-privasi/`,
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
-      { '@type': 'ListItem', position: 2, name: 'Kebijakan Privasi', item: `${COMPANY_CONFIG.domain}/kebijakan-privasi` },
+      { '@type': 'ListItem', position: 2, name: 'Kebijakan Privasi', item: `${COMPANY_CONFIG.domain}/kebijakan-privasi/` },
     ],
   },
 };
@@ -20,9 +20,10 @@ const jsonLd = {
 
 <BaseLayout
   title="Kebijakan Privasi | Solusi CCTV"
-  description="Kebijakan privasi pengelolaan data formulir konsultasi dan komunikasi pelanggan di website Solusi CCTV (solusi-cctv.com)."
+  description="Pelajari cara Solusi CCTV mengelola informasi kontak, data formulir konsultasi, dan percakapan WhatsApp untuk melayani kebutuhan pelanggan."
   page="privasi"
-  canonicalPath="/kebijakan-privasi"
+  canonicalPath="/kebijakan-privasi/"
+  ogImage="/assets/images/products/jaringan.webp"
   jsonLd={jsonLd}
 >
   <main id="konten">
@@ -68,7 +69,7 @@ const jsonLd = {
           <p>
             Apabila Anda memiliki pertanyaan mengenai kebijakan privasi ini atau ingin memperbarui informasi kontak yang
             pernah disampaikan, silakan hubungi kami melalui{' '}
-            <a href="/kontak" class="link">
+            <a href="/kontak/" class="link">
               halaman Kontak
             </a>{' '}
             atau email{' '}

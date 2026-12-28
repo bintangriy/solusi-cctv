@@ -1,0 +1,198 @@
+/* Shared closing action, outside the opening banners. */
+main .consult-banner {
+  position: relative;
+  isolation: isolate;
+  background: #eaf2ff;
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+.consult-banner > img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.consult-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #eaf2ff 50%, transparent 74%);
+  z-index: -1;
+}
+.consult-banner .band-copy { max-width: min(48%, 42rem); }
+.consult-banner h2 {
+  font-size: clamp(2.15rem, 4vw, 4.25rem);
+  line-height: 1.08;
+  font-weight: 650;
+  margin-bottom: 1.3rem;
+}
+.consult-banner p { max-width: 47ch; font-size: 1.08rem; }
+.consult-banner .actions { display: flex; flex-wrap: wrap; align-items: center; max-width: 52%; margin-top: 2rem; gap: 1.4rem; }
+.consult-banner .link { display: inline-flex; align-items: center; min-height: 44px; gap: .6rem; font-weight: 700; }
+.consult-banner .btn { min-height: 52px; }
+
+/* Services and specifications */
+main .c-jump-list { padding-block: 0; gap: clamp(1rem, 3vw, 3rem); }
+main .c-jump-list a {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 1.2rem 0;
+  font-weight: 650;
+}
+main .c-jump-list a:is(:hover,:focus-visible) { border-color: var(--blue); color: var(--blue); background: transparent; }
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4rem 2rem;
+  padding-block: clamp(2.5rem,5vw,5rem);
+}
+.service-entry { display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 5rem); }
+.service-entry > div:last-child { flex: 1; display: flex; flex-direction: column; align-items: start; }
+.service-entry .service-info { width: 100%; }
+.service-entry .service-info:first-of-type { margin-top: auto; }
+.service-entry .c-svc-media { aspect-ratio: 1.45; border-radius: var(--radius); }
+.service-entry h2 { font-size: clamp(1.6rem,2.2vw,2.4rem); line-height: 1.13; margin-top: 1.4rem; font-weight: 650; }
+.service-entry .c-svc-what { font-size: 1rem; color: var(--muted); margin: .85rem 0 1.6rem; }
+.service-entry .actions { margin-top: 1.5rem; }
+.service-info, .product-card .card-specs { border-top: 1px solid var(--border); }
+.service-info:last-of-type, .product-card .card-specs { border-bottom: 1px solid var(--border); }
+:is(.service-info,.card-specs) summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: .94rem;
+  padding-block: .9rem;
+  list-style: none;
+}
+:is(.service-info,.card-specs) summary::-webkit-details-marker { display: none; }
+:is(.service-info,.card-specs) summary::after { content: "+"; font-size: 1.2rem; line-height: 1; }
+:is(.service-info,.card-specs)[open] summary::after { transform: rotate(45deg); }
+:is(.service-info,.card-specs)[open] summary { color: var(--blue); }
+.service-info :is(p,ul) { padding-bottom: 1rem; font-size: .96rem; color: var(--muted); }
+.service-info ul { list-style: disc; padding-left: 1.15rem; }
+.service-info li + li { margin-top: .55rem; }
+.service-info li::marker { color: var(--blue); }
+
+/* Planner and product pages */
+#perencana-sistem .wiz { gap: 4vw; }
+#perencana-sistem .wiz-panel legend { font-size: clamp(1.5rem,2.6vw,2.5rem); line-height: 1.15; font-weight: 650; }
+#perencana-sistem .wiz-summary { border-top: 2px solid var(--blue); border-radius: 0; }
+#perencana-sistem .wiz-opt-box { border-radius: var(--radius); }
+#perencana-sistem .thumb { aspect-ratio: 1.5; }
+#perencana-sistem .wiz-opt-box .lbl { padding-block: 1rem; }
+#katalog .title, #panduan-teknis h2 { font-size: clamp(2rem,3.5vw,3.6rem); font-weight: 650; }
+#katalog .catalog-controls { margin-block: 2rem; }
+main .product-grid { gap: 2.75rem 2rem; align-items: start; }
+main .product-card { border-radius: 0; }
+main .product-card .product-body { padding-block: 1.5rem 0; }
+main .product-name { font-size: clamp(1.28rem,1.6vw,1.7rem); line-height: 1.2; font-weight: 650; }
+main .product-desc { line-height: 1.65; margin-block: .85rem 1.25rem; }
+main .product-actions { margin-top: 1.25rem; padding: 0; }
+main .product-card .spec-mini { margin-top: 0; margin-bottom: 1rem; }
+#panduan-teknis .c-tech { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.6rem; }
+#panduan-teknis .c-tech-item { display: block; padding: 0; }
+#panduan-teknis .m { aspect-ratio: 1.25; margin-bottom: 1.25rem; }
+#panduan-teknis .c-tech-item h3 { font-size: 1.32rem; }
+#product-detail-container .detail-section, #article-detail-container .detail-section {
+  margin-top: clamp(3rem, 5vw, 5rem);
+  padding-top: clamp(2rem, 4vw, 4rem);
+}
+:is(#product-detail-container,#article-detail-container) .detail-section h2,
+.contact-grid h2.title--sub { font-size: clamp(1.65rem,2.65vw,2.65rem); font-weight: 650; line-height: 1.15; }
+#spesifikasi .eyebrow { display: none; }
+#product-detail-container .detail-section.article-body { max-width: none; }
+#product-detail-container .detail-section.article-body p { max-width: 66ch; line-height: 1.8; }
+#product-detail-container .detail-section:last-child { background: var(--bg); padding: clamp(1.5rem,4vw,4rem); }
+#product-detail-container .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media(min-width:901px) {
+  #spesifikasi { display: grid; grid-template-columns: 1fr 2fr; gap: 5vw; }
+  #spesifikasi .detail-section-head { align-items: start; flex-direction: column; justify-content: start; }
+  #spesifikasi .specs-accordion { max-width: none; width: 100%; }
+}
+
+/* Editorial content */
+main .article-grid { row-gap: 3rem; }
+main .article-card { border-radius: 0; }
+main .article-card-media { border-radius: var(--radius); }
+main .article-card-body :is(h2,h3) { font-size: clamp(1.35rem,2vw,2rem); font-weight: 650; line-height: 1.18; }
+main .article-card-body .link { color: var(--navy); }
+main .article-card-body .article-meta { color: var(--blue); }
+main .article-card-body .article-excerpt { line-height: 1.65; }
+main .article-card:hover .link { color: var(--blue); }
+#article-detail-container .article-body > p:not(.article-meta) { line-height: 1.85; font-size: 1.1rem; }
+#article-detail-container .article-cta-plain { background: var(--bg); padding: 2rem; margin-top: 3rem; }
+#article-detail-container .article-cta-plain strong { display: block; font-size: 1.45rem; letter-spacing: -.035em; }
+@media(min-width:851px) {
+  #articles-grid .article-card:first-child {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+    gap: 4vw;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  #articles-grid .article-card:first-child h2 { font-size: clamp(1.8rem,3vw,3.2rem); }
+  #articles-grid .article-card:first-child p.article-excerpt { font-size: 1.05rem; }
+}
+[data-page=privasi] main .article-body { max-width: 1320px; }
+[data-page=privasi] main .article-body section {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 1rem 3rem;
+  border-top: 1px solid var(--border);
+  padding-block: 2.25rem;
+  margin: 0;
+}
+[data-page=privasi] main .article-body section > :not(h2) { grid-column: 2; margin: 0; }
+[data-page=privasi] main .article-body section h2 { font-size: clamp(1.25rem,1.8vw,1.65rem); line-height: 1.25; }
+[data-page=tentang] main .split { gap: 5vw; }
+[data-page=tentang] main .split .c-title { font-weight: 650; }
+[data-page=tentang] main .split picture img { aspect-ratio: 1.5; width: 100%; height: auto; object-fit: cover; }
+[data-page=tentang] .about-infra-grid { margin-top: 4rem; gap: 1.25rem; }
+[data-page=tentang] .infra-card { aspect-ratio: 1.4; border-radius: var(--radius); }
+[data-page=tentang] .infra-card-caption h3 { font-size: clamp(1.3rem,2vw,2rem); }
+main .contact-grid { gap: clamp(2rem,5vw,5rem); }
+.contact-grid .contact-visual-body { padding: 1.2rem 0; }
+.contact-grid .contact-visual-body strong { font-size: 1.4rem; line-height: 1.2; }
+.contact-grid .c-form-card { border-radius: 0; padding: clamp(1.25rem,3vw,3rem); border-top: 2px solid var(--blue); }
+.contact-grid .rows li { padding-block: 1rem; }
+.missing-page .empty-state { text-align: left; padding: clamp(2rem,6vw,6rem); }
+.missing-page strong { font-size: clamp(4rem,9vw,9rem); color: var(--blue); line-height: 1; }
+.missing-page h1 { font-size: clamp(2rem,3.5vw,3.5rem); margin-block: 1rem; }
+
+@media(max-width:1100px) {
+  .service-list, #panduan-teknis .c-tech { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:850px) {
+  .consult-banner .band-copy, .consult-banner .actions { max-width: 65%; }
+  .consult-banner::before { background: linear-gradient(90deg,#eaf2ff 56%,transparent); }
+  [data-page=privasi] main .article-body section { display: block; }
+  [data-page=privasi] main .article-body section h2 { margin-bottom: 1rem; }
+}
+@media(max-width:700px) {
+  main .consult-banner { display: flex; flex-direction: column-reverse; padding: 0; }
+  .consult-banner::before { content: none; }
+  .consult-banner .container { padding-block: 2.5rem; }
+  .consult-banner .band-copy, .consult-banner .actions { max-width: 100%; }
+  .consult-banner .actions { gap: .6rem; }
+  .consult-banner > img { position: static; width: 100%; height: auto; aspect-ratio: 2.1; z-index: auto; }
+  .service-list, #product-detail-container .product-grid, #panduan-teknis .c-tech { grid-template-columns: minmax(0,1fr); }
+  .service-list { gap: 3rem; }
+  main .article-grid { gap: 1.6rem; }
+  [data-page=tentang] .about-infra-grid { margin-top: 2rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .service-entry:hover img, #panduan-teknis .m:hover img { transform: scale(1.035); }
+  .service-entry img, #panduan-teknis .m img { transition: transform .55s ease-out; }
+  :is(.service-info,.card-specs) summary::after, .consult-banner a span, .home-content .link span { transition: transform .3s ease-out; }
+  :is(.consult-banner a, .home-content .link):is(:hover,:focus-visible) span { transform: translateX(4px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  main :is(.article-card-media,.wiz-opt-box,.infra-card,.service-entry) img { transition: none; transform: none; }
+}

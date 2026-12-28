@@ -9,12 +9,12 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: 'Tentang Solusi CCTV',
-  url: `${COMPANY_CONFIG.domain}/tentang-kami`,
+  url: `${COMPANY_CONFIG.domain}/tentang-kami/`,
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
-      { '@type': 'ListItem', position: 2, name: 'Tentang Kami', item: `${COMPANY_CONFIG.domain}/tentang-kami` },
+      { '@type': 'ListItem', position: 2, name: 'Tentang Kami', item: `${COMPANY_CONFIG.domain}/tentang-kami/` },
     ],
   },
 };
@@ -24,7 +24,8 @@ const jsonLd = {
   title="Tentang Kami | Solusi CCTV"
   description="Profil perusahaan, visi, misi, dan nilai kerja Solusi CCTV sebagai penyedia perangkat CCTV dan layanan instalasi sistem keamanan."
   page="tentang"
-  canonicalPath="/tentang-kami"
+  canonicalPath="/tentang-kami/"
+  ogImage="/assets/images/hero/gedung.webp"
   jsonLd={jsonLd}
 >
   <main id="konten">
@@ -33,7 +34,7 @@ const jsonLd = {
       title="Tentang"
       accent="Solusi CCTV"
       lead="Kami merancang, memasang, dan merawat sistem CCTV untuk rumah dan tempat usaha sesuai kondisi di lapangan."
-      action={{ href: '/layanan', label: 'Kenali layanan kami' }}
+      action={{ href: '/layanan/', label: 'Kenali layanan kami' }}
       image="/assets/images/hero/gedung.webp"
     />
 
@@ -46,7 +47,7 @@ const jsonLd = {
             kamera, perekam, dan instalasi CCTV sesuai kondisi lapangan serta anggaran.
           </p>
           <div class="actions">
-            <a href="/produk" class="btn btn--wa">Rencanakan Sistem</a>
+            <a href="/produk/" class="btn btn--wa">Rencanakan Sistem</a>
           </div>
         </div>
         <picture><Photo src="/assets/images/services/ruang-kerja.webp" /></picture>

@@ -10,12 +10,12 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: 'Artikel & Panduan CCTV',
-  url: `${COMPANY_CONFIG.domain}/artikel`,
+  url: `${COMPANY_CONFIG.domain}/artikel/`,
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
-      { '@type': 'ListItem', position: 2, name: 'Artikel', item: `${COMPANY_CONFIG.domain}/artikel` },
+      { '@type': 'ListItem', position: 2, name: 'Artikel', item: `${COMPANY_CONFIG.domain}/artikel/` },
     ],
   },
 };
@@ -25,7 +25,8 @@ const jsonLd = {
   title="Artikel & Panduan CCTV | Solusi CCTV"
   description="Kumpulan artikel, panduan memilih kamera, tips menentukan titik pemasangan, perbedaan DVR/NVR, dan cara merawat sistem CCTV dari Solusi CCTV."
   page="artikel"
-  canonicalPath="/artikel"
+  canonicalPath="/artikel/"
+  ogImage="/assets/images/products/perimeter.webp"
   jsonLd={jsonLd}
 >
   <main id="konten">
@@ -56,7 +57,7 @@ const jsonLd = {
         <div id="articles-grid" class="article-grid">
           {
             ARTICLES_DATA.map((item) => {
-              const href = `/artikel/${item.slug}`;
+              const href = `/artikel/${item.slug}/`;
               return (
                 <article
                   class="article-card"

@@ -10,12 +10,12 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   name: 'Kontak & Konsultasi CCTV',
-  url: `${COMPANY_CONFIG.domain}/kontak`,
+  url: `${COMPANY_CONFIG.domain}/kontak/`,
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
-      { '@type': 'ListItem', position: 2, name: 'Kontak', item: `${COMPANY_CONFIG.domain}/kontak` },
+      { '@type': 'ListItem', position: 2, name: 'Kontak', item: `${COMPANY_CONFIG.domain}/kontak/` },
     ],
   },
 };
@@ -25,7 +25,8 @@ const jsonLd = {
   title="Kontak & Konsultasi CCTV | Solusi CCTV"
   description="Hubungi tim Solusi CCTV lewat WhatsApp atau form konsultasi untuk survei lokasi, rekomendasi jumlah kamera, serta penawaran jasa instalasi CCTV."
   page="kontak"
-  canonicalPath="/kontak"
+  canonicalPath="/kontak/"
+  ogImage="/assets/images/hero/konsultasi.webp"
   jsonLd={jsonLd}
 >
   <main id="konten">
@@ -230,7 +231,7 @@ const jsonLd = {
             <div class="c-form-foot">
               <p class="c-note">
                 Dengan mengirim permintaan ini, Anda menyetujui penggunaan data untuk keperluan konsultasi sesuai{' '}
-                <a href="/kebijakan-privasi" class="link">
+                <a href="/kebijakan-privasi/" class="link">
                   Kebijakan Privasi
                 </a>{' '}
                 kami.

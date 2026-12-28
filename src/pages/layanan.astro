@@ -8,7 +8,6 @@ import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../data/config';
 const services = [
   {
     id: 'survey',
-    flip: false,
     img: 'services/denah',
     w: 1200,
     h: 750,
@@ -27,7 +26,6 @@ const services = [
   },
   {
     id: 'instalasi',
-    flip: true,
     img: 'services/instalasi',
     w: 975,
     h: 1300,
@@ -47,7 +45,6 @@ const services = [
   },
   {
     id: 'konfigurasi',
-    flip: false,
     img: 'services/koneksi',
     w: 1280,
     h: 720,
@@ -66,7 +63,6 @@ const services = [
   },
   {
     id: 'smartphone',
-    flip: true,
     img: 'services/monitor',
     w: 1200,
     h: 750,
@@ -84,7 +80,6 @@ const services = [
   },
   {
     id: 'maintenance',
-    flip: false,
     img: 'services/rak',
     w: 1200,
     h: 750,
@@ -103,7 +98,6 @@ const services = [
   },
   {
     id: 'upgrade',
-    flip: true,
     img: 'articles/titik',
     w: 1000,
     h: 667,
@@ -127,7 +121,7 @@ const jsonLd = [
     '@type': 'Service',
     name: 'Jasa Instalasi & Maintenance CCTV',
     provider: { '@type': 'Organization', name: COMPANY_CONFIG.name, url: `${COMPANY_CONFIG.domain}/` },
-    url: `${COMPANY_CONFIG.domain}/layanan`,
+    url: `${COMPANY_CONFIG.domain}/layanan/`,
     serviceType: [
       'Instalasi CCTV',
       'Survei Lokasi',
@@ -142,7 +136,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
-      { '@type': 'ListItem', position: 2, name: 'Layanan', item: `${COMPANY_CONFIG.domain}/layanan` },
+      { '@type': 'ListItem', position: 2, name: 'Layanan', item: `${COMPANY_CONFIG.domain}/layanan/` },
     ],
   },
 ];
@@ -152,7 +146,8 @@ const jsonLd = [
   title="Layanan Instalasi & Maintenance CCTV | Solusi CCTV"
   description="Jasa instalasi CCTV, survei lokasi, konfigurasi DVR/NVR, integrasi smartphone, maintenance, dan upgrade sistem keamanan oleh Solusi CCTV."
   page="layanan"
-  canonicalPath="/layanan"
+  canonicalPath="/layanan/"
+  ogImage="/assets/images/hero/kamera-kota.webp"
   jsonLd={jsonLd}
 >
   <main id="konten">
@@ -161,7 +156,7 @@ const jsonLd = [
       title="Instalasi dan"
       accent="perawatan CCTV"
       lead="Kami membantu Anda menentukan titik kamera, memasang perangkat, dan merawat sistem CCTV yang sudah ada."
-      action={{ href: '/kontak', label: 'Jadwalkan survei' }}
+      action={{ href: '/kontak/', label: 'Jadwalkan survei' }}
       image="/assets/images/hero/kamera-kota.webp"
       headingId="h-layanan"
     />
@@ -177,11 +172,11 @@ const jsonLd = [
       </div>
     </nav>
 
-    <div class="container">
+    <div class="container service-list">
       {
         services.map((svc) => (
           <article
-            class={`c-svc${svc.flip ? ' c-svc--flip' : ''}`}
+            class="service-entry"
             id={svc.id}
             aria-labelledby={`h-${svc.id}`}
           >
@@ -191,12 +186,12 @@ const jsonLd = [
             <div>
               <h2 id={`h-${svc.id}`}>{svc.title}</h2>
               <p class="c-svc-what">{svc.what}</p>
-              <div class="c-svc-block">
-                <h3>Masalah yang diselesaikan</h3>
+              <details class="service-info">
+                <summary>Masalah yang diselesaikan</summary>
                 <p>{svc.problem}</p>
-              </div>
-              <div class="c-svc-block">
-                <h3>Yang Anda terima</h3>
+              </details>
+              <details class="service-info">
+                <summary>Yang Anda terima</summary>
                 <ul>
                   {svc.deliverables.map((d) => (
                     <li>
@@ -204,7 +199,7 @@ const jsonLd = [
                     </li>
                   ))}
                 </ul>
-              </div>
+              </details>
               <div class="actions">
                 <a
                   href={buildWhatsAppUrl(WA_TEMPLATES.service(svc.waParam))}

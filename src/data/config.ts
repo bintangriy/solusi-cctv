@@ -7,7 +7,7 @@ export interface Testimonial {
 export const COMPANY_CONFIG = {
   name: 'Solusi CCTV',
   tagline: 'Solusi Keamanan Terintegrasi untuk Setiap Kebutuhan.',
-  domain: import.meta.env.PUBLIC_SITE_URL || 'https://solusi-cctv.com',
+  domain: 'https://solusi-cctv.com',
   ga4MeasurementId: import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || '',
   whatsapp: import.meta.env.PUBLIC_WHATSAPP_NUMBER || '6282329286503',
   whatsappDisplay: '+62 823-2928-6503',
@@ -58,11 +58,11 @@ export type PageKey = 'beranda' | 'produk' | 'layanan' | 'tentang' | 'artikel' |
 
 export const NAV_LINKS: Array<{ key: PageKey; href: string; label: string }> = [
   { key: 'beranda', href: '/', label: 'Beranda' },
-  { key: 'produk', href: '/produk', label: 'Rencanakan CCTV' },
-  { key: 'layanan', href: '/layanan', label: 'Layanan' },
-  { key: 'tentang', href: '/tentang-kami', label: 'Tentang Kami' },
-  { key: 'artikel', href: '/artikel', label: 'Artikel' },
-  { key: 'kontak', href: '/kontak', label: 'Kontak' },
+  { key: 'produk', href: '/produk/', label: 'Rencanakan CCTV' },
+  { key: 'layanan', href: '/layanan/', label: 'Layanan' },
+  { key: 'tentang', href: '/tentang-kami/', label: 'Tentang Kami' },
+  { key: 'artikel', href: '/artikel/', label: 'Artikel' },
+  { key: 'kontak', href: '/kontak/', label: 'Kontak' },
 ];
 
 export type CtaVariantKey = 'home' | 'planner' | 'services' | 'tentang' | 'artikel';
@@ -80,12 +80,12 @@ export interface CtaVariant {
 export const CTA_VARIANTS: Record<CtaVariantKey, CtaVariant> = {
   home: {
     eyebrow: 'Konsultasi CCTV',
-    title: 'Di mana Anda ingin memasang CCTV?',
-    text: 'Ceritakan area yang ingin Anda pantau. Tim kami akan membantu menentukan posisi kamera dan jadwal survei.',
+    title: 'Siap merencanakan sistem CCTV Anda?',
+    text: 'Ceritakan kondisi lokasi Anda. Tim kami akan membantu menentukan titik kamera dan menjadwalkan survei.',
     waMessage: WA_TEMPLATES.quote,
-    cta: 'Konsultasi via WhatsApp',
-    altLabel: 'Rencanakan Kebutuhan',
-    altHref: '/produk#perencana-sistem',
+    cta: 'Konsultasi WhatsApp',
+    altLabel: 'Rencanakan sistem CCTV',
+    altHref: '/produk/#perencana-sistem',
   },
   planner: {
     eyebrow: 'Langkah berikutnya',
@@ -94,7 +94,7 @@ export const CTA_VARIANTS: Record<CtaVariantKey, CtaVariant> = {
     waMessage: WA_TEMPLATES.quote,
     cta: 'Konsultasi via WhatsApp',
     altLabel: 'Isi Form Konsultasi',
-    altHref: '/kontak',
+    altHref: '/kontak/',
   },
   services: {
     eyebrow: 'Survei, instalasi, perawatan',
@@ -103,7 +103,7 @@ export const CTA_VARIANTS: Record<CtaVariantKey, CtaVariant> = {
     waMessage: WA_TEMPLATES.service('Survei dan Instalasi CCTV'),
     cta: 'Jadwalkan via WhatsApp',
     altLabel: 'Rencanakan Kebutuhan',
-    altHref: '/produk#perencana-sistem',
+    altHref: '/produk/#perencana-sistem',
   },
   tentang: {
     eyebrow: 'Konsultasi teknis',
@@ -112,7 +112,7 @@ export const CTA_VARIANTS: Record<CtaVariantKey, CtaVariant> = {
     waMessage: WA_TEMPLATES.general,
     cta: 'Konsultasi via WhatsApp',
     altLabel: 'Isi Form Konsultasi',
-    altHref: '/kontak',
+    altHref: '/kontak/',
   },
   artikel: {
     eyebrow: 'Konsultasi teknis',
@@ -121,7 +121,7 @@ export const CTA_VARIANTS: Record<CtaVariantKey, CtaVariant> = {
     waMessage: WA_TEMPLATES.general,
     cta: 'Tanya Tim Teknis',
     altLabel: 'Buka Perencana Sistem',
-    altHref: '/produk#perencana-sistem',
+    altHref: '/produk/#perencana-sistem',
   },
 };
 

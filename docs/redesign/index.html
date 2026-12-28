@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solusi CCTV | Perbandingan desain</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#151b24;margin:3vw;background:#f4f7fa}
+h1{letter-spacing:-.04em;margin:0}
+header{background:#f4f7fa;position:sticky;top:0;padding:12px 0;display:flex;gap:16px;flex-wrap:wrap}
+select{font:inherit;color:inherit;padding:8px;background:white;border:1px solid #7c8b9c}
+main{display:grid;grid-template-columns:1fr 1fr;gap:2vw;margin:auto}
+img{display:block;width:100%;margin-top:12px}
+a{font-weight:600;color:#164fe5}
+</style>
+<h1>Solusi CCTV</h1>
+<p>Pilih halaman dan ukuran layar. Klik gambar untuk melihat ukuran asli. Tangkapan layar menggunakan pengaturan kurangi gerakan agar frame hero konsisten.</p>
+<header>
+<select aria-label="Halaman" id="page"><option value="home">Beranda</option><option value="layanan">Layanan</option><option value="produk">Perencana dan katalog</option><option value="produk-wireless-smart-3mp">Detail perangkat</option><option value="tentang-kami">Tentang kami</option><option value="artikel">Panduan</option><option value="artikel-perbedaan-dvr-dan-nvr">Detail panduan</option><option value="kontak">Kontak</option><option value="kebijakan-privasi">Privasi</option><option value="404.html">Halaman 404</option></select>
+<select aria-label="Ukuran layar" id="width"><option value="1440">Desktop 1440 px</option><option value="390">Ponsel 390 px</option></select>
+</header>
+<main>
+<a data-state="before">Sebelum<img alt="Tampilan awal"></a>
+<a data-state="after">Sesudah<img alt="Tampilan akhir"></a>
+</main>
+<script>
+function show(){
+ const width=document.querySelector('#width').value
+ document.querySelector('main').style.maxWidth=width==='390'?'820px':'none'
+ for(const link of document.querySelectorAll('main a')){
+   link.href=link.dataset.state+width+document.querySelector('#page').value+'.jpg'
+   link.querySelector('img').src=link.href
+ }
+ window.scrollTo(0,0)
+}
+document.addEventListener('change',show)
+show()
+</script>
+</html>

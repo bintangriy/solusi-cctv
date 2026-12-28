@@ -1,11 +1,12 @@
 ---
-import { photoSet } from '../data/photos';
+import { photos, photoSet } from '../data/photos';
 import '@fontsource-variable/manrope/index.css';
 import '../styles/style.css';
 import '../styles/components.css';
 import '../styles/responsive.css';
 import '../styles/consult.css';
 import '../styles/editorial.css';
+import '../styles/sections.css';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -34,10 +35,9 @@ const {
   jsonLd,
 } = Astro.props;
 
-const baseDomain = COMPANY_CONFIG.domain.replace(/\/$/, '');
-const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
-const canonicalUrl = `${baseDomain}${cleanPath}`;
-const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${baseDomain}${ogImage}`;
+const canonicalUrl = new URL(canonicalPath.replace(/\/?$/, '/'), Astro.site).href;
+const ogImageUrl = new URL(ogImage.replace('/images/', '/images/og/'), Astro.site).href;
+const preview = import.meta.env.DEV || import.meta.env.PREVIEW_BUILD || import.meta.env.PUBLIC_SITE_ENV === 'preview';
 const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
@@ -46,6 +46,7 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {preview && <meta name="robots" content="noindex" />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -56,6 +57,12 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={photos[ogImage].alt} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
 

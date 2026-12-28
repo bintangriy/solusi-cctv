@@ -28,6 +28,12 @@ Buka http://localhost:4321.
 | `npm run build` | Membuat versi produksi di folder `dist/` |
 | `npm run preview` | Melihat hasil build sebelum deploy |
 
+## SEO dan preview
+
+Build memakai canonical https://solusi-cctv.com/ dan menghasilkan `sitemap-index.xml`. Vercel Preview memakai `noindex` secara otomatis. Untuk hosting pratinjau lain, atur `PUBLIC_SITE_ENV=preview` sebelum build. Server lokal mengirim header `X-Robots-Tag: noindex`.
+
+Aturan 301 di `vercel.json` mencakup pola umum WordPress dan WooCommerce. Cocokkan dengan ekspor permalink situs lama untuk melengkapi slug khusus dan URL berbasis ID.
+
 ## Struktur
 
 ```text

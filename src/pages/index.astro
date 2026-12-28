@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/home.css';
 import CtaBand from '../components/CtaBand.astro';
 import Photo from '../components/Photo.astro';
 import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../data/config';
@@ -47,26 +48,31 @@ const areas = [
 const steps = [
   {
     num: 1,
+    photo: '/assets/images/hero/konsultasi.webp',
     title: 'Konsultasi awal',
     desc: 'Anda menceritakan lokasi, kekhawatiran, dan tujuan pengawasan lewat WhatsApp.',
   },
   {
     num: 2,
+    photo: '/assets/images/locations/perkantoran.webp',
     title: 'Survei & asesmen',
     desc: 'Teknisi memeriksa area, akses masuk, pencahayaan, dan titik rawan blind spot.',
   },
   {
     num: 3,
+    photo: '/assets/images/services/denah.webp',
     title: 'Perencanaan & penawaran',
     desc: 'Komposisi kamera, perekam, dan jalur kabel disusun, lalu dituangkan dalam penawaran.',
   },
   {
     num: 4,
+    photo: '/assets/images/services/instalasi.webp',
     title: 'Instalasi & konfigurasi',
     desc: 'Kamera dipasang, kabel dirapikan, perekam dan akses HP dikonfigurasi.',
   },
   {
     num: 5,
+    photo: '/assets/images/services/monitor.webp',
     title: 'Serah terima & perawatan',
     desc: 'Setiap titik diuji, panduan pemakaian diberikan, perawatan berkala dapat dijadwalkan.',
   },
@@ -200,10 +206,10 @@ const equipment = [0, 1, 4, 7].map((i) => PRODUCTS_DATA[i]);
           <h1 id="h-hero">Solusi CCTV<br />yang tepat untuk<br /><em>setiap lokasi.</em></h1>
           <p>Dari penentuan titik pantau hingga instalasi dan perawatan CCTV untuk rumah, kantor, dan industri.</p>
           <div class="actions">
-            <a href="/produk#perencana-sistem" class="btn btn--primary">
+            <a href="/produk/#perencana-sistem" class="btn btn--primary">
               Rencanakan CCTV <span aria-hidden="true">→</span>
             </a>
-            <a href="/layanan" class="btn btn--outline">Lihat layanan</a>
+            <a href="/layanan/" class="btn btn--outline">Lihat layanan</a>
           </div>
         </div>
         <div class="scene-nav" role="group" aria-label="Foto layanan">
@@ -215,188 +221,166 @@ const equipment = [0, 1, 4, 7].map((i) => PRODUCTS_DATA[i]);
       </div>
     </section>
 
-    <section class="c-section container" id="lokasi" aria-labelledby="h-lokasi">
-      <p class="label">Solusi berdasarkan lokasi</p>
-      <h2 class="c-title" id="h-lokasi">Di mana Anda ingin memasang CCTV?</h2>
-      <div class="locations">
-        <div class="places">
-          {
-            areas.map((area, i) => (
-              <button aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={area.key}>
-                <small>0{i + 1}</small>
-                {area.title}
-                <span aria-hidden="true">↗</span>
-              </button>
-            ))
-          }
-        </div>
-        {
-          areas.map((area, i) => (
-            <div class="place" id={area.key} hidden={i !== 0}>
-              <Photo src={'/assets/images/locations/' + area.img + '.webp'} loading="lazy" />
-              <p>{area.desc}</p>
-              <div class="actions">
-                <a class="link" href={'/produk?solusi=' + area.key + '#perencana-sistem'}>
-                  Rencanakan untuk {area.title} →
-                </a>
-                <a
-                  href={buildWhatsAppUrl(WA_TEMPLATES.scenario(area.title))}
-                  data-wa-link="scenario"
-                  data-wa-param={area.title}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Konsultasi WhatsApp ↗
-                </a>
+    <div class="home-content">
+      <section class="container scenarios" id="lokasi" aria-labelledby="h-lokasi">
+        <h2 id="h-lokasi">Solusi CCTV untuk setiap lokasi</h2>
+        <div class="scenario-stage" aria-live="polite">
+          <div class="places" role="group" aria-label="Pilih lokasi pemasangan" hidden>
+            {areas.map((area, i) => (
+              <button type="button" tabindex={i === 0 ? 0 : -1} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={area.key}>{area.title}</button>
+            ))}
+          </div>
+          {areas.map(area => (
+            <article class="place" id={area.key}>
+              <div class="home-frame">
+                <Photo src={'/assets/images/locations/' + area.img + '.webp'} sizes="90vw" />
               </div>
-            </div>
-          ))
-        }
-      </div>
-    </section>
-
-    <section class="c-section c-section--tint" id="alur">
-      <div class="container spread">
-        <div>
-          <p class="label">Alur layanan</p>
-          <h2 class="c-title">Dari survei hingga sistem siap dipakai</h2>
-          <Photo src="/assets/images/services/instalasi.webp" />
+              <div class="scenario-copy">
+                <div>
+                  <h3>{area.title}</h3>
+                  <p>{area.desc}</p>
+                </div>
+                <div class="actions">
+                  <a class="btn btn--primary" href={buildWhatsAppUrl(WA_TEMPLATES.scenario(area.title))}
+                    data-wa-link="scenario" data-wa-param={area.title} target="_blank" rel="noopener noreferrer">
+                    Konsultasi WhatsApp
+                  </a>
+                  <a class="link" href={'/produk/?solusi=' + area.key + '#perencana-sistem'}>
+                    Rencanakan CCTV <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
-        <div>
-          <ol class="stages">
-            {
-              steps.map((step) => (
-                <li>
-                  <small>0{step.num}</small>
-                  <div>
-                    <h3>{step.title}</h3>
-                    <p>{step.desc}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-          <a href="/layanan" class="link">Lihat detail layanan →</a>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="c-section" id="kepercayaan" aria-labelledby="h-trust">
-      <div class="container c-trust">
-        <div>
-          <div class="c-trust-media">
-            <Photo src="/assets/images/services/monitor.webp" />
+      <section id="alur" aria-labelledby="h-steps">
+        <div class="container workflow">
+          <h2 id="h-steps">Dari konsultasi hingga perawatan</h2>
+          <div class="step-list">
+            {steps.map(step => (
+              <details name="process" open={step.num === 1}>
+                <summary><small>0{step.num}</small>{step.title}</summary>
+                <p>{step.desc}</p>
+              </details>
+            ))}
+            <a href="/layanan/" class="link">Lihat detail layanan <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="step-visual home-frame">
+            {steps.map(step => <Photo src={step.photo} hidden={step.num !== 1} />)}
           </div>
         </div>
-        <div>
-          <p class="label">Standar kerja</p>
-          <h2 class="c-title" id="h-trust">
-            Keputusan berdasarkan kondisi lokasi, bukan tebakan.
-          </h2>
-          <ul class="c-trust-list">
-            <li>
-              <div>
-                <strong>Survei sebelum penawaran</strong>
-                <span>
-                  Jumlah dan posisi kamera ditentukan dari kondisi nyata
-                  bangunan, bukan perkiraan dari jauh.
-                </span>
-              </div>
-            </li>
-            <li>
-              <div>
-                <strong>Rekomendasi yang bisa Anda tanyakan</strong>
-                <span>
-                  Komposisi perangkat, kapasitas rekaman, dan lingkup pekerjaan
-                  dijelaskan sebelum Anda memutuskan.
-                </span>
-              </div>
-            </li>
-            <li>
-              <div>
-                <strong>Instalasi rapi dan terkonfigurasi</strong>
-                <span>
-                  Kabel dilindungi, perekam diatur, dan akses dari smartphone
-                  disiapkan sampai bisa dipakai.
-                </span>
-              </div>
-            </li>
-            <li>
-              <div>
-                <strong>Uji fungsi dan dukungan lanjutan</strong>
-                <span>
-                  Setiap titik kamera diuji saat serah terima, dengan opsi
-                  perawatan berkala setelahnya.
-                </span>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="c-section c-section--tint" id="perangkat" aria-labelledby="h-perangkat">
-      <div class="container">
-        <p class="label">Contoh perangkat</p>
-        <h2 class="c-title" id="h-perangkat">Perangkat dipilih mengikuti kebutuhan lokasi</h2>
-        <div class="equipment" style="margin-top:2.25rem">
+      <section class="c-section" id="kepercayaan" aria-labelledby="h-trust">
+        <div class="container standards">
+          <div class="standard-heading">
+            <h2 id="h-trust">Dukungan teknis di setiap tahap</h2>
+            <p>Kami menyesuaikan sistem dengan kondisi bangunan, dari survei awal sampai pengujian dan perawatan.</p>
+          </div>
+          <div class="home-frame"><Photo src="/assets/images/products/kamera-putar.webp" /></div>
+          <div>
+            <ul class="c-trust-list">
+              <li>
+                <div>
+                  <strong>Survei sebelum penawaran</strong>
+                  <span>
+                    Jumlah dan posisi kamera ditentukan dari kondisi nyata
+                    bangunan dan jalur keluar masuk.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Rekomendasi yang bisa Anda tanyakan</strong>
+                  <span>
+                    Komposisi perangkat, kapasitas rekaman, dan lingkup pekerjaan
+                    dijelaskan sebelum Anda memutuskan.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Instalasi rapi dan terkonfigurasi</strong>
+                  <span>
+                    Kabel dilindungi, perekam diatur, dan akses dari smartphone
+                    disiapkan sampai bisa dipakai.
+                  </span>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <strong>Uji fungsi dan dukungan lanjutan</strong>
+                  <span>
+                    Setiap titik kamera diuji saat serah terima, dengan opsi
+                    perawatan berkala setelahnya.
+                  </span>
+                </div>
+              </li>
+            </ul>
+            <a href="/tentang-kami/" class="link">Tentang Solusi CCTV <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="c-section c-section--tint" id="perangkat" aria-labelledby="h-perangkat">
+        <div class="container">
+          <div class="equipment-head">
+            <h2 id="h-perangkat">Pilihan perangkat CCTV</h2>
+            <a class="link" href="/produk/#katalog">Lihat semua perangkat <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="equipment">
+            {
+              equipment.map((item) => (
+                <a href={`/produk/${item.id}/`}>
+                  <p class="product-brand">{item.brand} &middot; {item.category}</p>
+                  <h3>{item.name} <span aria-hidden="true">↗</span></h3>
+                  <p>{item.shortDesc}</p>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="c-section container questions" id="faq" aria-labelledby="h-faq">
+        <div>
+          <h2 id="h-faq">Pertanyaan umum</h2>
+          <p>Temukan jawaban seputar survei, pemasangan, dan penggunaan CCTV sehari-hari.</p>
+          <a class="link" href="/artikel/">Baca panduan CCTV →</a>
+        </div>
+        <div class="faq">
           {
-            equipment.map((item) => (
-              <a href={`/produk/${item.id}`}>
-                <p class="product-brand">{item.brand} &middot; {item.category}</p>
-                <h3>{item.name}</h3>
-                <p>{item.shortDesc}</p>
-              </a>
+            faqs.map((item, idx) => (
+              <details open={idx === 0 ? true : undefined}>
+                <summary>{item.q}</summary>
+                <div class="faq-body">
+                  {item.paragraphs.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                  {item.plannerLink && (
+                    <p>
+                      Anda bisa memakai{' '}
+                      <a href="/produk/#perencana-sistem" class="link">
+                        perencana kebutuhan
+                      </a>{' '}
+                      untuk mendapat perkiraan awal.
+                    </p>
+                  )}
+                </div>
+              </details>
             ))
           }
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="c-section container questions" id="faq" aria-labelledby="h-faq">
-      <p class="label">Pertanyaan umum</p>
-      <h2 class="c-title" id="h-faq">Hal yang sering ditanyakan sebelum memasang CCTV.</h2>
-      <div class="faq">
-        {
-          faqs.map((item, idx) => (
-            <details open={idx === 0 ? true : undefined}>
-              <summary>{item.q}</summary>
-              <div class="faq-body">
-                {item.paragraphs.map((p) => (
-                  <p>{p}</p>
-                ))}
-                {item.plannerLink && (
-                  <p>
-                    Anda bisa memakai{' '}
-                    <a href="/produk#perencana-sistem" class="link">
-                      perencana kebutuhan
-                    </a>{' '}
-                    untuk mendapat perkiraan awal.
-                  </p>
-                )}
-              </div>
-            </details>
-          ))
-        }
-      </div>
-    </section>
-
-    <CtaBand variant="home" ariaLabel="Mulai konsultasi" />
+      <CtaBand variant="home" ariaLabel="Konsultasi pemasangan CCTV" />
+    </div>
   </main>
 
   <script>
-    const places = [...document.querySelectorAll<HTMLButtonElement>('.places button')];
-    const panels = [...document.querySelectorAll<HTMLElement>('.place')];
-    places.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('aria-controls');
-        places.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        panels.forEach((p) => {
-          p.hidden = p.id !== targetId;
-        });
-      });
-    });
-
+    import '../scripts/home';
     const photos = [...document.querySelectorAll<HTMLImageElement>('.cover .scene')];
     const captions = [...document.querySelectorAll<HTMLElement>('.scene-nav > span > span')];
     const navButtons = [...document.querySelectorAll<HTMLButtonElement>('.scene-nav button')];

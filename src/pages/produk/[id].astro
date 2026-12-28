@@ -35,13 +35,13 @@ const jsonLd = {
   '@type': 'WebPage',
   name: `${product.name} | ${COMPANY_CONFIG.name}`,
   description: product.shortDesc,
-  url: `${COMPANY_CONFIG.domain}/produk/${product.id}`,
+  url: `${COMPANY_CONFIG.domain}/produk/${product.id}/`,
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
-      { '@type': 'ListItem', position: 2, name: 'Solusi & Perangkat', item: `${COMPANY_CONFIG.domain}/produk` },
-      { '@type': 'ListItem', position: 3, name: product.name, item: `${COMPANY_CONFIG.domain}/produk/${product.id}` },
+      { '@type': 'ListItem', position: 2, name: 'Solusi & Perangkat', item: `${COMPANY_CONFIG.domain}/produk/` },
+      { '@type': 'ListItem', position: 3, name: product.name, item: `${COMPANY_CONFIG.domain}/produk/${product.id}/` },
     ],
   },
 };
@@ -49,9 +49,9 @@ const jsonLd = {
 
 <BaseLayout
   title={`${product.name} | Solusi CCTV`}
-  description={product.shortDesc}
+  description={`${product.shortDesc} Lihat spesifikasi dan panduan pemasangan.`}
   page="produk"
-  canonicalPath={`/produk/${product.id}`}
+  canonicalPath={`/produk/${product.id}/`}
   ogType="product"
   ogImage={mainImage}
   jsonLd={jsonLd}
@@ -60,7 +60,7 @@ const jsonLd = {
     <div class="container" id="product-detail-container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Beranda</a><span aria-hidden="true">/</span>
-        <a href="/produk">Solusi &amp; Perangkat</a><span aria-hidden="true">/</span>
+        <a href="/produk/">Solusi &amp; Perangkat</a><span aria-hidden="true">/</span>
         <span aria-current="page">{product.name}</span>
       </nav>
 
@@ -164,7 +164,7 @@ const jsonLd = {
           >
             Konsultasi via WhatsApp
           </a>
-          <a href="/kontak" class="btn btn--outline">Isi form konsultasi</a>
+          <a href="/kontak/" class="btn btn--outline">Isi form konsultasi</a>
         </div>
       </section>
     </div>

@@ -9,7 +9,7 @@ interface Props {
 
 const { product, heading = 'h3' } = Astro.props;
 const HeadingTag = heading;
-const detailHref = `/produk/${product.id}`;
+const detailHref = `/produk/${product.id}/`;
 const specs = Object.entries(product.specs).slice(0, 3);
 const waUrl = buildWhatsAppUrl(WA_TEMPLATES.product(product.name));
 ---
@@ -21,16 +21,19 @@ const waUrl = buildWhatsAppUrl(WA_TEMPLATES.product(product.name));
       <a href={detailHref}>{product.name}</a>
     </HeadingTag>
     <p class="product-desc">{product.shortDesc}</p>
-    <dl class="spec-mini">
-      {
-        specs.map(([key, value]) => (
-          <div>
-            <dt>{key}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    <details class="card-specs">
+      <summary>Spesifikasi</summary>
+      <dl class="spec-mini">
+        {
+          specs.map(([key, value]) => (
+            <div>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </details>
     <div class="product-actions">
       <a href={detailHref} class="btn btn--outline btn--sm">Lihat Detail</a>
       <a

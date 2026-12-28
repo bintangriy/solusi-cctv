@@ -1,6 +1,7 @@
 export interface Article {
   slug: string;
   title: string;
+  seoTitle?: string;
   category: string;
   date: string;
   isDraft: boolean;
@@ -51,12 +52,13 @@ export const ARTICLES_DATA: Article[] = [
   {
     slug: 'berapa-jumlah-kamera-cctv-yang-dibutuhkan',
     title: 'Berapa Jumlah Kamera CCTV yang Dibutuhkan untuk Properti Anda?',
+    seoTitle: 'Berapa Kamera CCTV yang Dibutuhkan untuk Properti Anda?',
     category: 'Panduan Instalasi',
     date: '22 November 2026',
     isDraft: true,
     image: '/assets/images/articles/titik.webp',
     summary:
-      'Cara menghitung kebutuhan jumlah kamera berdasarkan luas bangunan, jumlah akses keluar-masuk, dan titik blind spot.',
+      'Cara menghitung kebutuhan jumlah kamera berdasarkan luas bangunan, jumlah akses keluar-masuk, dan area yang sulit terlihat dari titik pengawasan utama.',
     content: [
       'Kesalahan umum saat memasang CCTV adalah menentukan jumlah kamera hanya berdasarkan perkiraan tanpa memetakan jalur akses. Sebagai langkah awal, prioritaskan seluruh pintu masuk utama, area parkir, serta koridor penghubung.',
       'Untuk rumah tinggal standar, 4 kamera sering kali sudah cukup mencakup pagar depan, garasi, ruang utama, dan halaman belakang. Untuk toko atau kantor kecil, 4 hingga 8 kamera membantu memantau kasir, etalase, pintu masuk, dan area kerja.',
@@ -66,12 +68,13 @@ export const ARTICLES_DATA: Article[] = [
   {
     slug: 'tips-menentukan-titik-pemasangan-cctv',
     title: 'Tips Menentukan Titik Pemasangan CCTV agar Pengawasan Optimal',
+    seoTitle: 'Tips Menentukan Titik Pemasangan CCTV | Solusi CCTV',
     category: 'Tips Keamanan',
     date: '27 November 2026',
     isDraft: true,
     image: '/assets/images/articles/sudut.webp',
     summary:
-      'Hindari backlight dan blind spot dengan teknik penempatan ketinggian, sudut kemiringan, dan arah cahaya yang tepat.',
+      'Hindari backlight dan blind spot dengan teknik penempatan ketinggian, sudut kemiringan, dan arah cahaya yang tepat saat memasang kamera CCTV.',
     content: [
       'Kamera dengan resolusi tinggi sekalipun tidak akan menghasilkan rekaman yang jelas jika dipasang menghadap langsung ke sumber cahaya terang seperti matahari terbit atau lampu sorot.',
       'Pasang kamera pada ketinggian ideal sekitar 2,7 hingga 3,5 meter agar wajah dan aktivitas tetap terlihat jelas sekaligus aman dari jangkauan tangan. Pastikan tidak ada penghalang seperti kanopi, dedaunan, atau papan nama.',
@@ -86,7 +89,7 @@ export const ARTICLES_DATA: Article[] = [
     isDraft: true,
     image: '/assets/images/products/jaringan.webp',
     summary:
-      'Kenali fungsi DVR dan NVR sebagai pusat perekaman CCTV serta faktor penting dalam memilih kapasitas penyimpanannya.',
+      'Kenali fungsi DVR dan NVR sebagai pusat perekaman CCTV serta faktor penting dalam memilih kapasitas penyimpanan sesuai jumlah kamera Anda.',
     content: [
       'DVR (Digital Video Recorder) bekerja memproses sinyal video dari kamera analog melalui kabel koaksial, sedangkan NVR (Network Video Recorder) menerima aliran video digital yang sudah diproses oleh IP Camera melalui jaringan.',
       'Keduanya membutuhkan harddisk khusus pengawasan (surveillance grade) yang dirancang untuk beroperasi terus-menerus selama 24 jam. Pemilihan jumlah channel (4, 8, 16, atau 32 channel) sebaiknya mempertimbangkan kemungkinan penambahan kamera di masa depan.',

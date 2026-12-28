@@ -77,12 +77,12 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'Perencanaan Sistem & Konsultasi CCTV',
-  url: `${COMPANY_CONFIG.domain}/produk`,
+  url: `${COMPANY_CONFIG.domain}/produk/`,
   breadcrumb: {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Beranda', item: `${COMPANY_CONFIG.domain}/` },
-      { '@type': 'ListItem', position: 2, name: 'Solusi & Perencanaan', item: `${COMPANY_CONFIG.domain}/produk` },
+      { '@type': 'ListItem', position: 2, name: 'Solusi & Perencanaan', item: `${COMPANY_CONFIG.domain}/produk/` },
     ],
   },
 };
@@ -92,7 +92,8 @@ const jsonLd = {
   title="Rencanakan Kebutuhan CCTV dalam 4 Langkah | Solusi CCTV"
   description="Rencanakan sistem CCTV sesuai jenis lokasi dan jumlah titik kamera. Pendampingan konsultasi, survei lokasi, instalasi, hingga maintenance oleh Solusi CCTV."
   page="produk"
-  canonicalPath="/produk"
+  canonicalPath="/produk/"
+  ogImage="/assets/images/services/denah.webp"
   jsonLd={jsonLd}
 >
   <main id="konten">
@@ -245,7 +246,6 @@ const jsonLd = {
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Katalog perangkat</p>
             <h2 class="title" id="h-katalog">Referensi perangkat CCTV</h2>
             <p class="lead">Gunakan pencarian dan kategori untuk mempersempit referensi. Harga dan ketersediaan dibahas sesuai lokasi.</p>
           </div>
@@ -274,7 +274,7 @@ const jsonLd = {
     <section class="c-section" id="panduan-teknis" aria-labelledby="h-tech">
       <div class="container">
         <div class="c-head">
-          <h2 class="c-title" id="h-tech">Jenis kamera yang umum dipakai, dan di mana tempatnya.</h2>
+          <h2 class="c-title" id="h-tech">Panduan memilih kamera CCTV</h2>
           <p class="c-lead">
             Sekadar gambaran agar diskusi dengan teknisi lebih mudah. Pilihan perangkat final mengikuti hasil survei
             lokasi Anda.

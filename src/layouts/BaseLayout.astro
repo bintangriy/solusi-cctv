@@ -74,6 +74,7 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     }
   </head>
   <body
+    id="top"
     data-page={page}
     data-ga4-id={COMPANY_CONFIG.ga4MeasurementId}
     data-wa-number={COMPANY_CONFIG.whatsapp}
@@ -81,7 +82,9 @@ const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <Header activePage={page} />
     <slot />
     <Footer />
-    <FloatingWhatsApp />
+    <aside aria-label="Konsultasi cepat">
+      <FloatingWhatsApp />
+    </aside>
     <script src="../scripts/client.ts"></script>
   </body>
 </html>

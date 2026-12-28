@@ -1,6 +1,6 @@
 # solusi-cctv.com
 
-Katalog CCTV dan jasa instalasi tanpa checkout. Pelanggan berkonsultasi sebelum menerima penawaran.
+Perencanaan CCTV dan jasa instalasi. Pelanggan berkonsultasi sebelum menerima penawaran.
 
 - Klien: PT Nusantara Tridaya Inovasi
 - PIC: Bintang
@@ -9,7 +9,7 @@ Katalog CCTV dan jasa instalasi tanpa checkout. Pelanggan berkonsultasi sebelum 
 - [Brief website](https://docs.google.com/document/d/1u_JLunGldv-m2J0yRtnD6bWrd2k0sNEq8CXi88Ujnfs/edit)
 - [Standar website dan SEO](https://docs.google.com/document/d/1G7J2vOObibVlcxyvVGXXgxsNVJ6VtLIKgep-x1OOXOU/edit)
 
-Website ini terintegrasi penuh menggunakan Astro SSG (seluruh halaman, perencana kebutuhan 4 langkah, detail perangkat, artikel, form konsultasi WhatsApp, dan sitemap).
+Website ini terintegrasi penuh menggunakan Astro SSG (seluruh halaman, perencana kebutuhan 4 langkah, artikel, form konsultasi WhatsApp, dan sitemap).
 
 ## Menjalankan di komputer
 

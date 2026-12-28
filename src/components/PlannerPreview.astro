@@ -1,0 +1,58 @@
+---
+import { SOLUTIONS, PLANNER_FOCUS, type SolutionKey } from '../data/products';
+---
+
+<div class="plan-visual" hidden>
+  <figure class="area-view">
+    <div class="area-header">
+      <div class="area-label">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
+        </svg>
+        <span>Ilustrasi area pantau</span>
+      </div>
+      <button type="button" class="area-control" id="area-expand" aria-label="Perbesar ilustrasi" aria-haspopup="dialog">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 4h6v6M10 20H4v-6m16-10-7 7m-9 9 7-7" />
+        </svg>
+      </button>
+      <button type="button" class="area-control" id="area-close" aria-label="Tutup ilustrasi" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 5l14 14M5 19 19 5" />
+        </svg>
+      </button>
+    </div>
+    <div class="area-canvas">
+      {(Object.keys(SOLUTIONS) as SolutionKey[]).map(key => (
+        <div class="area-scene" data-preview={key} role="group" aria-label={`Area pantau untuk ${SOLUTIONS[key]}`} hidden>
+          <img src={`/assets/images/planner/${key}-640.webp`}
+            srcset={`/assets/images/planner/${key}-640.webp 640w, /assets/images/planner/${key}.webp 1536w`}
+            sizes="auto, (max-width: 860px) 90vw, 545px" width="1536" height="1024" loading="lazy" alt={`Ilustrasi ${SOLUTIONS[key]}`} />
+          {PLANNER_FOCUS[key].map(({ name, detail, x, y }, i) => (
+            <button type="button" class="area-marker" style={`left:${x}%; top:${y}%`}
+              data-name={name} data-detail={detail} aria-pressed={i === 0 ? 'true' : 'false'}
+              aria-label={`${i + 1}. ${name}`} aria-controls="area-description">
+              <span>{i + 1}</span>
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+    <figcaption class="area-caption">
+      <div id="area-description" aria-live="polite" aria-atomic="true">
+        <strong><span id="area-number"></span><span id="area-name"></span></strong>
+        <p></p>
+      </div>
+      <div class="area-arrows">
+        {['sebelumnya', 'berikutnya'].map((label, index) => (
+          <button type="button" class="area-control" aria-label={`Area ${label}`} data-move={index === 0 ? -1 : 1}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
+              <path d={index === 0 ? 'M20 12H4m7 7-7-7 7-7' : 'M4 12h16m-7-7 7 7-7 7'} />
+            </svg>
+          </button>
+        ))}
+      </div>
+    </figcaption>
+  </figure>
+  <dialog id="area-dialog" aria-label="Ilustrasi area pantau"></dialog>
+</div>

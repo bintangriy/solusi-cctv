@@ -1,198 +1,435 @@
-/* Shared closing action, outside the opening banners. */
-main .consult-banner {
-  position: relative;
-  isolation: isolate;
-  background: #eaf2ff;
-  padding-block: clamp(3rem, 6vw, 6rem);
-}
-.consult-banner > img {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 50%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.consult-banner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #eaf2ff 50%, transparent 74%);
-  z-index: -1;
-}
-.consult-banner .band-copy { max-width: min(48%, 42rem); }
-.consult-banner h2 {
-  font-size: clamp(2.15rem, 4vw, 4.25rem);
-  line-height: 1.08;
-  font-weight: 650;
-  margin-bottom: 1.3rem;
-}
-.consult-banner p { max-width: 47ch; font-size: 1.08rem; }
-.consult-banner .actions { display: flex; flex-wrap: wrap; align-items: center; max-width: 52%; margin-top: 2rem; gap: 1.4rem; }
-.consult-banner .link { display: inline-flex; align-items: center; min-height: 44px; gap: .6rem; font-weight: 700; }
-.consult-banner .btn { min-height: 52px; }
+/* Verkada-aligned subpage sections: Services, Planner, Catalog, Detail, Editorial, Contact, 404. */
 
-/* Services and specifications */
-main .c-jump-list { padding-block: 0; gap: clamp(1rem, 3vw, 3rem); }
+/* ---------- Services sticky sub-navigation (Verkada security-cameras style) ---------- */
+.c-jump {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 45;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--vk-border);
+}
+main .c-jump-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.6vw, 2.5rem);
+  padding-block: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+main .c-jump-list::-webkit-scrollbar { display: none; }
 main .c-jump-list a {
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
-  padding: 1.2rem 0;
-  font-weight: 650;
+  padding: 1rem 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--vk-muted);
+  white-space: nowrap;
 }
-main .c-jump-list a:is(:hover,:focus-visible) { border-color: var(--blue); color: var(--blue); background: transparent; }
+main .c-jump-list a:is(:hover, :focus-visible) {
+  border-bottom-color: var(--vk-accent);
+  color: var(--vk-accent-ink);
+  background: transparent;
+}
+@media (max-width: 768px) {
+  main .c-jump-list { justify-content: flex-start; }
+}
+
+/* ---------- Services 3-column feature cards ---------- */
 .service-list {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 4rem 2rem;
-  padding-block: clamp(2.5rem,5vw,5rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem 2rem;
+  padding-block: clamp(3rem, 5.5vw, 5rem);
 }
-.service-entry { display: flex; flex-direction: column; scroll-margin-top: calc(var(--header-h) + 5rem); }
-.service-entry > div:last-child { flex: 1; display: flex; flex-direction: column; align-items: start; }
+.service-entry {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: calc(var(--header-h) + 4.5rem);
+}
+.service-entry > div:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 .service-entry .service-info { width: 100%; }
 .service-entry .service-info:first-of-type { margin-top: auto; }
-.service-entry .c-svc-media { aspect-ratio: 1.45; border-radius: var(--radius); }
-.service-entry h2 { font-size: clamp(1.6rem,2.2vw,2.4rem); line-height: 1.13; margin-top: 1.4rem; font-weight: 650; }
-.service-entry .c-svc-what { font-size: 1rem; color: var(--muted); margin: .85rem 0 1.6rem; }
-.service-entry .actions { margin-top: 1.5rem; }
-.service-info, .product-card .card-specs { border-top: 1px solid var(--border); }
-.service-info:last-of-type, .product-card .card-specs { border-bottom: 1px solid var(--border); }
-:is(.service-info,.card-specs) summary {
+.service-entry .c-svc-media {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--vk-mist);
+}
+.service-entry h2 {
+  font-size: clamp(1.35rem, 1.85vw, 1.65rem);
+  line-height: 1.2;
+  margin-top: 1.25rem;
+  font-weight: 650;
+}
+.service-entry .c-svc-what {
+  font-size: 0.96875rem;
+  color: var(--vk-muted);
+  line-height: 1.6;
+  margin: 0.65rem 0 1.35rem;
+}
+.service-entry .actions { margin-top: 1.35rem; }
+
+.service-info,
+.product-card .card-specs {
+  border-top: 1px solid var(--vk-border);
+}
+.service-info:last-of-type,
+.product-card .card-specs {
+  border-bottom: 1px solid var(--vk-border);
+}
+:is(.service-info, .card-specs) summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .5rem;
+  gap: 0.5rem;
   cursor: pointer;
-  font-weight: 650;
-  font-size: .94rem;
-  padding-block: .9rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--vk-ink);
+  padding-block: 0.85rem;
   list-style: none;
 }
-:is(.service-info,.card-specs) summary::-webkit-details-marker { display: none; }
-:is(.service-info,.card-specs) summary::after { content: "+"; font-size: 1.2rem; line-height: 1; }
-:is(.service-info,.card-specs)[open] summary::after { transform: rotate(45deg); }
-:is(.service-info,.card-specs)[open] summary { color: var(--blue); }
-.service-info :is(p,ul) { padding-bottom: 1rem; font-size: .96rem; color: var(--muted); }
-.service-info ul { list-style: disc; padding-left: 1.15rem; }
-.service-info li + li { margin-top: .55rem; }
-.service-info li::marker { color: var(--blue); }
-
-/* Planner and product pages */
-#perencana-sistem .wiz { gap: 4vw; }
-#perencana-sistem .wiz-panel legend { font-size: clamp(1.5rem,2.6vw,2.5rem); line-height: 1.15; font-weight: 650; }
-#perencana-sistem .wiz-summary { border-top: 2px solid var(--blue); border-radius: 0; }
-#perencana-sistem .wiz-opt-box { border-radius: var(--radius); }
-#perencana-sistem .thumb { aspect-ratio: 1.5; }
-#perencana-sistem .wiz-opt-box .lbl { padding-block: 1rem; }
-#katalog .title, #panduan-teknis h2 { font-size: clamp(2rem,3.5vw,3.6rem); font-weight: 650; }
-#katalog .catalog-controls { margin-block: 2rem; }
-main .product-grid { gap: 2.75rem 2rem; align-items: start; }
-main .product-card { border-radius: 0; }
-main .product-card .product-body { padding-block: 1.5rem 0; }
-main .product-name { font-size: clamp(1.28rem,1.6vw,1.7rem); line-height: 1.2; font-weight: 650; }
-main .product-desc { line-height: 1.65; margin-block: .85rem 1.25rem; }
-main .product-actions { margin-top: 1.25rem; padding: 0; }
-main .product-card .spec-mini { margin-top: 0; margin-bottom: 1rem; }
-#panduan-teknis .c-tech { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.6rem; }
-#panduan-teknis .c-tech-item { display: block; padding: 0; }
-#panduan-teknis .m { aspect-ratio: 1.25; margin-bottom: 1.25rem; }
-#panduan-teknis .c-tech-item h3 { font-size: 1.32rem; }
-#product-detail-container .detail-section, #article-detail-container .detail-section {
-  margin-top: clamp(3rem, 5vw, 5rem);
-  padding-top: clamp(2rem, 4vw, 4rem);
+:is(.service-info, .card-specs) summary::-webkit-details-marker { display: none; }
+:is(.service-info, .card-specs) summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--vk-accent-ink);
 }
-:is(#product-detail-container,#article-detail-container) .detail-section h2,
-.contact-grid h2.title--sub { font-size: clamp(1.65rem,2.65vw,2.65rem); font-weight: 650; line-height: 1.15; }
+:is(.service-info, .card-specs)[open] summary::after { transform: rotate(45deg); }
+:is(.service-info, .card-specs)[open] summary { color: var(--vk-accent-ink); }
+.service-info :is(p, ul) { padding-bottom: 1rem; font-size: 0.9375rem; color: var(--vk-muted); line-height: 1.6; }
+.service-info ul { list-style: disc; padding-left: 1.15rem; }
+.service-info li + li { margin-top: 0.45rem; }
+.service-info li::marker { color: var(--vk-accent); }
+
+.service-entry .c-svc-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#panduan-teknis .c-title {
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  font-weight: 650;
+  color: var(--vk-ink);
+}
+/* ---------- Product Detail (/produk/[id]/) ---------- */
+#product-detail-container .detail-section,
+#article-detail-container .detail-section {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--vk-border);
+}
+:is(#product-detail-container, #article-detail-container) .detail-section h2,
+.contact-grid h2.title--sub {
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  font-weight: 650;
+  line-height: 1.15;
+}
+#product-detail-container h1,
+#article-detail-container h1 {
+  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  line-height: 1.12;
+}
+.detail-grid { align-items: start; gap: clamp(2rem, 4vw, 4rem); }
+.gallery-main {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--vk-border);
+}
+.gallery-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+.gallery-thumbs button {
+  padding: 0;
+  border: 1.5px solid var(--vk-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--vk-card-soft);
+}
+.gallery-thumbs button[aria-pressed="true"] {
+  border-color: var(--vk-accent);
+  box-shadow: 0 0 0 1px var(--vk-accent);
+}
 #spesifikasi .eyebrow { display: none; }
 #product-detail-container .detail-section.article-body { max-width: none; }
-#product-detail-container .detail-section.article-body p { max-width: 66ch; line-height: 1.8; }
-#product-detail-container .detail-section:last-child { background: var(--bg); padding: clamp(1.5rem,4vw,4rem); }
-#product-detail-container .product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-@media(min-width:901px) {
-  #spesifikasi { display: grid; grid-template-columns: 1fr 2fr; gap: 5vw; }
-  #spesifikasi .detail-section-head { align-items: start; flex-direction: column; justify-content: start; }
+#product-detail-container .detail-section.article-body p { max-width: 66ch; line-height: 1.75; }
+#product-detail-container .detail-section--related {
+  background: var(--vk-mist);
+  border-top: 0;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+}
+#product-detail-container .detail-section--related .product-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 1.5rem;
+}
+#product-detail-container .detail-section--cta {
+  background: var(--vk-teal-dark);
+  color: #d6e4ec;
+  border-top: 0;
+  border-radius: var(--radius-lg);
+  padding: clamp(2rem, 4vw, 3.25rem);
+}
+#product-detail-container .detail-section--cta h2 { color: var(--vk-white); }
+#product-detail-container .detail-section--cta p { color: #cce0eb; max-width: 56ch; margin-top: 0.65rem; }
+@media (min-width: 901px) {
+  #spesifikasi {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4vw;
+  }
+  #spesifikasi .detail-section-head {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
   #spesifikasi .specs-accordion { max-width: none; width: 100%; }
 }
 
-/* Editorial content */
-main .article-grid { row-gap: 3rem; }
-main .article-card { border-radius: 0; }
-main .article-card-media { border-radius: var(--radius); }
-main .article-card-body :is(h2,h3) { font-size: clamp(1.35rem,2vw,2rem); font-weight: 650; line-height: 1.18; }
-main .article-card-body .link { color: var(--navy); }
-main .article-card-body .article-meta { color: var(--blue); }
-main .article-card-body .article-excerpt { line-height: 1.65; }
-main .article-card:hover .link { color: var(--blue); }
-#article-detail-container .article-body > p:not(.article-meta) { line-height: 1.85; font-size: 1.1rem; }
-#article-detail-container .article-cta-plain { background: var(--bg); padding: 2rem; margin-top: 3rem; }
-#article-detail-container .article-cta-plain strong { display: block; font-size: 1.45rem; letter-spacing: -.035em; }
-@media(min-width:851px) {
-  #articles-grid .article-card:first-child {
-    grid-column: 1/-1;
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    align-items: center;
-    gap: 4vw;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid var(--border);
-  }
-  #articles-grid .article-card:first-child h2 { font-size: clamp(1.8rem,3vw,3.2rem); }
-  #articles-grid .article-card:first-child p.article-excerpt { font-size: 1.05rem; }
+/* ---------- Editorial Articles (/artikel/ & /artikel/[slug]/) ---------- */
+main .filter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(200px, 0.5fr);
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
 }
-[data-page=privasi] main .article-body { max-width: 1320px; }
-[data-page=privasi] main .article-body section {
+main .filter-row .field-control {
+  border-radius: var(--radius-pill);
+  padding-inline: 1.15rem;
+}
+main .article-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+}
+main .article-card {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  border-radius: 0;
+}
+main .article-card-media {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--vk-mist);
+}
+main .article-card-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+main .article-card-body { padding: 1.15rem 0 0; }
+main .article-card-body .article-meta {
+  color: var(--vk-accent-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.45rem;
+}
+main .article-card-body :is(h2, h3) {
+  font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+main .article-card-body .link { color: var(--vk-ink); font-weight: 650; }
+main .article-card:hover .link { color: var(--vk-accent-ink); }
+main .article-card-body .article-excerpt {
+  margin-top: 0.55rem;
+  color: var(--vk-muted);
+  line-height: 1.6;
+}
+#article-detail-container article { max-width: 780px; margin-inline: auto; }
+#article-detail-container .article-body picture {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+#article-detail-container .article-body > p:not(.article-meta) {
+  line-height: 1.8;
+  font-size: 1.0625rem;
+  color: var(--vk-text);
+}
+#article-detail-container .article-cta-plain {
+  background: var(--vk-teal-dark);
+  color: #d6e4ec;
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-top: 2.5rem;
+}
+#article-detail-container .article-cta-plain strong {
+  display: block;
+  color: var(--vk-white);
+  font-size: 1.35rem;
+  margin-bottom: 0.35rem;
+}
+@media (min-width: 851px) {
+  #articles-grid .article-card:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--vk-border);
+  }
+  #articles-grid .article-card:first-child h2 { font-size: clamp(1.7rem, 2.5vw, 2.45rem); }
+}
+
+/* ---------- Privacy (/kebijakan-privasi/) ---------- */
+[data-page="privasi"] main .article-body { max-width: 1200px; }
+[data-page="privasi"] main .article-body section {
   display: grid;
   grid-template-columns: 2fr 3fr;
   gap: 1rem 3rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--vk-border);
   padding-block: 2.25rem;
   margin: 0;
 }
-[data-page=privasi] main .article-body section > :not(h2) { grid-column: 2; margin: 0; }
-[data-page=privasi] main .article-body section h2 { font-size: clamp(1.25rem,1.8vw,1.65rem); line-height: 1.25; }
-[data-page=tentang] main .split { gap: 5vw; }
-[data-page=tentang] main .split .c-title { font-weight: 650; }
-[data-page=tentang] main .split picture img { aspect-ratio: 1.5; width: 100%; height: auto; object-fit: cover; }
-[data-page=tentang] .about-infra-grid { margin-top: 4rem; gap: 1.25rem; }
-[data-page=tentang] .infra-card { aspect-ratio: 1.4; border-radius: var(--radius); }
-[data-page=tentang] .infra-card-caption h3 { font-size: clamp(1.3rem,2vw,2rem); }
-main .contact-grid { gap: clamp(2rem,5vw,5rem); }
-.contact-grid .contact-visual-body { padding: 1.2rem 0; }
-.contact-grid .contact-visual-body strong { font-size: 1.4rem; line-height: 1.2; }
-.contact-grid .c-form-card { border-radius: 0; padding: clamp(1.25rem,3vw,3rem); border-top: 2px solid var(--blue); }
-.contact-grid .rows li { padding-block: 1rem; }
-.missing-page .empty-state { text-align: left; padding: clamp(2rem,6vw,6rem); }
-.missing-page strong { font-size: clamp(4rem,9vw,9rem); color: var(--blue); line-height: 1; }
-.missing-page h1 { font-size: clamp(2rem,3.5vw,3.5rem); margin-block: 1rem; }
+[data-page="privasi"] main .article-body section > :not(h2) { grid-column: 2; margin: 0; }
+[data-page="privasi"] main .article-body section h2 {
+  font-size: clamp(1.2rem, 1.65vw, 1.5rem);
+  line-height: 1.25;
+}
 
-@media(max-width:1100px) {
-  .service-list, #panduan-teknis .c-tech { grid-template-columns: repeat(2,minmax(0,1fr)); }
+/* ---------- About (/tentang-kami/) ---------- */
+[data-page="tentang"] main .split { gap: clamp(2rem, 4.5vw, 4.5rem); }
+[data-page="tentang"] main .split .c-title { font-weight: 650; }
+[data-page="tentang"] main .split picture {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
 }
-@media(max-width:850px) {
-  .consult-banner .band-copy, .consult-banner .actions { max-width: 65%; }
-  .consult-banner::before { background: linear-gradient(90deg,#eaf2ff 56%,transparent); }
-  [data-page=privasi] main .article-body section { display: block; }
-  [data-page=privasi] main .article-body section h2 { margin-bottom: 1rem; }
+[data-page="tentang"] main .split picture img {
+  aspect-ratio: 1.5;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border: 0;
 }
-@media(max-width:700px) {
-  main .consult-banner { display: flex; flex-direction: column-reverse; padding: 0; }
-  .consult-banner::before { content: none; }
-  .consult-banner .container { padding-block: 2.5rem; }
-  .consult-banner .band-copy, .consult-banner .actions { max-width: 100%; }
-  .consult-banner .actions { gap: .6rem; }
-  .consult-banner > img { position: static; width: 100%; height: auto; aspect-ratio: 2.1; z-index: auto; }
-  .service-list, #product-detail-container .product-grid, #panduan-teknis .c-tech { grid-template-columns: minmax(0,1fr); }
-  .service-list { gap: 3rem; }
-  main .article-grid { gap: 1.6rem; }
-  [data-page=tentang] .about-infra-grid { margin-top: 2rem; }
+[data-page="tentang"] .about-infra-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 3.5rem;
+  gap: 1.5rem;
 }
-@media(prefers-reduced-motion:no-preference) {
-  .service-entry:hover img, #panduan-teknis .m:hover img { transform: scale(1.035); }
-  .service-entry img, #panduan-teknis .m img { transition: transform .55s ease-out; }
-  :is(.service-info,.card-specs) summary::after, .consult-banner a span, .home-content .link span { transition: transform .3s ease-out; }
-  :is(.consult-banner a, .home-content .link):is(:hover,:focus-visible) span { transform: translateX(4px); }
+[data-page="tentang"] .infra-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.45;
+  border-radius: var(--radius-lg);
+  background: var(--vk-teal-dark);
 }
-@media(prefers-reduced-motion:reduce) {
-  main :is(.article-card-media,.wiz-opt-box,.infra-card,.service-entry) img { transition: none; transform: none; }
+[data-page="tentang"] .infra-card picture,
+[data-page="tentang"] .infra-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-page="tentang"] .infra-card-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 2.5rem 1.75rem 1.5rem;
+  background: linear-gradient(180deg, transparent, rgba(9, 19, 27, 0.88) 72%);
+  color: var(--vk-white);
+}
+[data-page="tentang"] .infra-card-caption h3 {
+  color: var(--vk-white);
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  margin-bottom: 0.35rem;
+}
+[data-page="tentang"] .infra-card-caption p { color: #d5e2ea; font-size: 0.9375rem; }
+
+/* ---------- Contact (/kontak/) ---------- */
+main .contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+.contact-grid .contact-visual-card {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  margin-bottom: 1.75rem;
+}
+.contact-grid .contact-visual-media {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+.contact-grid .contact-visual-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.contact-grid .contact-visual-body { padding: 1.15rem 0 0; color: var(--vk-muted); }
+.contact-grid .contact-visual-body strong {
+  display: block;
+  color: var(--vk-ink);
+  font-size: 1.25rem;
+  margin-bottom: 0.35rem;
+}
+.contact-grid .c-form-card {
+  background: var(--vk-mist);
+  border: 1px solid var(--vk-border);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+.contact-grid .rows li { padding-block: 0.95rem; }
+
+/* ---------- 404 ---------- */
+.missing-page .empty-state {
+  text-align: left;
+  padding: clamp(2.25rem, 5vw, 4.5rem);
+  background: var(--vk-mist);
+  border: 0;
+}
+.missing-page strong {
+  display: block;
+  font-size: clamp(4rem, 8.5vw, 7.5rem);
+  color: var(--vk-teal-dark);
+  line-height: 1;
+}
+.missing-page h1 { font-size: clamp(1.75rem, 3vw, 2.75rem); margin-block: 0.75rem; }
+
+/* ---------- Responsive breakpoints ---------- */
+@media (max-width: 1100px) {
+  .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+  main .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  main .contact-grid .c-form-card { order: -1; }
+  [data-page="privasi"] main .article-body section { display: block; }
+  [data-page="privasi"] main .article-body section h2 { margin-bottom: 0.85rem; }
+}
+@media (max-width: 700px) {
+  .service-list,
+  #product-detail-container .detail-section--related .product-grid,
+  main .article-grid,
+  main .filter-row,
+  [data-page="tentang"] .about-infra-grid { grid-template-columns: minmax(0, 1fr); }
+  .service-list { gap: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .service-entry img,
+  .article-card-media img { transition: transform 480ms ease-out; }
+  .service-entry:hover img,
+  .article-card:hover .article-card-media img { transform: scale(1.035); }
+  :is(.service-info, .card-specs) summary::after { transition: transform 240ms ease-out; }
 }

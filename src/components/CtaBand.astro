@@ -1,5 +1,4 @@
 ---
-import Photo from './Photo.astro';
 import { CTA_VARIANTS, buildWhatsAppUrl, type CtaVariantKey } from '../data/config';
 
 interface Props {
@@ -12,25 +11,117 @@ const item = CTA_VARIANTS[variant];
 const waUrl = buildWhatsAppUrl(item.waMessage);
 ---
 
-<section class="consult-banner" aria-label={ariaLabel}>
-  <Photo src={variant === "home" ? "/assets/images/services/denah.webp" : "/assets/images/products/kamera-putar.webp"} alt="" />
-  <div class="container">
-    <div class="band-copy">
+<section class="vk-cta-band" aria-label={ariaLabel}>
+  <div class="container vk-cta-grid">
+    <div class="vk-cta-copy">
+      <p class="vk-cta-eyebrow">{item.eyebrow}</p>
       <h2>{item.title}</h2>
       <p>{item.text}</p>
+      <a href={item.altHref} class="vk-cta-secondary">
+        {item.altLabel}
+        <span aria-hidden="true">›</span>
+      </a>
     </div>
-    <div class="actions">
+
+    <div class="vk-cta-action">
       <a
         href={waUrl}
         data-wa-link={variant}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn--primary"
+        class="vk-cta-display-link"
       >
-        {item.cta} <span aria-hidden="true">↗</span>
+        <span>{item.cta}</span>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" />
+        </svg>
       </a>
-      <a href={item.altHref} class="link">{item.altLabel} <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
 
+<style>
+  .vk-cta-band {
+    background: var(--vk-teal-dark);
+    color: var(--vk-white);
+    padding-block: clamp(3.75rem, 6.5vw, 5.75rem);
+  }
+  .vk-cta-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .vk-cta-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--vk-accent-dark);
+    margin-bottom: 0.65rem;
+  }
+  .vk-cta-copy h2 {
+    color: var(--vk-white);
+    font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+    font-weight: 650;
+    line-height: 1.16;
+    max-width: 24ch;
+  }
+  .vk-cta-copy p {
+    margin-top: 0.75rem;
+    color: #c8dae5;
+    font-size: 1rem;
+    line-height: 1.62;
+    max-width: 46ch;
+  }
+  .vk-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    color: var(--vk-accent-dark);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    min-height: 40px;
+  }
+  .vk-cta-secondary:hover {
+    color: var(--vk-white);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .vk-cta-action {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .vk-cta-display-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--vk-white);
+    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    padding-block: 0.5rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 220ms ease, color 220ms ease;
+  }
+  .vk-cta-display-link svg {
+    flex-shrink: 0;
+    transition: transform 240ms ease;
+  }
+  .vk-cta-display-link:hover {
+    color: var(--vk-accent-dark);
+    border-bottom-color: rgba(91, 196, 230, 0.55);
+  }
+  .vk-cta-display-link:hover svg {
+    transform: translateX(6px);
+  }
+  .vk-cta-band :focus-visible { outline-color: var(--vk-accent-dark); }
+
+  @media (max-width: 850px) {
+    .vk-cta-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .vk-cta-action { justify-content: flex-start; }
+    .vk-cta-display-link { font-size: clamp(1.75rem, 7.5vw, 2.35rem); }
+    .vk-cta-display-link svg { width: 26px; height: 26px; }
+  }
+</style>

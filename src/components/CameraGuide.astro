@@ -1,0 +1,112 @@
+---
+import '../styles/camera-guide.css';
+
+const locations = [
+  { scene: 'gudang', label: 'Gudang', location: 'gudang', icon: 'M2 7l10-4 10 4v14H2ZM6 21V10h12v11M6 14h12M6 17h12' },
+  { scene: 'toko', label: 'Toko', location: 'retail', icon: 'M4 11v10h16V11M5 3h14l3 6a3.3 3.3 0 0 1-6.6 0 3.4 3.4 0 0 1-6.8 0A3.3 3.3 0 0 1 2 9ZM9 21v-6h6v6' },
+  { scene: 'kantor', label: 'Kantor', location: 'perkantoran', icon: 'M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M9 7h2m2 0h2M9 11h2m2 0h2M9 15h2m2 0h2M10 21v-3h4v3' },
+  { scene: 'pabrik', label: 'Pabrik', location: 'industri', icon: 'M3 21V10l7-4v5l6-4v5h5v9zM17 12l.7-9h2.6l.7 9M7 16v1m4-1v1m4-1v1' },
+];
+const directions = [
+  ['up','Atas','M6 15l6-6 6 6'], ['left','Kiri','M15 6l-6 6 6 6'],
+  ['right','Kanan','M9 6l6 6-6 6'], ['down','Bawah','M6 9l6 6 6-6'],
+];
+---
+
+<section id="panduan-teknis" class="pov" aria-labelledby="h-tech">
+  <div class="container">
+    <div class="pov-heading">
+      <div>
+        <p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m0 8v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3m0-8V5a2 2 0 0 0-2-2h-3"/><circle cx="12" cy="12" r="4.5"/></svg>
+          Panduan memilih CCTV
+        </p>
+        <h2 id="h-tech" class="c-title">Coba sudut pandang kamera</h2>
+      </div>
+      <div class="pov-switch pov-places" role="group" aria-label="Lokasi simulasi">
+        {locations.map(({ scene, label, location, icon }, i) => (
+          <button data-scene={scene} data-location={location} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon}/></svg>{label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="pov-demo">
+      <div class="pov-mount">
+        <div class="pov-monitor">
+          <div class="pov-screen">
+            <canvas class="pov-image" tabindex="0" role="group" aria-label="Pandangan kamera" aria-describedby="pov-keys"></canvas>
+            <p id="pov-keys" class="sr-only">Gunakan tombol panah untuk mengarahkan PTZ, tambah dan kurang untuk zoom, dan Home untuk kembali ke posisi awal.</p>
+            <div class="pov-osd" aria-hidden="true">
+              <span class="pov-id">CAM 01</span>
+              <time></time>
+            </div>
+            <div class="pov-cross" aria-hidden="true"></div>
+            <div class="pov-meter" aria-hidden="true"></div>
+            <div class="pov-pad" role="group" aria-label="Arah kamera">
+              {directions.map(([key, name, path]) => (
+                <button data-move={key} aria-label={name} title={name}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>
+                </button>
+              ))}
+              <button class="pov-home" aria-label="Kembali ke posisi awal" title="Kembali ke posisi awal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>
+              </button>
+            </div>
+            <div class="pov-loading" role="status">Menyiapkan simulasi…</div>
+          </div>
+          <div class="pov-toolbar">
+            <div class="pov-zoom">
+              <button data-zoom="-1" aria-label="Perkecil tampilan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <input type="range" min="1" max="6" step="0.1" value="1" aria-label="Zoom kamera"/>
+              <button data-zoom="1" aria-label="Perbesar tampilan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              <span class="pov-ratio">1.0×</span>
+            </div>
+            <button class="pov-scan" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16c-3-.8-5-2.4-5-4 0-2.8 4.5-5 10-5s10 2.2 10 5-4.5 5-10 5m3-3-3 3 3 3"/></svg>
+              <span>Putar 360°</span>
+            </button>
+            <button class="pov-reset" aria-label="Atur ulang zoom" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Atur ulang
+            </button>
+            <button class="pov-expand" aria-label="Layar penuh" title="Layar penuh" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="pov-aside">
+        <div class="pov-switch pov-types" role="group" aria-label="Jenis kamera">
+          <button data-type="ptz" aria-pressed="true">PTZ 360°</button>
+          <button data-type="fixed" aria-pressed="false">Kamera tetap</button>
+        </div>
+        <div class="pov-device" aria-hidden="true">
+          <canvas></canvas>
+        </div>
+        <div class="pov-copy">
+          <h3>Kamera PTZ</h3>
+          <p>Geser tampilan untuk melihat sekeliling gudang. Perbesar gambar untuk memeriksa detail di rak.</p>
+        </div>
+        <a href="/produk/?solusi=gudang#perencana-sistem" class="pov-plan">
+          <span>Rencanakan CCTV gudang</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="pov-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+      Simulasi interaktif. Jangkauan putar, zoom, dan ketajaman gambar bergantung pada tipe kamera dan kondisi lokasi.
+    </p>
+    <dialog id="pov-dialog" aria-label="Simulasi kamera layar penuh"></dialog>
+  </div>
+</section>
+<script>
+  const section = document.getElementById('panduan-teknis')!;
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    observer.disconnect();
+    import('../scripts/camera-guide').then(({ initGuide }) => initGuide(section));
+  }, { rootMargin: '420px' });
+  observer.observe(section);
+</script>

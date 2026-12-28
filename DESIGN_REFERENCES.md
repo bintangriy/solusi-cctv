@@ -1,6 +1,21 @@
 # Referensi desain Solusi CCTV
 
-## Arah desain dan perbandingan
+## Tampilan beranda saat ini (Base Design Verkada)
+
+[Desktop 1440 px](docs/screenshots/ui-1440.jpg) · [Ponsel 390 px](docs/screenshots/ui-390.jpg) · [Analisis & Token Desain](docs/design/reference-analysis.md)
+
+- Seluruh sistem desain mengadaptasi base visual **Verkada** (`verkada.com` dan `verkada.com/security-cameras/`): palet obsidian `#09131B`, deep security teal `#14374B`, elevated teal `#115174`, charcoal slate `#2C3E4C`, mist gray `#EAEFF3`, aksen cyan-blue `#0076A3` / `#00658C` (terang) dan `#89DCF5` (gelap), tipografi `Manrope Variable`, serta tombol berbentuk pill (`9999px`).
+- **Header & Footer:** Top bar putih bersih `72 px` dengan logo obsidian-cyan, navigasi tengah, dan pasangan tombol pill (`Rencanakan` + `Konsultasi`). Footer putih 5 kolom dengan blok kontak dan tombol pill obsidian di sisi kanan.
+- **Beranda:** Hero full-bleed video *autoplay* gelap (`#02131F`, `cctv-hero.mp4` tanpa tombol putar/jeda), strip 5 merek (`Hikvision`, `Dahua`, `Ezviz`, `HiLook`, `Imou`), karosel 6 kartu portrait solusi lokasi dengan tombol pill lebar penuh, band proses 5 tahap interaktif (`#14374B` + kartu `#115174`), showcase video dukungan *autoplay* (`#EAEFF3`, `cctv-gedung.mp4`), 4 pilar standar kerja (`#2C3E4C`), grid 6 perangkat gaya Verkada (`#EAEFF3`), FAQ, dan band CTA penutup asimetris (`#14374B`).
+- **Halaman dalam:** Seluruh subpage (`/produk/`, `/layanan/`, `/tentang-kami/`, `/artikel/`, `/kontak/`, `/kebijakan-privasi/`) memakai hero dark-teal `#14374B` terpadu, kartu berkontur halus, dan tombol pill konsisten.
+- **Verifikasi Quality Gate 2:** Build Astro `22` halaman sukses tanpa peringatan, nol *horizontal overflow* di `390 / 768 / 1440 px`, nol galat konsol/aset, dan **0 pelanggaran WCAG `axe-core`** pada seluruh 10 templat halaman (desktop & ponsel).
+- Bagian proyek dan testimoni tetap otomatis muncul ketika `COMPANY_CONFIG.projects` dan `COMPANY_CONFIG.testimonials` di [config.ts](src/data/config.ts) terisi.
+
+## Arsip desain sebelumnya
+
+Bagian berikut mendokumentasikan iterasi sebelum pembaruan beranda, navigasi, dan katalog.
+
+### Arah desain dan perbandingan
 
 [Galeri sebelum dan sesudah](docs/redesign/index.html) memuat 10 jenis halaman, masing-masing pada 1440 dan 390 px. Buka berkas HTML lokal di browser bersama folder gambarnya. Untuk halaman dinamis dipilih satu artikel dan satu perangkat sebagai contoh. Pengambilan gambar memakai mode pengurangan gerak agar video tidak mengganggu perbandingan.
 
@@ -33,13 +48,13 @@ Kedua situs ditinjau dari atas sampai bawah di Chrome sebelum implementasi. Angk
 | Privasi | Kebijakan | Inovasi Media, informasi teknis | Judul dan uraian dipisahkan dalam dua kolom yang bertumpuk di layar kecil. |
 | 404 | Navigasi pemulihan | Inovasi Media, ajakan tindakan | Angka 404, penjelasan dan dua arah navigasi rata kiri. |
 
-## Palet dan komponen terkunci
+### Palet dan komponen terkunci
 
 Audit sebelum dan sesudah menggunakan token dari `src/styles/editorial.css` dan gaya dasar proyek. Judul `#151b24`, teks `#303947`, teks sekunder `#535f70`, latar `#f4f7fa`, permukaan putih, garis `#d7dee7`, aksi `#164fe5` dan hover `#1239ac`. Alias `--green` dan `--blue-ink` tetap merujuk ke `--blue`. Garis beranda `#ced9e8`, bidang konsultasi `#eaf2ff` dan tombol WhatsApp mengambang `#087858` menggunakan warna lama.
 
 Hero, navbar dan footer tetap menggunakan implementasi sebelumnya. Semua cuplikan hero yang dibandingkan identik. Pada sebagian cuplikan footer ada pergeseran piksel karena tinggi isi di atasnya berubah. Teks navbar 404 desktop juga memperlihatkan variasi rasterisasi. Tidak ada perubahan komponen atau aturan visual ketiganya dalam iterasi ini.
 
-## Referensi pendukung
+### Referensi pendukung
 
 Shadcnblocks dan 21st.dev mendokumentasikan pola dasar. Implementasi menggunakan HTML dari Astro, CSS dan JavaScript native. Akses otomatis ulang ke [Product Gallery 23](https://www.shadcnblocks.com/block/product-gallery23) mendapat respons 429 dari Vercel. Halaman tercantum dalam indeks pencarian, tetapi pratinjau langsung belum dapat diverifikasi ulang.
 
@@ -67,7 +82,7 @@ Shadcnblocks dan 21st.dev mendokumentasikan pola dasar. Implementasi menggunakan
 | Halaman dalam | Ajakan konsultasi dan navigasi 404 | cta10 | [cta10](https://www.shadcnblocks.com/block/cta10) | Memberi pilihan tindakan lanjutan | CTA terang dengan foto kamera, tombol utama biru dan tautan sekunder. Halaman 404 mempertahankan bidang terang |
 | Global | Footer | footer7 | [footer7](https://www.shadcnblocks.com/block/footer7) | Memisahkan navigasi dan kontak | Footer biru muda dengan kontak beraksen biru, dua kolom navigasi di ponsel dan kebijakan privasi di baris hak cipta |
 
-## Beranda dan interaksi
+### Beranda dan interaksi
 
 | Section | Komponen | Sumber | Direct URL | Adaptasi | Interaksi |
 | --- | --- | --- | --- | --- | --- |
@@ -81,14 +96,14 @@ Shadcnblocks dan 21st.dev mendokumentasikan pola dasar. Implementasi menggunakan
 
 Pemilihan CTA membandingkan [CTA 11](https://www.shadcnblocks.com/block/cta11) dan CTA 18 serta [Motion Button](https://21st.dev/@Shatlyk1011/components/motion-button) dan [Animated Arrow Button](https://21st.dev/@nextjsshop/components/animated-arrow-button). Foto tunggal memberi ruang untuk judul dan dua pilihan tindakan. Seluruh transisi mengikuti preferensi pengurangan gerak.
 
-## Eksplorasi warna terdahulu
+### Eksplorasi warna terdahulu
 
 Tiga interpretasi dari [tema Shadcnblocks](https://www.shadcnblocks.com/themes), dengan nilai warna khusus untuk situs ini.
 
 - **Vercel** memakai putih, grafit dan hitam (#171717). Hierarki jelas tetapi aksi kurang menonjol pada foto monokrom.
 - **Supabase** memakai putih, hijau pucat dan zamrud (#087858). Cocok untuk kontak, tetapi bersaing dengan warna WhatsApp.
 - **Linear** memakai putih #FFFFFF, abu sejuk #F4F7FA, tinta #151B24 dan biru #164FE5. Dipilih agar langkah perencanaan dan tautan terlihat jelas di atas foto netral.
-## Implementasi akhir
+### Implementasi akhir
 
 Gunakan `/` untuk membandingkan hero dan `/#lokasi` untuk membuka pemilih lokasi. Pada `/produk/?solusi=gudang#perencana-sistem` lokasi sudah dipilih. Katalog ada di `/produk/#katalog`. Galeri dua foto tersedia di `/produk/wireless-smart-3mp/`.
 

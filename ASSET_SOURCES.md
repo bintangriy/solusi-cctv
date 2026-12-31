@@ -9,9 +9,16 @@
 
 ## Simulasi kamera di Panduan Memilih
 
-Seluruh empat lokasi simulasi ([gudang](src/scripts/warehouse.ts), [toko](src/scripts/shop.ts), [kantor](src/scripts/office.ts), dan [pabrik](src/scripts/factory.ts)), [konfigurasi sudut kamera PTZ dan kamera tetap](src/scripts/camera-scenes.ts), serta [model perangkat kamera](src/scripts/ptz-model.ts) dibangun langsung di proyek dengan Three.js menggunakan gaya ilustrasi 3D kartun yang seragam. Setiap lokasi memiliki dua titik pasang terpisah: kamera PTZ di area tengah yang dapat diputar 360° dan kamera tetap di sudut kanan atas dengan sudut pandang terarah.
+[Model kamera PTZ dan kamera tetap](src/scripts/ptz-model.ts) dibuat di proyek dengan Three.js; pratinjau statis `ptz.webp` dan `fixed.webp` merupakan render model yang sama untuk peramban tanpa WebGL 2.
 
-Untuk peramban tanpa WebGL 2, berkas WebP di `public/assets/images/pov/` (`gudang.webp`, `toko.webp`, `kantor.webp`, `pabrik.webp`, versi `*-fixed.webp`, serta `ptz.webp` dan `fixed.webp`) merupakan hasil render lokal dari model 3D yang sama. Waktu pada layar mengikuti jam perangkat pengunjung dan simulasi tidak terhubung ke kamera langsung.
+Seluruh empat latar lokasi simulasi menggunakan foto panorama 360° realistis dari [Poly Haven](https://polyhaven.com/license) dengan lisensi [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Versi JPG tonemapped diperkecil ke 4096×2048 dan dikonversi ke WebP 2:1 untuk disajikan langsung dari domain situs. Waktu pada layar mengikuti jam perangkat pengunjung dan simulasi tidak terhubung ke kamera langsung.
+
+| Lokasi | Berkas | Foto sumber | Kreator |
+|---|---|---|---|
+| Gudang | [gudang.webp](public/assets/images/pov/gudang.webp) | [Gear Store](https://polyhaven.com/a/gear_store) | Dimitrios Savva dan Jarod Guest |
+| Toko | [toko.webp](public/assets/images/pov/toko.webp) | [Decor Shop](https://polyhaven.com/a/decor_shop) | Sergej Majboroda |
+| Kantor | [kantor.webp](public/assets/images/pov/kantor.webp) | [St. Fagans Interior](https://polyhaven.com/a/st_fagans_interior) | Morgan Evans |
+| Pabrik | [pabrik.webp](public/assets/images/pov/pabrik.webp) | [Industrial Workshop Foundry](https://polyhaven.com/a/industrial_workshop_foundry) | Dimitrios Savva dan Jarod Guest |
 
 ## Video beranda
 

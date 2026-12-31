@@ -1,5 +1,6 @@
 import {
-  PCFShadowMap, PerspectiveCamera, Scene, WebGLRenderer,
+  LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, PerspectiveCamera,
+  RepeatWrapping, Scene, SphereGeometry, SRGBColorSpace, Texture, WebGLRenderer,
 } from 'three';
 import { locations, portraitLens, type LocationName } from './camera-scenes';
 import { createCameraModel } from './ptz-model';
@@ -8,7 +9,7 @@ const rad = Math.PI / 180;
 const source = (name: string) => '/assets/images/pov/' + name + '.webp';
 
 // Projection at unit distance. Cap the vertical FOV in portrait fullscreen so
-// the frame stays undistorted across narrow viewports.
+// the image stays undistorted across narrow viewports.
 export const halfWidthAt = (aspect: number, zoom: number, fov = 94) =>
   Math.min(Math.tan(fov * .5 * rad), portraitLens * aspect) / zoom;
 
@@ -20,61 +21,51 @@ function loadImage(url: string) {
   });
 }
 
-// A browser without WebGL 2 can still pan around a pre-rendered cartoon
-// panorama in PTZ mode and inspect the upper-right fixed mount render.
+function panoramaGeometry() {
+  const sphere = new SphereGeometry(10, 128, 80);
+  sphere.scale(-1, 1, 1);
+  const material = new MeshBasicMaterial();
+  const scene = new Scene();
+  scene.add(new Mesh(sphere, material));
+  return { scene, material };
+}
+
+// A browser without WebGL 2 can still look around the 360° photograph by
+// projecting each output ray onto the equirectangular bitmap.
 function softwareView(canvas: HTMLCanvasElement) {
   const screen = canvas.getContext('2d')!;
+  const cache = new Map<LocationName, Uint32Array>();
   let pixels: Uint32Array | null = null;
-  let fixedImage: HTMLImageElement | null = null;
-  const width = 2048, height = width / 2;
+  const width = 3072, height = width / 2;
   return {
-    load(panorama: HTMLImageElement, fixed: HTMLImageElement) {
+    has(name: LocationName) {
+      return cache.has(name);
+    },
+    select(name: LocationName) {
+      pixels = cache.get(name) ?? null;
+    },
+    load(name: LocationName, image: HTMLImageElement) {
       const buffer = document.createElement('canvas');
       buffer.width = width;
       buffer.height = height;
       const ctx = buffer.getContext('2d')!;
-      ctx.drawImage(panorama, 0, 0, width, height);
-      pixels = new Uint32Array(ctx.getImageData(0, 0, width, height).data.buffer);
+      ctx.drawImage(image, 0, 0, width, height);
+      const data = new Uint32Array(ctx.getImageData(0, 0, width, height).data.buffer);
       buffer.width = buffer.height = 0;
-      fixedImage = fixed;
+      cache.set(name, data);
+      pixels = data;
     },
-    render(pan: number, tilt: number, zoom: number, aspect: number, ptz: boolean) {
-      if (!ptz) {
-        if (!fixedImage) return;
-        const w = Math.min(1280, Math.max(1, Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 1.5))));
-        const h = Math.max(1, Math.round(w / aspect));
-        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-        const imgAspect = fixedImage.naturalWidth / fixedImage.naturalHeight;
-        let sw = fixedImage.naturalWidth, sh = fixedImage.naturalHeight;
-        if (imgAspect > aspect) sw = sh * aspect;
-        else sh = sw / aspect;
-        sw /= zoom;
-        sh /= zoom;
-        screen.drawImage(
-          fixedImage,
-          (fixedImage.naturalWidth - sw) * .5,
-          (fixedImage.naturalHeight - sh) * .5,
-          sw,
-          sh,
-          0,
-          0,
-          w,
-          h,
-        );
-        return;
-      }
+    render(bearing: number, pitch: number, lens: number, aspect: number) {
       if (!pixels) return;
-      const lens = halfWidthAt(aspect, zoom);
       const w = Math.min(800, canvas.clientWidth, Math.floor(720 * aspect));
       const h = Math.round(w / aspect);
       if (!w || !h) return;
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
       const frame = screen.createImageData(w, h);
       const dest = new Uint32Array(frame.data.buffer);
-      const pitch = tilt * rad;
       const sin = Math.sin(pitch), cos = Math.cos(pitch);
       const unit = width / (2 * Math.PI);
-      const offset = ((Math.PI + pan * rad) % (2 * Math.PI)) * unit + 2 * width;
+      const offset = ((bearing % (2 * Math.PI)) + 2 * Math.PI) * unit + width;
       const delta = 2 * lens / w;
       let index = 0;
       for (let j = 0; j < h; j++) {
@@ -96,13 +87,10 @@ function softwareView(canvas: HTMLCanvasElement) {
 export function createView(canvas: HTMLCanvasElement, modelCanvas: HTMLCanvasElement) {
   const context = canvas.getContext('webgl2', { antialias: true, alpha: false });
   const renderer = context ? new WebGLRenderer({ canvas, context, antialias: true }) : null;
-  if (renderer) {
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = PCFShadowMap;
-  }
   const fallback = renderer ? null : softwareView(canvas);
-  const camera = new PerspectiveCamera(60, 1, .05, 120);
-  const scenes = new Map<LocationName, Scene>();
+  const camera = new PerspectiveCamera(60, 1, .05, 100);
+  const panorama = panoramaGeometry();
+  const textures = new Map<LocationName, Texture>();
   const model = renderer && modelCanvas.getContext('webgl2', { antialias: true, alpha: true })
     ? createCameraModel(modelCanvas) : null;
   const poster = new Image();
@@ -113,55 +101,69 @@ export function createView(canvas: HTMLCanvasElement, modelCanvas: HTMLCanvasEle
 
   let generation = 0;
   let current: LocationName | null = null;
-  let scene: Scene | null = null;
 
   async function load(name: LocationName) {
     const request = ++generation;
     current = name;
     if (renderer) {
-      let cached = scenes.get(name);
-      if (!cached) {
-        cached = locations[name].create();
-        scenes.set(name, cached);
+      const cached = textures.get(name);
+      if (cached) {
+        panorama.material.map = cached;
+        panorama.material.needsUpdate = true;
+        return;
       }
-      if (request !== generation) return;
-      scene = cached;
+    } else if (fallback!.has(name)) {
+      fallback!.select(name);
       return;
     }
-    const [panorama, fixed] = await Promise.all([
-      loadImage(source(name)),
-      loadImage(source(name + '-fixed')),
-    ]);
+
+    const image = await loadImage(source(name));
     if (request !== generation) return;
-    fallback!.load(panorama, fixed);
+
+    if (fallback) {
+      fallback.load(name, image);
+    } else {
+      const texture = new Texture(image);
+      texture.colorSpace = SRGBColorSpace;
+      texture.wrapS = RepeatWrapping;
+      texture.generateMipmaps = true;
+      texture.minFilter = LinearMipmapLinearFilter;
+      texture.magFilter = LinearFilter;
+      texture.anisotropy = Math.min(8, renderer!.capabilities.getMaxAnisotropy());
+      texture.needsUpdate = true;
+      textures.set(name, texture);
+      panorama.material.map = texture;
+      panorama.material.needsUpdate = true;
+    }
   }
 
   function draw(pan: number, tilt: number, zoom: number, ptz: boolean) {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height || !current) return;
+    const spec = locations[current];
     const aspect = width / height;
+    const lens = halfWidthAt(aspect, zoom, ptz ? 94 : spec.fixedFov);
+    const activePan = ptz ? pan : spec.fixedPan;
+    const activeTilt = ptz ? tilt : spec.fixedTilt;
+    const centre = spec.centre * 2 * Math.PI;
+
     if (renderer) {
-      if (!scene) return;
-      const spec = locations[current];
-      const lens = halfWidthAt(aspect, zoom, ptz ? 94 : spec.fixedFov);
+      if (!panorama.material.map) return;
       const scale = Math.min(devicePixelRatio, 1.75, 1920 / width, 1350 / height);
       const w = Math.round(width * scale), h = Math.round(height * scale);
       if (w !== canvas.width || h !== canvas.height) renderer.setSize(w, h, false);
       camera.aspect = aspect;
       camera.fov = 2 * Math.atan(lens / aspect) / rad;
       camera.updateProjectionMatrix();
-      if (ptz) {
-        camera.position.set(...spec.ptz);
-        camera.rotation.set(tilt * rad, -pan * rad, 0, 'YXZ');
-      } else {
-        camera.position.set(...spec.fixed);
-        camera.lookAt(...spec.target);
-      }
-      renderer.render(scene, camera);
+      // After inverting the sphere along X, forward (-Z) corresponds to U=.75.
+      const yaw = activePan * rad + centre - 1.5 * Math.PI;
+      camera.rotation.set(activeTilt * rad, -yaw, 0, 'YXZ');
+      renderer.render(panorama.scene, camera);
     } else {
-      fallback!.render(pan, tilt, zoom, aspect, ptz);
+      fallback!.render(centre + activePan * rad, activeTilt * rad, lens, aspect);
     }
-    if (model) model.update(pan, tilt, zoom, ptz);
+
+    if (model) model.update(pan, ptz ? tilt : spec.fixedTilt, zoom, ptz);
     else {
       const url = source(ptz ? 'ptz' : 'fixed');
       if (poster.getAttribute('src') !== url) poster.src = url;

@@ -1,11 +1,40 @@
 ---
-import CameraGuide from '../../components/CameraGuide.astro';
+import Photo from '../../components/Photo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import SystemPlanner from '../../components/SystemPlanner.astro';
 import '../../styles/planner.css';
-import { COMPANY_CONFIG } from '../../data/config';
+import { COMPANY_CONFIG, WA_TEMPLATES, buildWhatsAppUrl } from '../../data/config';
+
+const generalWaUrl = buildWhatsAppUrl(WA_TEMPLATES.general);
+
+const techGuides = [
+  {
+    img: 'dinding',
+    title: 'Kamera indoor',
+    desc: 'Pasang kamera di sudut ruangan agar pintu masuk dan area aktivitas terlihat dalam satu gambar.',
+    fit: 'lobi, meja kasir, dan ruang kerja',
+  },
+  {
+    img: 'perimeter',
+    title: 'Kamera outdoor',
+    desc: 'Untuk area terbuka, pilih kamera tahan hujan dan debu dengan fitur penglihatan malam.',
+    fit: 'gerbang, halaman, dan area parkir',
+  },
+  {
+    img: 'jaringan',
+    title: 'Kamera IP dengan PoE & NVR',
+    desc: 'PoE menyalurkan daya dan data lewat satu kabel per kamera. NVR menyimpan rekaman dari semua titik di satu tempat.',
+    fit: 'kantor bertingkat dan gudang dengan banyak kamera',
+  },
+  {
+    img: 'kamera-putar',
+    title: 'Kamera PTZ & nirkabel',
+    desc: 'Pilih PTZ untuk mengarahkan kamera dan memperbesar detail dari jauh. Jika kabel data sulit dipasang, pertimbangkan kamera nirkabel.',
+    fit: 'lapangan dan area bongkar muat',
+  },
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -50,7 +79,47 @@ const jsonLd = {
 
     <SystemPlanner />
 
-    <CameraGuide />
+    <!-- Simulasi 360° disimpan di src/components/CameraGuide.astro; halaman aktif memakai panduan teknis ringkas. -->
+    <section class="c-section" id="panduan-teknis" aria-labelledby="h-tech">
+      <div class="container">
+        <div class="c-head">
+          <h2 class="c-title" id="h-tech">Panduan memilih kamera CCTV</h2>
+          <p class="c-lead">
+            Sesuaikan kamera dengan lokasi pemasangan, jarak pandang, dan jalur kabel.
+          </p>
+        </div>
+        <div class="c-tech">
+          {
+            techGuides.map((item) => (
+              <article class="c-tech-item">
+                <div class="m">
+                  <picture>
+                    <Photo src={'/assets/images/products/' + item.img + '.webp'} sizes="(max-width: 700px) 100vw, (max-width: 1320px) 50vw, 600px" />
+                  </picture>
+                </div>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                  <p class="fit"><strong>Cocok untuk</strong> {item.fit}.</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+        <div class="c-tech-foot">
+          <p class="c-note">Tidak yakin jenis mana yang cocok untuk lokasi Anda?</p>
+          <a
+            href={generalWaUrl}
+            data-wa-link="general"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline"
+          >
+            Tanyakan ke tim teknis
+          </a>
+        </div>
+      </div>
+    </section>
 
     <CtaBand variant="planner" ariaLabel="Lanjutkan konsultasi" />
   </main>

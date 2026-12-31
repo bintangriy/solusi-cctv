@@ -3,20 +3,20 @@ import { createView, halfWidthAt } from './camera-view';
 
 const copy: Record<LocationName, { ptz: string; fixed: string }> = {
   gudang: {
-    ptz: 'Geser tampilan untuk melihat sekeliling gudang. Klik dua kali pada rak untuk memperbesar detailnya.',
-    fixed: 'Kamera terpasang di sudut kanan atas menghadap lorong yang sama. Perbesar gambar untuk melihat bagian rak yang keluar dari bingkai.',
+    ptz: 'Geser tampilan untuk melihat sekeliling rak penyimpanan dan pintu gudang. Klik dua kali pada rak untuk memperbesar detailnya.',
+    fixed: 'Kamera tetap terarah ke lorong rak dari satu sudut pandang tetap. Perbesar gambar untuk melihat bagian yang keluar dari bingkai.',
   },
   toko: {
-    ptz: 'Geser dari kasir ke rak barang dan pintu toko. Coba perbesar salah satu rak untuk melihat detailnya.',
-    fixed: 'Kamera tetap di sudut kanan atas memantau area belanja dan kasir. Saat diperbesar, sebagian area di tepi tidak terlihat.',
+    ptz: 'Geser dari area pajang ke meja layanan dan ruang belakang toko. Coba perbesar salah satu rak untuk melihat detailnya.',
+    fixed: 'Kamera tetap mengarah ke rak dan area transaksi dari satu sudut pandang. Saat diperbesar, bagian tepi tidak lagi terlihat.',
   },
   kantor: {
-    ptz: 'Geser tampilan dari area kerja ke resepsionis, ruang rapat, dan ruang server. Gunakan zoom untuk melihat meja atau pintu masuk lebih dekat.',
-    fixed: 'Kamera tetap di sudut kanan atas memantau area kerja dan resepsionis dari satu arah. Perbesar gambar untuk melihat detail di tengah ruangan.',
+    ptz: 'Geser tampilan dari meja resepsionis ke lobi, koridor pintu, dan akses tangga kantor. Gunakan zoom untuk memeriksa area pintu lebih dekat.',
+    fixed: 'Kamera tetap memantau akses koridor dan tangga dari satu arah. Perbesar gambar untuk melihat detail di tengah bingkai.',
   },
   pabrik: {
-    ptz: 'Arahkan kamera ke mesin CNC atau jalur perakitan. Saat melihat satu sisi, sisi lainnya berada di luar bingkai.',
-    fixed: 'Kamera tetap di sudut kanan atas memantau jalur perakitan dari satu arah. Perbesar gambar untuk melihat area di tengah jalur.',
+    ptz: 'Arahkan kamera ke jalur kerja, area penyimpanan material, atau ruang pengawas. Saat melihat satu sisi, sisi lainnya berada di luar bingkai.',
+    fixed: 'Kamera tetap memantau area pengawas dan jalur kerja dari satu sudut pandang. Perbesar gambar untuk melihat area di tengah jalur.',
   },
 };
 
